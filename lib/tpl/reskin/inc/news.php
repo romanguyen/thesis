@@ -83,7 +83,7 @@ function reskin_news_update_items(string $preferred, int $limit): array
     ] + reskin_update_item_dates($article['date_iso'], '', $preferred), $articles);
 }
 
-/** Recent-update adapter: preserve source trimming, empty-title policy and display-language dates. */
+/** Recent update rows from a page's sections: the first (page title) and untitled sections are skipped, dates use the reader's language. */
 function reskin_i18n_recent_headings(string $base, int $limit = 3, ?string $preferredLang = null): array
 {
     $limit = max(1, $limit);
@@ -106,12 +106,6 @@ function reskin_i18n_recent_headings(string $base, int $limit = 3, ?string $pref
         if (count($items) >= $limit) break;
     }
     return $items;
-}
-
-/** Existing imported outage date formats; start date only. */
-function reskin_i18n_heading_date(string $section, string $base, string $sourceLang): string
-{
-    return reskin_i18n_heading_date_range($section, $base, $sourceLang)['start'];
 }
 
 /**
@@ -138,7 +132,7 @@ function reskin_i18n_heading_date_range(string $section, string $base, string $s
     $time = '(?:,?\s*\d{1,2}:\d{2})?';
     $dash = '\s*(?:[-–—]|to)\s*';
 
-    if ($base !== 'outages:start') return $none;
+    if ($base !== RESKIN_PAGE_OUTAGES) return $none;
 
     if ($sourceLang === 'cs') {
         // Start month/year may be omitted when shared with the end date.

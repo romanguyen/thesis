@@ -10,12 +10,6 @@ function reskin_url_variant_params(array $variant, array $params = []): array
     return array_merge($defaults, $params);
 }
 
-/** Current-request compatibility adapter. */
-function reskin_variant_url_params(array $params = []): array
-{
-    return reskin_url_variant_params(reskin_variant_context(), $params);
-}
-
 function reskin_page_link(string $base, string $preferred, array $variant, array $params = [], bool $abs = false): string
 {
     $resolved = reskin_resolve_page($base, $preferred);
@@ -76,55 +70,6 @@ function reskin_language_targets(array $page, array $variant): array
         ];
     }
     return $targets;
-}
-
-/** Legacy API adapts current input; new chrome reuses the page-context model instead. */
-function reskin_i18n_language_targets(?string $id = null): array
-{
-    return reskin_language_targets(reskin_i18n_parse_id($id), reskin_variant_context());
-}
-
-/** Pure adaptation of native breadcrumb HTML; retains the existing URL/fragment policy. */
-function reskin_breadcrumb_links(string $html, array $params): string
-{
-    if ($html === '' || $params === []) return $html;
-    return preg_replace_callback('/href="([^"]+)"/', static function (array $match) use ($params): string {
-        $href = html_entity_decode($match[1], ENT_QUOTES, 'UTF-8');
-        if ($href === '' || $href[0] === '#' || preg_match('/^(mailto:|tel:|javascript:)/i', $href)) return $match[0];
-        $parts = parse_url($href);
-        if (!is_array($parts)) return $match[0];
-        $query = [];
-        if (!empty($parts['query'])) parse_str($parts['query'], $query);
-        foreach ($params as $key => $value) $query[$key] = $value;
-        $rebuilt = '';
-        if (isset($parts['scheme'])) $rebuilt .= $parts['scheme'] . '://';
-        if (isset($parts['user'])) {
-            $rebuilt .= $parts['user'];
-            if (isset($parts['pass'])) $rebuilt .= ':' . $parts['pass'];
-            $rebuilt .= '@';
-        }
-        if (isset($parts['host'])) $rebuilt .= $parts['host'];
-        if (isset($parts['port'])) $rebuilt .= ':' . $parts['port'];
-        if (isset($parts['path'])) $rebuilt .= $parts['path'];
-        $queryString = http_build_query($query, '', '&');
-        if ($queryString !== '') $rebuilt .= '?' . $queryString;
-        if (!empty($parts['fragment'])) $rebuilt .= '#' . $parts['fragment'];
-        return 'href="' . hsc($rebuilt) . '"';
-    }, $html) ?? $html;
-}
-
-/** Scoped native-rendering boundary: configuration is restored even if rendering throws. */
-function reskin_render_breadcrumb(array $variant, callable $render): string
-{
-    global $conf;
-    $original = $conf['youarehere'];
-    try {
-        $conf['youarehere'] = 1;
-        $html = $render();
-    } finally {
-        $conf['youarehere'] = $original;
-    }
-    return reskin_breadcrumb_links(is_string($html) ? $html : '', reskin_url_variant_params($variant));
 }
 
 /** Real, readable namespace destinations only; language namespaces are not pages in the trail. */

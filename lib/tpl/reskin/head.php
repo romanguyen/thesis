@@ -14,6 +14,7 @@ $reskinLangTargets = $reskinContext['language_targets'];
         <?php // Stored colour mode before first paint; js/theme.js runs after the body and only handles the toggle. ?>
         <script>try{var t=localStorage.getItem("reskin-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-bs-theme",t)}catch(e){}</script>
     <?php endif; ?>
+    <?php $GLOBALS['JSINFO']['reskinPublicPages'] = RESKIN_ANALYTICS_PAGES; // read by js/analytics.js ?>
     <?php tpl_metaheaders() ?>
     <?php // The template ships only an SVG icon; tpl_favicon() would link the missing images/favicon.ico and apple-touch-icon.png. ?>
     <link rel="icon" type="image/svg+xml" href="<?php echo tpl_basedir(); ?>img/favicon.svg" />
@@ -36,7 +37,7 @@ $reskinLangTargets = $reskinContext['language_targets'];
         <?php // Paint the sidebar shell first instead of the native fallback; a failed load only unblocks rendering. ?>
         <script type="module" blocking="render" src="<?php echo hsc(reskin_local_asset('vendor/metacentrum/mc-elements.js')['url']); ?>"></script>
     <?php endif; ?>
-    <?php if ($ACT === 'show' && empty($_SERVER['REMOTE_USER'])) : ?>
+    <?php if ($ACT === 'show' && $INPUT->server->str('REMOTE_USER') === '') : ?>
         <script defer src="<?php echo hsc(reskin_local_asset('js/analytics.js')['url']); ?>"></script>
     <?php endif; ?>
 </head>

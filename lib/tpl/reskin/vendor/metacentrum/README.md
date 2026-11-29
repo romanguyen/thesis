@@ -9,7 +9,7 @@
 
 Only the MetaCentrum style loads them. Global Carbon styles were added on 2026-11-24, reversing the earlier rule, so this style stops being a blend of two designs; React is still not installed.
 
-Update: export the chosen revision to a scratch directory and run `node build.mjs <scratch copy>`. It uses the design's lockfile, copies its output unmodified, compiles `components.scss` and records every hash in `manifest.json`. It refuses to build inside a checkout. The 2026-11-24 rebuild reproduced the same `mc-elements.js` hash. Never patch generated files. Wiki URLs, authentication, search/preferences, home-link logo, skip target and page offset belong to native PHP models, the design partials, `js/design-header.js` and `css/layouts/clean.css`.
+Update: export the chosen revision to a scratch directory and run `node build.mjs <scratch copy>`. It uses the design's lockfile, copies its output unmodified, compiles `components.scss` and records every hash in `manifest.json`. It refuses to build inside a checkout. The 2026-11-24 rebuild reproduced the same `mc-elements.js` hash. Never patch generated files. Wiki URLs, authentication, search/preferences, home-link logo, skip target and page offset belong to native PHP models, the design partials, `js/design-header.js` and `css/layouts/metacentrum.css`.
 
 Current build: `30de28a` (2026-11-21), updated 2026-11-24 from `9220452`. `mc-header`
 now renders a sidebar (top bar below 66rem), has no `home-href` and needs no overflow

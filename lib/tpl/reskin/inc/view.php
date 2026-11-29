@@ -35,7 +35,7 @@ function reskin_page_content_model(string $pageId, string $contentHtml, array $e
             return (string) ob_get_clean();
         }, $contentHtml) ?? $contentHtml;
     }
-    if ($design && preg_match('/^(?:cs|en):outages:start$/', $pageId)) {
+    if ($design && in_array($pageId, ['cs:' . RESKIN_PAGE_OUTAGES, 'en:' . RESKIN_PAGE_OUTAGES], true)) {
         // One Card per notice: each H2 section stays a run of native siblings, as section editing expects.
         $sections = preg_split('~(?=<h2\b)~u', $contentHtml) ?: [$contentHtml];
         $contentHtml = array_shift($sections);
@@ -152,7 +152,7 @@ function reskin_page_header_html(string $headingHtml, array $breadcrumbs, string
 
 /**
  * Prepare header presentation at its native include stage, reusing context language/layout targets.
- * This adapter owns the current DokuWiki auth/label/link boundary; header.php retains tpl_searchform().
+ * DokuWiki auth, labels and links are read here; header.php calls tpl_searchform() itself.
  * MetaCentrum brings its own frame, so its chooser offers styles only; the other styles also offer the layout.
  * @param array{language_targets:array,variant_links:array{layouts:array<string,string>,styles:array<string,string>},variant:array{layout:string,style:string}} $context
  * @return array{

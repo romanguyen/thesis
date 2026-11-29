@@ -1,10 +1,10 @@
 <?php
 if (!defined('DOKU_INC')) die();
-/** @var array{content_html:string,image_url:string,image_alt:string} $model Trusted native HTML; plain image attributes. */
+/** @var array{content_html:string,label:string,image_url:string,image_alt:string} $model Trusted native HTML; plain image attributes. */
 /** @var array{inline?:bool} $options Inline: inside the Left layout's content column, beside the sidebar. */
 $inline = $options['inline'] ?? false;
 ?>
-<section class="reskin-hero overflow-hidden<?php echo $inline ? ' reskin-hero--inline' : ''; ?>" aria-label="Hero">
+<section class="reskin-hero overflow-hidden<?php echo $inline ? ' reskin-hero--inline' : ''; ?>" aria-label="<?php echo hsc($model['label']); ?>">
     <div class="<?php echo $inline ? '' : 'container-xl'; ?>">
         <div class="row align-items-center g-4">
             <div class="col-12 col-lg-7">

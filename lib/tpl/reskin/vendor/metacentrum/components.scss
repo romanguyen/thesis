@@ -1,7 +1,7 @@
 // Project-owned source of components.css (see README.md; build with build.mjs).
 // Output = the design's own dist/index.css, plus the Carbon parts the design does not compile,
 // with native DokuWiki markup mapped onto those classes. @extend keeps every value and state in
-// the design: nothing here re-creates a component. Layout and adapters live in css/layouts/clean.css.
+// the design: nothing here re-creates a component. Layout and adapters live in css/layouts/metacentrum.css.
 // The stylesheet is loaded by the MetaCentrum style only, so selectors need no style prefix.
 
 @use "font";

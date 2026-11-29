@@ -42,7 +42,7 @@ function reskin_i18n_home_fragment_rows(string $base, int $columns, ?string $pre
 {
     $columns = max(1, $columns);
     $preferred = reskin_i18n_home_lang($preferredLang);
-    $resolved = reskin_i18n_resolve_exact($base, $preferred);
+    $resolved = reskin_resolve_page($base, $preferred);
 
     if (!$resolved['found'] || $resolved['id'] === '') return [];
 
@@ -95,95 +95,6 @@ function reskin_parse_home_fragment_rows(string $source, int $columns): array
 }
 
 /**
- * @param string $lang
- * @return array<int, array{title:string,url:string,icon:string}>
- */
-function reskin_i18n_default_start_metric_cards(string $lang): array
-{
-    $language = $lang === 'cs' ? 'cs' : 'en';
-    $definitions = [
-        ['title' => ['cs' => 'Superpočítače', 'en' => 'Supercomputers'], 'target' => 'resources:hardware:start', 'icon' => 'bi-diagram-3'],
-        ['title' => ['cs' => 'Výzkum', 'en' => 'Research'], 'target' => 'projekty:start', 'icon' => 'bi-search'],
-        ['title' => ['cs' => 'Spolupráce s průmyslem', 'en' => 'Industry cooperation'], 'target' => 'sluzby:start', 'icon' => 'bi-gear-wide-connected'],
-        ['title' => ['cs' => 'Pro uživatele', 'en' => 'For users'], 'target' => 'vo:start', 'icon' => 'bi-people'],
-        ['title' => ['cs' => 'Právě hledáme', 'en' => 'Open positions'], 'target' => 'about:start', 'icon' => 'bi-briefcase'],
-    ];
-    $cards = [];
-    foreach ($definitions as $definition) {
-        $cards[] = [
-            'title' => $definition['title'][$language],
-            'url' => reskin_i18n_link($definition['target']),
-            'icon' => $definition['icon'],
-        ];
-    }
-    return $cards;
-}
-
-/**
- * @param string $lang
- * @return array<int, array{number:string,label:string}>
- */
-function reskin_i18n_default_start_metric_highlights(string $lang): array
-{
-    return [
-        ['number' => $lang === 'cs' ? "2\u{00A0}000+" : '2,000+', 'label' => $lang === 'cs' ? 'uživatelů' : 'users'],
-        ['number' => '25+', 'label' => $lang === 'cs' ? 'mezinárodních projektů' : 'international projects'],
-        ['number' => '100+', 'label' => $lang === 'cs' ? 'projektů pro průmysl' : 'industry projects'],
-    ];
-}
-
-/**
- * @param string $lang
- * @return array<int, array{date:string,date_iso:string,year:string,title:string,url:string,image:string}>
- */
-function reskin_i18n_default_start_story_cards(string $lang): array
-{
-    $language = $lang === 'cs' ? 'cs' : 'en';
-    $definitions = [
-        [
-            'date' => '08/04',
-            'title' => ['cs' => 'Workshop AI Confidential', 'en' => 'Workshop AI Confidential'],
-            'image' => 'lib/tpl/reskin/img/stories/ai.svg',
-        ],
-        [
-            'date' => '09/04',
-            'title' => ['cs' => 'AdvanceMed 2026', 'en' => 'AdvanceMed 2026'],
-            'image' => 'lib/tpl/reskin/img/stories/medicine.svg',
-        ],
-        [
-            'date' => '28/04',
-            'title' => ['cs' => 'Superpočítače a kvantový počítač VLQ zblízka', 'en' => 'Supercomputers and VLQ quantum computing excursion'],
-            'image' => 'lib/tpl/reskin/img/stories/quantum.svg',
-        ],
-        [
-            'date' => '05/05',
-            'title' => ['cs' => 'Školení: Jak připravit GPU úlohy', 'en' => 'Training: how to run GPU workloads'],
-            'image' => 'lib/tpl/reskin/img/stories/gpu.svg',
-        ],
-        [
-            'date' => '13/05',
-            'title' => ['cs' => 'Open Access Day pro výzkumníky', 'en' => 'Open Access Day for researchers'],
-            'image' => 'lib/tpl/reskin/img/stories/open-access.svg',
-        ],
-        [
-            'date' => '26/05',
-            'title' => ['cs' => 'MetaCentrum community meetup', 'en' => 'MetaCentrum community meetup'],
-            'image' => 'lib/tpl/reskin/img/stories/community.svg',
-        ],
-    ];
-    $cards = [];
-    foreach ($definitions as $definition) {
-        $cards[] = [
-            'year' => '2026',
-            'title' => $definition['title'][$language],
-            'url' => reskin_i18n_link('news:start'),
-            'image' => reskin_home_story_image_url($definition['image']),
-        ] + reskin_home_story_date($definition['date'], '2026', $language);
-    }
-    return $cards;
-}
-
-/**
  * @param string|null $lang
  * @return array<int, array{title:string,url:string,icon:string}>
  */
@@ -191,7 +102,7 @@ function reskin_i18n_start_metric_cards(?string $lang = null): array
 {
     $lang = reskin_i18n_home_lang($lang);
 
-    $rows = reskin_i18n_home_fragment_rows('fragments:home_metric_cards', 3, $lang);
+    $rows = reskin_i18n_home_fragment_rows(RESKIN_FRAGMENT_METRIC_CARDS, 3, $lang);
     $cards = [];
     foreach ($rows as $row) {
         $cards[] = [
@@ -201,8 +112,7 @@ function reskin_i18n_start_metric_cards(?string $lang = null): array
         ];
     }
 
-    if (!empty($cards)) return $cards;
-    return reskin_i18n_default_start_metric_cards($lang);
+    return $cards;
 }
 
 /**
@@ -213,7 +123,7 @@ function reskin_i18n_start_metric_highlights(?string $lang = null): array
 {
     $lang = reskin_i18n_home_lang($lang);
 
-    $rows = reskin_i18n_home_fragment_rows('fragments:home_metric_highlights', 2, $lang);
+    $rows = reskin_i18n_home_fragment_rows(RESKIN_FRAGMENT_METRIC_HIGHLIGHTS, 2, $lang);
     $items = [];
     foreach ($rows as $row) {
         $items[] = [
@@ -222,8 +132,7 @@ function reskin_i18n_start_metric_highlights(?string $lang = null): array
         ];
     }
 
-    if (!empty($items)) return $items;
-    return reskin_i18n_default_start_metric_highlights($lang);
+    return $items;
 }
 
 /**
@@ -251,7 +160,7 @@ function reskin_i18n_start_story_cards(?string $lang = null): array
 {
     $lang = reskin_i18n_home_lang($lang);
 
-    $rows = reskin_i18n_home_fragment_rows('fragments:home_stories', 5, $lang);
+    $rows = reskin_i18n_home_fragment_rows(RESKIN_FRAGMENT_STORIES, 5, $lang);
     $cards = [];
     foreach ($rows as $row) {
         $cards[] = [
@@ -262,72 +171,25 @@ function reskin_i18n_start_story_cards(?string $lang = null): array
         ] + reskin_home_story_date($row[0], $row[1], $lang);
     }
 
-    if (!empty($cards)) return $cards;
-    return reskin_i18n_default_start_story_cards($lang);
+    return $cards;
 }
 
 /**
- * Existing demonstration datasets, shared by showcase and empty inline feeds.
- * @param 'news'|'outages' $kind
- * @return array<int,array{title:string,url:string,date:string,date_iso:string}>
- */
-function reskin_home_default_update_items(string $kind, string $lang): array
-{
-    if ($kind === 'news') {
-        $base = 'news:start';
-        $rows = $lang === 'cs' ? [
-            ['EGI.eu vyhlašuje výběrové řízení na nového ředitele', '2013-11-14'],
-            ['EGI Inspired Newsletter – Léto 2012', '2012-09-06'],
-            ['EGI Inspired Newsletter – Jaro 2012', '2012-05-24'],
-        ] : [
-            ['EGI.eu is now seeking to employ a Director', '2013-11-14'],
-            ['EGI Inspired Newsletter - Summer 2012', '2012-09-06'],
-            ['EGI Inspired Newsletter - Spring 2012', '2012-05-24'],
-        ];
-    } else {
-        $base = 'outages:start';
-        $rows = $lang === 'cs' ? [
-            ['Obnova provozu S3 úložiště CL4', '2026-10-09', '2026-10-12'],
-            ['Omezená dostupnost služeb (DDoS útok)', '2026-10-07'],
-            ['Kde sledovat aktuální stav', ''],
-        ] : [
-            ['Recovery of CL4 S3 Storage Service', '2026-10-09', '2026-10-12'],
-            ['Limited Service Availability (DDoS Attack)', '2026-10-07'],
-            ['Where to follow current incidents', ''],
-        ];
-    }
-    $items = [];
-    foreach ($rows as $row) {
-        $items[] = [
-            'title' => $row[0],
-            'url' => reskin_i18n_link($base),
-        ] + reskin_update_item_dates($row[1], $row[2] ?? '', $lang);
-    }
-    return $items;
-}
-
-/**
- * Prepare both update cards with their current distinct content policies.
- *
- * @param bool $readRecent Homepage paths read live headings; the standalone showcase does not.
- * @param bool $allowDemo Empty inline feeds use demos; full-width homepage feeds stay empty.
+ * Both update cards from the live news articles and outage page; an empty feed shows the empty state.
  * @return array{label:string,cards:array<int,array{title:string,icon:string,archive_url:string,archive_label:string,empty_label:string,items:array}>}
  */
-function reskin_home_updates_model(string $lang, bool $readRecent, bool $allowDemo): array
+function reskin_home_updates_model(string $lang): array
 {
-    $items = $readRecent ? [
+    $items = [
         'news' => reskin_news_update_items($lang, 3),
-        'outages' => reskin_i18n_recent_headings('outages:start', 3, $lang),
-    ] : ['news' => [], 'outages' => []];
+        'outages' => reskin_i18n_recent_headings(RESKIN_PAGE_OUTAGES, 3, $lang),
+    ];
     $groups = [
-        'news' => ['base' => 'news:start', 'icon' => 'bi-journal-text'],
-        'outages' => ['base' => 'outages:start', 'icon' => 'bi-exclamation-triangle'],
+        'news' => ['base' => RESKIN_PAGE_NEWS, 'icon' => 'bi-journal-text'],
+        'outages' => ['base' => RESKIN_PAGE_OUTAGES, 'icon' => 'bi-exclamation-triangle'],
     ];
     $cards = [];
     foreach ($groups as $kind => $group) {
-        if ($items[$kind] === [] && $allowDemo) {
-            $items[$kind] = reskin_home_default_update_items($kind, $lang);
-        }
         $cards[] = [
             'title' => reskin_i18n_t('updates_' . $kind . '_title', [], $lang),
             'icon' => $group['icon'],
@@ -361,7 +223,7 @@ function reskin_home_feature_models(string $lang): array
         'stories' => [
             'title' => reskin_i18n_t('stories_block', [], $lang),
             'description' => reskin_i18n_t('stories_desc', [], $lang),
-            'archive_url' => reskin_i18n_link('news:start'),
+            'archive_url' => reskin_i18n_link(RESKIN_PAGE_NEWS),
             'archive_label' => reskin_i18n_t('stories_all_news', [], $lang),
             'cta_label' => reskin_i18n_t('stories_cta', [], $lang),
             'prev_label' => reskin_i18n_t('stories_prev', [], $lang),

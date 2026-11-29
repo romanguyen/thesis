@@ -17,16 +17,10 @@ function reskin_parse_page_id(string $id): array
     return ['lang' => RESKIN_I18N_PRIMARY_LANG, 'base' => cleanID($raw), 'localized' => false, 'id' => cleanID($raw)];
 }
 
-/** Compatibility adapter for callers using the current DokuWiki ID. */
-function reskin_i18n_parse_id(?string $id = null): array
-{
-    global $ID;
-    return reskin_parse_page_id((string) ($id ?? $ID ?? ''));
-}
-
 function reskin_i18n_current_lang(): string
 {
-    return reskin_i18n_parse_id()['lang'];
+    global $ID;
+    return reskin_parse_page_id((string) ($ID ?? ''))['lang'];
 }
 
 function reskin_i18n_build_id(string $base, string $lang): string
@@ -81,12 +75,6 @@ function reskin_resolve_page(string $base, string $preferred, bool $useacl = tru
     return ['id' => reskin_i18n_build_id($base, $preferred), 'lang' => $preferred, 'base' => $base, 'found' => false, 'fallback' => true];
 }
 
-/** Compatibility adapter: omitted preference follows the current page. */
-function reskin_i18n_resolve_exact(string $base, ?string $preferredLang = null, bool $useacl = true): array
-{
-    return reskin_resolve_page($base, $preferredLang ?: reskin_i18n_current_lang(), $useacl);
-}
-
 /** @return string[] */
 function reskin_parent_namespaces(string $pageId): array
 {
@@ -101,13 +89,6 @@ function reskin_parent_namespaces(string $pageId): array
     return $namespaces;
 }
 
-/** Retained current-ID compatibility API; external callers cannot be ruled out. */
-function reskin_i18n_parent_namespaces(?string $id = null): array
-{
-    global $ID;
-    return reskin_parent_namespaces((string) ($id ?? $ID ?? ''));
-}
-
 function reskin_find_fragment_in_lang(string $fragment, string $lang, string $pageId, bool $useacl = true): ?string
 {
     $fragment = trim(cleanID($fragment), ':');
@@ -119,13 +100,6 @@ function reskin_find_fragment_in_lang(string $fragment, string $lang, string $pa
         }
     }
     return null;
-}
-
-/** Retained current-ID/ACL compatibility API; prefer explicit page IDs internally. */
-function reskin_i18n_find_fragment_in_lang(string $fragment, string $lang, bool $useacl = true): ?string
-{
-    global $ID;
-    return reskin_find_fragment_in_lang($fragment, $lang, (string) $ID, $useacl);
 }
 
 /** @return array{id:string,lang:string,base:string,found:bool,fallback:bool,legacy:bool} */
@@ -142,7 +116,7 @@ function reskin_resolve_fragment(string $fragment, string $preferred, string $pa
         }
     }
 
-    // Native legacy lookup is current-ID based; confine that dependency to this boundary.
+    // Pages without a language prefix: page_findnearest() reads the global $ID, so set it only for this call.
     global $ID;
     $originalId = $ID;
     try {
@@ -155,12 +129,6 @@ function reskin_resolve_fragment(string $fragment, string $preferred, string $pa
         return ['id' => $legacy, 'lang' => RESKIN_I18N_FALLBACK_LANG, 'base' => $fragment, 'found' => true, 'fallback' => true, 'legacy' => true];
     }
     return ['id' => '', 'lang' => $preferred, 'base' => $fragment, 'found' => false, 'fallback' => true, 'legacy' => false];
-}
-
-function reskin_i18n_resolve_fragment(string $fragment, ?string $preferredLang = null, bool $useacl = true): array
-{
-    global $ID;
-    return reskin_resolve_fragment($fragment, $preferredLang ?: reskin_i18n_current_lang(), (string) $ID, $useacl);
 }
 
 function reskin_i18n_log_missing(string $base, string $wantedLang, string $servedLang, string $context = 'page'): void

@@ -89,10 +89,6 @@
       "from": "dist/mc-elements.js",
       "sha256": "6f877ebebd419be5f3f84e8e245d13607705d0e856583fe3ce8d1169d5051ac1"
     },
-    "mc-elements.js.map": {
-      "from": "dist/mc-elements.js.map",
-      "sha256": "aa6f4107d7588d449bbd9003add3daf1c7febfe9525acb0138a328e397836538"
-    },
     "tokens.css": {
       "from": "dist/tokens/variables.css",
       "sha256": "5a4e2f1eb06d8daa1b0a135b8e1b8a4a9fc591792e3c5f747b5c58500a9171c1"
@@ -107,7 +103,7 @@
     }
   },
   "inputs": {
-    "components.scss": "c73fcaa4e6db7169c82f34ba2f21d7219b7fbf81a50a0cebf9712e62dcd0f854",
+    "components.scss": "882e36ea54a28f16ca3b38b925ee817ccfc09803c545ab349ebb890f7d53206b",
     "dist/index.css": "ca9fa1e933bb47756cdea34d508de07ff2fa3f08f78d11683118adef5414d0b0"
   }
 }

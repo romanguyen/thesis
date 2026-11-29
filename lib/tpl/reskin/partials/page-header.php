@@ -4,7 +4,7 @@ if (!defined('DOKU_INC')) die();
 ?>
 <header class="mc-page-header">
     <?php if ($model['breadcrumbs'] !== []) : ?>
-        <nav aria-label="<?php echo hsc(reskin_i18n_current_lang() === 'en' ? 'Breadcrumb' : 'Drobečková navigace'); ?>">
+        <nav aria-label="<?php echo hsc(reskin_i18n_t('breadcrumb')); ?>">
             <ol class="mc-page-header__breadcrumbs">
                 <?php foreach ($model['breadcrumbs'] as $crumb) : ?>
                     <li class="mc-page-header__breadcrumb"><?php

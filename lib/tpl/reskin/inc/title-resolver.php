@@ -2,19 +2,6 @@
 if (!defined('DOKU_INC')) die();
 
 /**
- * Normalize page IDs so links to namespace starts map consistently.
- * Retained compatibility API for external template callers; use the explicit
- * navigation title policy internally. No removal/deprecation is scheduled.
- *
- * @param string $pageId
- * @return string
- */
-function reskin_title_normalize_id(string $pageId): string
-{
-    return reskin_navigation_title_id($pageId);
-}
-
-/**
  * Try to get the current page label directly from localized sidebar links.
  *
  * @param string $id

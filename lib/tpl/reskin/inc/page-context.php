@@ -5,8 +5,8 @@ if (!defined('DOKU_INC')) die();
 const RESKIN_STYLES = ['cesnet', 'metacentrum', 'bootstrap5'];
 
 /**
- * Pure variant normalization: layout (top|left) and style (cesnet|metacentrum|bootstrap5) are independent inputs.
- * Unknown values, including the retired `layout=clean`, fall back to Top and CESNET.
+ * Layout (top|left) and style (cesnet|metacentrum|bootstrap5) are independent URL inputs.
+ * Unknown values fall back to Top and CESNET.
  * @return array{layout:string,style:string}
  */
 function reskin_layout_variant(string $layout, string $style = ''): array
@@ -19,16 +19,16 @@ function reskin_layout_variant(string $layout, string $style = ''): array
 }
 
 /**
- * Frame the reskin shell renders: MetaCentrum brings its own header/footer (internal key `clean`, used by
- * css/layouts/clean.css and the body/site classes), otherwise the layout. Bootstrap 5 reaches the shell only as a
+ * Frame the reskin shell renders: MetaCentrum brings its own header/footer (frame `metacentrum`, used by
+ * css/layouts/metacentrum.css and the body/site classes), otherwise the layout. Bootstrap 5 reaches the shell only as a
  * fallback (requests ComboStrap does not render) and then uses the CESNET frame of the selected layout.
  */
 function reskin_variant_frame(array $variant): string
 {
-    return $variant['style'] === 'metacentrum' ? 'clean' : $variant['layout'];
+    return $variant['style'] === 'metacentrum' ? 'metacentrum' : $variant['layout'];
 }
 
-/** Preserve the public current-request API and its request-local static variant policy. */
+/** The current request's variant, computed once. */
 function reskin_variant_context(): array
 {
     global $INPUT;
@@ -39,7 +39,7 @@ function reskin_variant_context(): array
 }
 
 /**
- * Named DokuWiki adapter; the rest of request preparation receives explicit inputs.
+ * The only reader of DokuWiki's request globals, so the rest of request preparation takes plain inputs and is testable.
  * @return array{id:string,action:mixed,historical:bool,variant:array{layout:string,style:string},fallback_from:string,news_page:int,start:string,sidebar:string}
  */
 function reskin_request_state(): array
@@ -92,13 +92,7 @@ function reskin_handle_request(array $request): void
     send_redirect($redirect['url'], 302);
 }
 
-/** Retained current-request routing API, including its native redirect side effects. */
-function reskin_i18n_handle_request(): void
-{
-    reskin_handle_request(reskin_request_state());
-}
-
-/** Explicit notice preparation, preserving valid-language and legacy-page policy. */
+/** Notice after a language fallback; a page without a language prefix counts as the fallback language. */
 function reskin_fallback_notice(array $page, string $from): ?string
 {
     $from = trim($from);
@@ -108,15 +102,8 @@ function reskin_fallback_notice(array $page, string $from): ?string
     return reskin_i18n_t('fallback_notice', [RESKIN_I18N_LANGS[$from], RESKIN_I18N_LANGS[$to]], $page['lang']);
 }
 
-/** Retained current-ID/input compatibility API; no removal/deprecation scheduled. */
-function reskin_i18n_fallback_notice(): ?string
-{
-    global $INPUT;
-    return reskin_fallback_notice(reskin_i18n_parse_id(), $INPUT->str('fallback_from'));
-}
-
 /**
- * Pure visibility policy over explicit page/request inputs and the rendered frame (top|left|clean, see
+ * Which page regions show, from page/request inputs and the rendered frame (top|left|metacentrum, see
  * reskin_variant_frame()); sidebar authorization stays with the caller.
  * @return array{
  *   sidebar_aside:bool,top_navigation:bool,sidebar_mobile_trigger:bool,sidebar_offcanvas:bool,
@@ -133,16 +120,16 @@ function reskin_page_visibility(string $base, string $startPage, string $layout,
     $cesnet = in_array($layout, ['left', 'top'], true);
     return [
         'sidebar_aside' => $hasSidebar && $layout === 'left',
-        'top_navigation' => $hasSidebar && in_array($layout, ['clean', 'top'], true),
+        'top_navigation' => $hasSidebar && in_array($layout, ['metacentrum', 'top'], true),
         'sidebar_mobile_trigger' => $hasSidebar && $cesnet,
         'sidebar_offcanvas' => $hasSidebar && $cesnet,
         'hero' => $start && $show,
         'updates_section' => $show && $start && !$leftInline,
-        'updates_inline' => $show && ($base === 'variants:news' || $leftInline),
+        'updates_inline' => $show && ($base === RESKIN_PAGE_VARIANT_NEWS || $leftInline),
         'metrics_section' => $show && $start && !$leftInline,
         'stories_section' => $show && $start && !$leftInline,
-        'metrics_inline' => $show && ($base === 'variants:it4i-elements' || $leftInline),
-        'stories_inline' => $show && ($base === 'variants:it4i-elements' || $leftInline),
+        'metrics_inline' => $show && ($base === RESKIN_PAGE_VARIANT_ELEMENTS || $leftInline),
+        'stories_inline' => $show && ($base === RESKIN_PAGE_VARIANT_ELEMENTS || $leftInline),
         'start' => $start,
     ];
 }
@@ -175,14 +162,14 @@ function reskin_page_context(array $request): array
     $visibility = reskin_page_visibility($page['base'], $request['start'], reskin_variant_frame($variant), $request['action'], $hasSidebar);
     $entries = [];
     $paging = [];
-    if ($show && empty($request['historical']) && $page['base'] === 'news:start' && page_exists($request['id']) && auth_quickaclcheck($request['id']) >= AUTH_READ) {
+    if ($show && empty($request['historical']) && $page['base'] === RESKIN_PAGE_NEWS && page_exists($request['id']) && auth_quickaclcheck($request['id']) >= AUTH_READ) {
         // One page of cards, each with its article's opening text; the list already checked read access.
         $articles = reskin_news_articles($page['lang'], $variant);
         $paging = reskin_news_paging($request['id'], count($articles), (int) ($request['news_page'] ?? 1), $variant);
         $slice = array_slice($articles, ($paging['current'] - 1) * RESKIN_NEWS_PAGE_SIZE, RESKIN_NEWS_PAGE_SIZE);
         $entries = array_map(static fn(array $article): array => $article + reskin_news_article_card($article['id']), $slice);
     }
-    $hardware = preg_match('/^(cs|en):resources:hardware(?::start)?$/', $request['id']) === 1;
+    $hardware = $page['localized'] && in_array($page['base'], [RESKIN_PAGE_HARDWARE, preg_replace('/:start$/', '', RESKIN_PAGE_HARDWARE)], true);
     $pageClass = trim((string) preg_replace('/[^a-z0-9_-]+/i', '-', strtolower($request['id'])), '-');
     return [
         'request' => $request, 'page' => $page, 'variant' => $variant,
@@ -194,7 +181,7 @@ function reskin_page_context(array $request): array
         'fallback_notice' => reskin_fallback_notice($page, $request['fallback_from']),
         'outdated_notice' => reskin_translation_outdated_notice($request),
         'hardware' => $hardware,
-        'hardware_catalog_url' => $hardware ? (DOKU_BASE . 'lib/exe/fetch.php?media=' . rawurlencode('hardware:catalog.json')) : '',
+        'hardware_catalog_url' => $hardware ? (DOKU_BASE . 'lib/exe/fetch.php?media=' . rawurlencode(RESKIN_MEDIA_HARDWARE_CATALOG)) : '',
         'page_class' => 'reskin-pageid-' . ($pageClass !== '' ? $pageClass : 'start'),
     ];
 }

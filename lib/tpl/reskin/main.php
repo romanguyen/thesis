@@ -18,9 +18,9 @@ $reskinContext = reskin_page_context($reskinRequest);
 $reskinCurrentLang = $reskinContext['page']['lang'];
 $reskinFallbackNotice = $reskinContext['fallback_notice'];
 $reskinVariant = $reskinContext['variant'];
-// Rendered frame (top|left|clean) and look; Bootstrap 5 reaches this shell only as the CESNET fallback.
+// Rendered frame (top|left|metacentrum) and look; Bootstrap 5 reaches this shell only as the CESNET fallback.
 $reskinLayout = reskin_variant_frame($reskinVariant);
-$reskinStyle = $reskinLayout === 'clean' ? 'metacentrum' : 'cesnet';
+$reskinStyle = $reskinLayout === 'metacentrum' ? 'metacentrum' : 'cesnet';
 $reskinDesign = $reskinStyle === 'metacentrum';
 if (!$reskinDesign) reskin_register_form_classes();
 $showSidebarAside = $reskinContext['show']['sidebar_aside'];
@@ -65,7 +65,8 @@ $reskinPageIdClass = $reskinContext['page_class'];
                 $reskinHeroModel = [
                     'content_html' => $reskinHeroHtml,
                     'image_url' => tpl_basedir() . 'img/hero-infrastructure.jpg', // local copy, source in img/README.md
-                    'image_alt' => 'MetaCentrum infrastructure',
+                    'label' => reskin_i18n_t('hero_label'),
+                    'image_alt' => reskin_i18n_t('hero_image_alt'),
                 ];
                 // Left keeps its sidebar menu on the first screen, so its hero sits beside it (below).
                 if ($reskinLayout !== 'left') reskin_render_partial($reskinDesign ? 'design-hero' : 'hero', $reskinHeroModel); ?>
@@ -73,9 +74,7 @@ $reskinPageIdClass = $reskinContext['page_class'];
 
             <?php if ($showUpdatesSection || $showUpdatesInline) : ?>
                 <?php
-                // Standalone showcases use demos; homepages read live headings.
-                // Empty full-width feeds remain empty, while inline feeds use demos.
-                $reskinUpdatesModel = reskin_home_updates_model($reskinCurrentLang, $isStart, $showUpdatesInline);
+                $reskinUpdatesModel = reskin_home_updates_model($reskinCurrentLang);
                 ?>
             <?php endif; ?>
             <?php if ($showUpdatesSection) : ?>
@@ -143,7 +142,7 @@ $reskinPageIdClass = $reskinContext['page_class'];
                         }
                         $reskinTocHtml = '';
                         // The homepage TOC would list only the wiki text below the home sections, so it has none.
-                        if ($ACT === 'show' && !$isStart && !preg_match('/^(?:cs|en):(?:variants:news|outages:start)$/', (string) $ID)) {
+                        if ($ACT === 'show' && !$isStart && !($reskinContext['page']['localized'] && in_array($reskinContext['page']['base'], [RESKIN_PAGE_VARIANT_NEWS, RESKIN_PAGE_OUTAGES], true))) {
                             $reskinTocHtml = tpl_toc(true);
                             $reskinTocHtml = preg_replace(
                                 '/<h3 class="toggle">.*?<\/h3>/su',

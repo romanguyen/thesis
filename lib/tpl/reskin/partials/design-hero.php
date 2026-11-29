@@ -1,10 +1,10 @@
 <?php
 if (!defined('DOKU_INC')) die();
-/** @var array{content_html:string,image_url:string,image_alt:string} $model Trusted native HTML; plain image attributes. */
+/** @var array{content_html:string,label:string,image_url:string,image_alt:string} $model Trusted native HTML; plain image attributes. */
 // PageHeader: the fragment's own H1 is the page title, the rest its content.
 preg_match('~^\s*(<h1\b[^>]*>.*?</h1>)?(.*)$~su', $model['content_html'], $parts);
 ?>
-<section class="reskin-hero reskin-section" aria-label="Hero">
+<section class="reskin-hero reskin-section" aria-label="<?php echo hsc($model['label']); ?>">
     <div class="row align-items-center g-4">
         <div class="col-12 col-lg-7">
             <header class="mc-page-header">

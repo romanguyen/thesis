@@ -24,13 +24,13 @@ const RESKIN_COMBO_PAGE_PATTERN = '~^(?:[a-z]{2}:)?demo(?::|$)~';
 const RESKIN_COMBO_THEME = 'bootstrap5';
 const RESKIN_COMBO_HOOK_SEQUENCE = 1000; // combo registers at the default 0
 
-/** Pure decision for combo's components and routes, so it can be tested without a request. */
+/** Whether combo may run for this page or route; plain inputs so tests need no request. */
 function reskin_combo_scope_matches(string $id, string $drive = '', string $call = '', bool $themeCss = false): bool
 {
     return preg_match(RESKIN_COMBO_PAGE_PATTERN, $id) === 1 || str_starts_with($drive, 'combo') || str_starts_with($call, 'combo') || $themeCss;
 }
 
-/** Pure decision for the Bootstrap 5 style: shown current revisions of localized pages only. */
+/** Whether combo renders the Bootstrap 5 style: shown current revisions of localized pages only. */
 function reskin_combo_style_matches(string $id, string $style, mixed $do, bool $historical): bool
 {
     $lang = explode(':', $id, 2)[0];
@@ -57,6 +57,7 @@ function reskin_combo_style_settings(string $id): array
             'preformattedEnable' => 1,
             'imageEnable' => 1,
             'privateRailbar' => 1, // no combo admin railbar for anonymous visitors
+            'useCDN' => 0, // combo serves its bundled Bootstrap/Popper/anchor copies, like the reskin vendor/ files
         ],
         // <html lang>, DokuWiki and combo strings follow the page language.
         'lang' => explode(':', $id, 2)[0],
@@ -103,21 +104,6 @@ function reskin_separate_combo_parser_cache($event): void
 }
 
 /**
- * Combo reads custom themes only from <savedir>/combo/theme/; the tracked source stays in the template.
- * Creates the link if it is missing (relative for the default data directory); a manual link works too.
- */
-function reskin_combo_link_theme(): void
-{
-    global $conf;
-    $link = $conf['savedir'] . '/combo/theme/' . RESKIN_COMBO_THEME;
-    if (is_dir($link)) return;
-    if (is_link($link)) @unlink($link); // dangling after the checkout moved
-    $source = 'lib/tpl/reskin/combo-theme/' . RESKIN_COMBO_THEME;
-    @mkdir(dirname($link), 0777, true);
-    @symlink(realpath($conf['savedir']) === realpath(DOKU_INC . 'data') ? '../../../' . $source : DOKU_INC . $source, $link);
-}
-
-/**
  * In-memory action component that the controller below adds to combo requests: plugin-load time is the first point
  * where a hook can be registered, and doku.php's pageinfo() may already parse before any template code runs.
  */
@@ -155,7 +141,7 @@ class ReskinPluginController extends \dokuwiki\Extension\PluginController
         // Combo turns every request parameter into a fetcher attribute and parses `style` as inline CSS; the
         // decision is made, so hide it (reskin_variant_context() asks reskin_combo_request_mode() instead).
         unset($_GET['style'], $_POST['style'], $_REQUEST['style']);
-        reskin_combo_link_theme();
+        // Combo reads the theme from <savedir>/combo/theme/bootstrap5; deployment links it there (make serve, rebuild/bootstrap.sh).
     }
 
     public function getList($type = '', $all = false)

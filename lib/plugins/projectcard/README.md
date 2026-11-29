@@ -17,4 +17,6 @@ MetaCentrum's contribution.
 
 The two `LINKS` slots are Info and Results, in that order. Leave a slot empty if there is no destination: `~~LINKS:|https://example.org/results~~`. Only HTTP(S) URLs are accepted. Period and section markers are optional. Always close each opened section and card. Keep markers on their own lines and leave a blank line before and after wiki lists.
 
-Rendering helpers keep labels, header/section markup and action filtering separate. Labels follow the page's `en:` prefix (other pages retain Czech labels), independently of the site's UI language. Existing title-derived card anchors and all marker/parser contracts remain unchanged.
+Labels come from `lang/{cs,en}/lang.php` through `getLang()`, so they follow DokuWiki's UI language. With the translation plugin's `translateui` (enabled in `conf/local.php`) that is the page's language. `action.php` adds the UI language to DokuWiki's XHTML cache name, so a page rendered once in the other language (for example `do=export_xhtml` with a session language) cannot keep those labels for every reader.
+
+**Requires the reskin template.** The plugin emits markup only; its styling is `lib/tpl/reskin/css/components.css` (CESNET) and the MetaCentrum stylesheets. Under another template the cards render as unstyled HTML.

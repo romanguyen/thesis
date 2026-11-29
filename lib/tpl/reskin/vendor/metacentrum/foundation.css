@@ -147,13 +147,21 @@ html {
 }
 body {
   font-weight: 400;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
   -moz-osx-font-smoothing: grayscale;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
 }
 strong {
   font-weight: 600;
@@ -251,7 +259,7 @@ em {
   --cds-grid-mode-end: var(--cds-grid-gutter-end);
   margin-inline: var(--cds-grid-gutter-start) var(--cds-grid-gutter-end);
 }
-[dir="rtl"] .cds--css-grid-column {
+[dir=rtl] .cds--css-grid-column {
   margin-inline: var(--cds-grid-gutter-end) var(--cds-grid-gutter-start);
 }
 .cds--css-grid--narrow {
@@ -276,12 +284,10 @@ em {
 .cds--subgrid {
   display: grid;
   grid-template-columns: repeat(var(--cds-grid-columns), minmax(0, 1fr));
-  margin-inline: calc(var(--cds-grid-mode-start) * -1)
-    calc(var(--cds-grid-mode-end) * -1);
+  margin-inline: calc(var(--cds-grid-mode-start) * -1) calc(var(--cds-grid-mode-end) * -1);
 }
-[dir="rtl"] .cds--subgrid {
-  margin-inline: calc(var(--cds-grid-mode-end) * -1)
-    calc(var(--cds-grid-mode-start) * -1);
+[dir=rtl] .cds--subgrid {
+  margin-inline: calc(var(--cds-grid-mode-end) * -1) calc(var(--cds-grid-mode-start) * -1);
 }
 .cds--subgrid--wide {
   --cds-grid-gutter-start: 1rem;
@@ -311,7 +317,7 @@ em {
 .cds--grid-column-hang {
   margin-inline-start: var(--cds-grid-column-hang);
 }
-[dir="rtl"] .cds--grid-column-hang {
+[dir=rtl] .cds--grid-column-hang {
   margin-inline: initial var(--cds-grid-column-hang);
 }
 .cds--col-span-0 {
@@ -320,82 +326,82 @@ em {
 .cds--col-span-1 {
   --cds-grid-columns: 1;
   display: block;
-  grid-column: span 1 / span 1;
+  grid-column: span 1/span 1;
 }
 .cds--col-span-2 {
   --cds-grid-columns: 2;
   display: block;
-  grid-column: span 2 / span 2;
+  grid-column: span 2/span 2;
 }
 .cds--col-span-3 {
   --cds-grid-columns: 3;
   display: block;
-  grid-column: span 3 / span 3;
+  grid-column: span 3/span 3;
 }
 .cds--col-span-4 {
   --cds-grid-columns: 4;
   display: block;
-  grid-column: span 4 / span 4;
+  grid-column: span 4/span 4;
 }
 .cds--col-span-5 {
   --cds-grid-columns: 5;
   display: block;
-  grid-column: span 5 / span 5;
+  grid-column: span 5/span 5;
 }
 .cds--col-span-6 {
   --cds-grid-columns: 6;
   display: block;
-  grid-column: span 6 / span 6;
+  grid-column: span 6/span 6;
 }
 .cds--col-span-7 {
   --cds-grid-columns: 7;
   display: block;
-  grid-column: span 7 / span 7;
+  grid-column: span 7/span 7;
 }
 .cds--col-span-8 {
   --cds-grid-columns: 8;
   display: block;
-  grid-column: span 8 / span 8;
+  grid-column: span 8/span 8;
 }
 .cds--col-span-9 {
   --cds-grid-columns: 9;
   display: block;
-  grid-column: span 9 / span 9;
+  grid-column: span 9/span 9;
 }
 .cds--col-span-10 {
   --cds-grid-columns: 10;
   display: block;
-  grid-column: span 10 / span 10;
+  grid-column: span 10/span 10;
 }
 .cds--col-span-11 {
   --cds-grid-columns: 11;
   display: block;
-  grid-column: span 11 / span 11;
+  grid-column: span 11/span 11;
 }
 .cds--col-span-12 {
   --cds-grid-columns: 12;
   display: block;
-  grid-column: span 12 / span 12;
+  grid-column: span 12/span 12;
 }
 .cds--col-span-13 {
   --cds-grid-columns: 13;
   display: block;
-  grid-column: span 13 / span 13;
+  grid-column: span 13/span 13;
 }
 .cds--col-span-14 {
   --cds-grid-columns: 14;
   display: block;
-  grid-column: span 14 / span 14;
+  grid-column: span 14/span 14;
 }
 .cds--col-span-15 {
   --cds-grid-columns: 15;
   display: block;
-  grid-column: span 15 / span 15;
+  grid-column: span 15/span 15;
 }
 .cds--col-span-16 {
   --cds-grid-columns: 16;
   display: block;
-  grid-column: span 16 / span 16;
+  grid-column: span 16/span 16;
 }
 .cds--sm\:col-span-0 {
   display: none;
@@ -403,22 +409,22 @@ em {
 .cds--sm\:col-span-1 {
   --cds-grid-columns: 1;
   display: block;
-  grid-column: span 1 / span 1;
+  grid-column: span 1/span 1;
 }
 .cds--sm\:col-span-2 {
   --cds-grid-columns: 2;
   display: block;
-  grid-column: span 2 / span 2;
+  grid-column: span 2/span 2;
 }
 .cds--sm\:col-span-3 {
   --cds-grid-columns: 3;
   display: block;
-  grid-column: span 3 / span 3;
+  grid-column: span 3/span 3;
 }
 .cds--sm\:col-span-4 {
   --cds-grid-columns: 4;
   display: block;
-  grid-column: span 4 / span 4;
+  grid-column: span 4/span 4;
 }
 .cds--sm\:col-span-auto {
   grid-column: auto;
@@ -447,56 +453,56 @@ em {
   .cds--md\:col-span-1 {
     --cds-grid-columns: 1;
     display: block;
-    grid-column: span 1 / span 1;
+    grid-column: span 1/span 1;
   }
 }
 @media (min-width: 42rem) {
   .cds--md\:col-span-2 {
     --cds-grid-columns: 2;
     display: block;
-    grid-column: span 2 / span 2;
+    grid-column: span 2/span 2;
   }
 }
 @media (min-width: 42rem) {
   .cds--md\:col-span-3 {
     --cds-grid-columns: 3;
     display: block;
-    grid-column: span 3 / span 3;
+    grid-column: span 3/span 3;
   }
 }
 @media (min-width: 42rem) {
   .cds--md\:col-span-4 {
     --cds-grid-columns: 4;
     display: block;
-    grid-column: span 4 / span 4;
+    grid-column: span 4/span 4;
   }
 }
 @media (min-width: 42rem) {
   .cds--md\:col-span-5 {
     --cds-grid-columns: 5;
     display: block;
-    grid-column: span 5 / span 5;
+    grid-column: span 5/span 5;
   }
 }
 @media (min-width: 42rem) {
   .cds--md\:col-span-6 {
     --cds-grid-columns: 6;
     display: block;
-    grid-column: span 6 / span 6;
+    grid-column: span 6/span 6;
   }
 }
 @media (min-width: 42rem) {
   .cds--md\:col-span-7 {
     --cds-grid-columns: 7;
     display: block;
-    grid-column: span 7 / span 7;
+    grid-column: span 7/span 7;
   }
 }
 @media (min-width: 42rem) {
   .cds--md\:col-span-8 {
     --cds-grid-columns: 8;
     display: block;
-    grid-column: span 8 / span 8;
+    grid-column: span 8/span 8;
   }
 }
 @media (min-width: 42rem) {
@@ -528,112 +534,112 @@ em {
   .cds--lg\:col-span-1 {
     --cds-grid-columns: 1;
     display: block;
-    grid-column: span 1 / span 1;
+    grid-column: span 1/span 1;
   }
 }
 @media (min-width: 66rem) {
   .cds--lg\:col-span-2 {
     --cds-grid-columns: 2;
     display: block;
-    grid-column: span 2 / span 2;
+    grid-column: span 2/span 2;
   }
 }
 @media (min-width: 66rem) {
   .cds--lg\:col-span-3 {
     --cds-grid-columns: 3;
     display: block;
-    grid-column: span 3 / span 3;
+    grid-column: span 3/span 3;
   }
 }
 @media (min-width: 66rem) {
   .cds--lg\:col-span-4 {
     --cds-grid-columns: 4;
     display: block;
-    grid-column: span 4 / span 4;
+    grid-column: span 4/span 4;
   }
 }
 @media (min-width: 66rem) {
   .cds--lg\:col-span-5 {
     --cds-grid-columns: 5;
     display: block;
-    grid-column: span 5 / span 5;
+    grid-column: span 5/span 5;
   }
 }
 @media (min-width: 66rem) {
   .cds--lg\:col-span-6 {
     --cds-grid-columns: 6;
     display: block;
-    grid-column: span 6 / span 6;
+    grid-column: span 6/span 6;
   }
 }
 @media (min-width: 66rem) {
   .cds--lg\:col-span-7 {
     --cds-grid-columns: 7;
     display: block;
-    grid-column: span 7 / span 7;
+    grid-column: span 7/span 7;
   }
 }
 @media (min-width: 66rem) {
   .cds--lg\:col-span-8 {
     --cds-grid-columns: 8;
     display: block;
-    grid-column: span 8 / span 8;
+    grid-column: span 8/span 8;
   }
 }
 @media (min-width: 66rem) {
   .cds--lg\:col-span-9 {
     --cds-grid-columns: 9;
     display: block;
-    grid-column: span 9 / span 9;
+    grid-column: span 9/span 9;
   }
 }
 @media (min-width: 66rem) {
   .cds--lg\:col-span-10 {
     --cds-grid-columns: 10;
     display: block;
-    grid-column: span 10 / span 10;
+    grid-column: span 10/span 10;
   }
 }
 @media (min-width: 66rem) {
   .cds--lg\:col-span-11 {
     --cds-grid-columns: 11;
     display: block;
-    grid-column: span 11 / span 11;
+    grid-column: span 11/span 11;
   }
 }
 @media (min-width: 66rem) {
   .cds--lg\:col-span-12 {
     --cds-grid-columns: 12;
     display: block;
-    grid-column: span 12 / span 12;
+    grid-column: span 12/span 12;
   }
 }
 @media (min-width: 66rem) {
   .cds--lg\:col-span-13 {
     --cds-grid-columns: 13;
     display: block;
-    grid-column: span 13 / span 13;
+    grid-column: span 13/span 13;
   }
 }
 @media (min-width: 66rem) {
   .cds--lg\:col-span-14 {
     --cds-grid-columns: 14;
     display: block;
-    grid-column: span 14 / span 14;
+    grid-column: span 14/span 14;
   }
 }
 @media (min-width: 66rem) {
   .cds--lg\:col-span-15 {
     --cds-grid-columns: 15;
     display: block;
-    grid-column: span 15 / span 15;
+    grid-column: span 15/span 15;
   }
 }
 @media (min-width: 66rem) {
   .cds--lg\:col-span-16 {
     --cds-grid-columns: 16;
     display: block;
-    grid-column: span 16 / span 16;
+    grid-column: span 16/span 16;
   }
 }
 @media (min-width: 66rem) {
@@ -665,112 +671,112 @@ em {
   .cds--xlg\:col-span-1 {
     --cds-grid-columns: 1;
     display: block;
-    grid-column: span 1 / span 1;
+    grid-column: span 1/span 1;
   }
 }
 @media (min-width: 82rem) {
   .cds--xlg\:col-span-2 {
     --cds-grid-columns: 2;
     display: block;
-    grid-column: span 2 / span 2;
+    grid-column: span 2/span 2;
   }
 }
 @media (min-width: 82rem) {
   .cds--xlg\:col-span-3 {
     --cds-grid-columns: 3;
     display: block;
-    grid-column: span 3 / span 3;
+    grid-column: span 3/span 3;
   }
 }
 @media (min-width: 82rem) {
   .cds--xlg\:col-span-4 {
     --cds-grid-columns: 4;
     display: block;
-    grid-column: span 4 / span 4;
+    grid-column: span 4/span 4;
   }
 }
 @media (min-width: 82rem) {
   .cds--xlg\:col-span-5 {
     --cds-grid-columns: 5;
     display: block;
-    grid-column: span 5 / span 5;
+    grid-column: span 5/span 5;
   }
 }
 @media (min-width: 82rem) {
   .cds--xlg\:col-span-6 {
     --cds-grid-columns: 6;
     display: block;
-    grid-column: span 6 / span 6;
+    grid-column: span 6/span 6;
   }
 }
 @media (min-width: 82rem) {
   .cds--xlg\:col-span-7 {
     --cds-grid-columns: 7;
     display: block;
-    grid-column: span 7 / span 7;
+    grid-column: span 7/span 7;
   }
 }
 @media (min-width: 82rem) {
   .cds--xlg\:col-span-8 {
     --cds-grid-columns: 8;
     display: block;
-    grid-column: span 8 / span 8;
+    grid-column: span 8/span 8;
   }
 }
 @media (min-width: 82rem) {
   .cds--xlg\:col-span-9 {
     --cds-grid-columns: 9;
     display: block;
-    grid-column: span 9 / span 9;
+    grid-column: span 9/span 9;
   }
 }
 @media (min-width: 82rem) {
   .cds--xlg\:col-span-10 {
     --cds-grid-columns: 10;
     display: block;
-    grid-column: span 10 / span 10;
+    grid-column: span 10/span 10;
   }
 }
 @media (min-width: 82rem) {
   .cds--xlg\:col-span-11 {
     --cds-grid-columns: 11;
     display: block;
-    grid-column: span 11 / span 11;
+    grid-column: span 11/span 11;
   }
 }
 @media (min-width: 82rem) {
   .cds--xlg\:col-span-12 {
     --cds-grid-columns: 12;
     display: block;
-    grid-column: span 12 / span 12;
+    grid-column: span 12/span 12;
   }
 }
 @media (min-width: 82rem) {
   .cds--xlg\:col-span-13 {
     --cds-grid-columns: 13;
     display: block;
-    grid-column: span 13 / span 13;
+    grid-column: span 13/span 13;
   }
 }
 @media (min-width: 82rem) {
   .cds--xlg\:col-span-14 {
     --cds-grid-columns: 14;
     display: block;
-    grid-column: span 14 / span 14;
+    grid-column: span 14/span 14;
   }
 }
 @media (min-width: 82rem) {
   .cds--xlg\:col-span-15 {
     --cds-grid-columns: 15;
     display: block;
-    grid-column: span 15 / span 15;
+    grid-column: span 15/span 15;
   }
 }
 @media (min-width: 82rem) {
   .cds--xlg\:col-span-16 {
     --cds-grid-columns: 16;
     display: block;
-    grid-column: span 16 / span 16;
+    grid-column: span 16/span 16;
   }
 }
 @media (min-width: 82rem) {
@@ -802,112 +808,112 @@ em {
   .cds--max\:col-span-1 {
     --cds-grid-columns: 1;
     display: block;
-    grid-column: span 1 / span 1;
+    grid-column: span 1/span 1;
   }
 }
 @media (min-width: 99rem) {
   .cds--max\:col-span-2 {
     --cds-grid-columns: 2;
     display: block;
-    grid-column: span 2 / span 2;
+    grid-column: span 2/span 2;
   }
 }
 @media (min-width: 99rem) {
   .cds--max\:col-span-3 {
     --cds-grid-columns: 3;
     display: block;
-    grid-column: span 3 / span 3;
+    grid-column: span 3/span 3;
   }
 }
 @media (min-width: 99rem) {
   .cds--max\:col-span-4 {
     --cds-grid-columns: 4;
     display: block;
-    grid-column: span 4 / span 4;
+    grid-column: span 4/span 4;
   }
 }
 @media (min-width: 99rem) {
   .cds--max\:col-span-5 {
     --cds-grid-columns: 5;
     display: block;
-    grid-column: span 5 / span 5;
+    grid-column: span 5/span 5;
   }
 }
 @media (min-width: 99rem) {
   .cds--max\:col-span-6 {
     --cds-grid-columns: 6;
     display: block;
-    grid-column: span 6 / span 6;
+    grid-column: span 6/span 6;
   }
 }
 @media (min-width: 99rem) {
   .cds--max\:col-span-7 {
     --cds-grid-columns: 7;
     display: block;
-    grid-column: span 7 / span 7;
+    grid-column: span 7/span 7;
   }
 }
 @media (min-width: 99rem) {
   .cds--max\:col-span-8 {
     --cds-grid-columns: 8;
     display: block;
-    grid-column: span 8 / span 8;
+    grid-column: span 8/span 8;
   }
 }
 @media (min-width: 99rem) {
   .cds--max\:col-span-9 {
     --cds-grid-columns: 9;
     display: block;
-    grid-column: span 9 / span 9;
+    grid-column: span 9/span 9;
   }
 }
 @media (min-width: 99rem) {
   .cds--max\:col-span-10 {
     --cds-grid-columns: 10;
     display: block;
-    grid-column: span 10 / span 10;
+    grid-column: span 10/span 10;
   }
 }
 @media (min-width: 99rem) {
   .cds--max\:col-span-11 {
     --cds-grid-columns: 11;
     display: block;
-    grid-column: span 11 / span 11;
+    grid-column: span 11/span 11;
   }
 }
 @media (min-width: 99rem) {
   .cds--max\:col-span-12 {
     --cds-grid-columns: 12;
     display: block;
-    grid-column: span 12 / span 12;
+    grid-column: span 12/span 12;
   }
 }
 @media (min-width: 99rem) {
   .cds--max\:col-span-13 {
     --cds-grid-columns: 13;
     display: block;
-    grid-column: span 13 / span 13;
+    grid-column: span 13/span 13;
   }
 }
 @media (min-width: 99rem) {
   .cds--max\:col-span-14 {
     --cds-grid-columns: 14;
     display: block;
-    grid-column: span 14 / span 14;
+    grid-column: span 14/span 14;
   }
 }
 @media (min-width: 99rem) {
   .cds--max\:col-span-15 {
     --cds-grid-columns: 15;
     display: block;
-    grid-column: span 15 / span 15;
+    grid-column: span 15/span 15;
   }
 }
 @media (min-width: 99rem) {
   .cds--max\:col-span-16 {
     --cds-grid-columns: 16;
     display: block;
-    grid-column: span 16 / span 16;
+    grid-column: span 16/span 16;
   }
 }
 @media (min-width: 99rem) {
@@ -1706,10 +1712,7 @@ em {
   --cds-layout-size-height: var(--cds-layout-size-height-context);
 }
 .cds--layout-constraint--size__default-xs {
-  --cds-layout-size-height: var(
-    --cds-layout-size-height-context,
-    var(--cds-layout-size-height-xs, 1.5rem)
-  );
+  --cds-layout-size-height: var(--cds-layout-size-height-context, var(--cds-layout-size-height-xs, 1.5rem));
 }
 .cds--layout-constraint--size__min-xs {
   --cds-layout-size-height-min: var(--cds-layout-size-height-xs, 1.5rem);
@@ -1718,10 +1721,7 @@ em {
   --cds-layout-size-height-max: var(--cds-layout-size-height-xs, 1.5rem);
 }
 .cds--layout-constraint--size__default-sm {
-  --cds-layout-size-height: var(
-    --cds-layout-size-height-context,
-    var(--cds-layout-size-height-sm, 2rem)
-  );
+  --cds-layout-size-height: var(--cds-layout-size-height-context, var(--cds-layout-size-height-sm, 2rem));
 }
 .cds--layout-constraint--size__min-sm {
   --cds-layout-size-height-min: var(--cds-layout-size-height-sm, 2rem);
@@ -1730,10 +1730,7 @@ em {
   --cds-layout-size-height-max: var(--cds-layout-size-height-sm, 2rem);
 }
 .cds--layout-constraint--size__default-md {
-  --cds-layout-size-height: var(
-    --cds-layout-size-height-context,
-    var(--cds-layout-size-height-md, 2.5rem)
-  );
+  --cds-layout-size-height: var(--cds-layout-size-height-context, var(--cds-layout-size-height-md, 2.5rem));
 }
 .cds--layout-constraint--size__min-md {
   --cds-layout-size-height-min: var(--cds-layout-size-height-md, 2.5rem);
@@ -1742,10 +1739,7 @@ em {
   --cds-layout-size-height-max: var(--cds-layout-size-height-md, 2.5rem);
 }
 .cds--layout-constraint--size__default-lg {
-  --cds-layout-size-height: var(
-    --cds-layout-size-height-context,
-    var(--cds-layout-size-height-lg, 3rem)
-  );
+  --cds-layout-size-height: var(--cds-layout-size-height-context, var(--cds-layout-size-height-lg, 3rem));
 }
 .cds--layout-constraint--size__min-lg {
   --cds-layout-size-height-min: var(--cds-layout-size-height-lg, 3rem);
@@ -1754,10 +1748,7 @@ em {
   --cds-layout-size-height-max: var(--cds-layout-size-height-lg, 3rem);
 }
 .cds--layout-constraint--size__default-xl {
-  --cds-layout-size-height: var(
-    --cds-layout-size-height-context,
-    var(--cds-layout-size-height-xl, 4rem)
-  );
+  --cds-layout-size-height: var(--cds-layout-size-height-context, var(--cds-layout-size-height-xl, 4rem));
 }
 .cds--layout-constraint--size__min-xl {
   --cds-layout-size-height-min: var(--cds-layout-size-height-xl, 4rem);
@@ -1766,10 +1757,7 @@ em {
   --cds-layout-size-height-max: var(--cds-layout-size-height-xl, 4rem);
 }
 .cds--layout-constraint--size__default-2xl {
-  --cds-layout-size-height: var(
-    --cds-layout-size-height-context,
-    var(--cds-layout-size-height-2xl, 5rem)
-  );
+  --cds-layout-size-height: var(--cds-layout-size-height-context, var(--cds-layout-size-height-2xl, 5rem));
 }
 .cds--layout-constraint--size__min-2xl {
   --cds-layout-size-height-min: var(--cds-layout-size-height-2xl, 5rem);
@@ -1778,58 +1766,30 @@ em {
   --cds-layout-size-height-max: var(--cds-layout-size-height-2xl, 5rem);
 }
 .cds--layout--density-condensed {
-  --cds-layout-density-padding-inline-context: var(
-    --cds-layout-density-padding-inline-condensed,
-    0.5rem
-  );
-  --cds-layout-density-padding-inline: var(
-    --cds-layout-density-padding-inline-context
-  );
+  --cds-layout-density-padding-inline-context: var(--cds-layout-density-padding-inline-condensed, 0.5rem);
+  --cds-layout-density-padding-inline: var(--cds-layout-density-padding-inline-context);
 }
 .cds--layout--density-normal {
-  --cds-layout-density-padding-inline-context: var(
-    --cds-layout-density-padding-inline-normal,
-    1rem
-  );
-  --cds-layout-density-padding-inline: var(
-    --cds-layout-density-padding-inline-context
-  );
+  --cds-layout-density-padding-inline-context: var(--cds-layout-density-padding-inline-normal, 1rem);
+  --cds-layout-density-padding-inline: var(--cds-layout-density-padding-inline-context);
 }
 .cds--layout-constraint--density__default-condensed {
-  --cds-layout-density-padding-inline: var(
-    --cds-layout-density-padding-inline-context,
-    var(--cds-layout-density-padding-inline-condensed, 0.5rem)
-  );
+  --cds-layout-density-padding-inline: var(--cds-layout-density-padding-inline-context, var(--cds-layout-density-padding-inline-condensed, 0.5rem));
 }
 .cds--layout-constraint--density__min-condensed {
-  --cds-layout-density-padding-inline-min: var(
-    --cds-layout-density-padding-inline-condensed,
-    0.5rem
-  );
+  --cds-layout-density-padding-inline-min: var(--cds-layout-density-padding-inline-condensed, 0.5rem);
 }
 .cds--layout-constraint--density__max-condensed {
-  --cds-layout-density-padding-inline-max: var(
-    --cds-layout-density-padding-inline-condensed,
-    0.5rem
-  );
+  --cds-layout-density-padding-inline-max: var(--cds-layout-density-padding-inline-condensed, 0.5rem);
 }
 .cds--layout-constraint--density__default-normal {
-  --cds-layout-density-padding-inline: var(
-    --cds-layout-density-padding-inline-context,
-    var(--cds-layout-density-padding-inline-normal, 1rem)
-  );
+  --cds-layout-density-padding-inline: var(--cds-layout-density-padding-inline-context, var(--cds-layout-density-padding-inline-normal, 1rem));
 }
 .cds--layout-constraint--density__min-normal {
-  --cds-layout-density-padding-inline-min: var(
-    --cds-layout-density-padding-inline-normal,
-    1rem
-  );
+  --cds-layout-density-padding-inline-min: var(--cds-layout-density-padding-inline-normal, 1rem);
 }
 .cds--layout-constraint--density__max-normal {
-  --cds-layout-density-padding-inline-max: var(
-    --cds-layout-density-padding-inline-normal,
-    1rem
-  );
+  --cds-layout-density-padding-inline-max: var(--cds-layout-density-padding-inline-normal, 1rem);
 }
 :root {
   --cds-layout-size-height-xs: 1.5rem;
@@ -2123,12 +2083,7 @@ em {
   --cds-notification-action-tertiary-inverse-active: #c6c6c6;
   --cds-notification-action-tertiary-inverse-hover: #f4f4f4;
   --cds-notification-action-tertiary-inverse-text: #161616;
-  --cds-notification-action-tertiary-inverse-text-on-color-disabled: rgba(
-    255,
-    255,
-    255,
-    0.25
-  );
+  --cds-notification-action-tertiary-inverse-text-on-color-disabled: rgba(255, 255, 255, 0.25);
   --cds-tag-background-red: #ffd7d9;
   --cds-tag-color-red: #a2191f;
   --cds-tag-hover-red: #ffc2c5;
@@ -2460,12 +2415,7 @@ em {
   --cds-notification-action-tertiary-inverse-active: #c6c6c6;
   --cds-notification-action-tertiary-inverse-hover: #f4f4f4;
   --cds-notification-action-tertiary-inverse-text: #161616;
-  --cds-notification-action-tertiary-inverse-text-on-color-disabled: rgba(
-    255,
-    255,
-    255,
-    0.25
-  );
+  --cds-notification-action-tertiary-inverse-text-on-color-disabled: rgba(255, 255, 255, 0.25);
   --cds-tag-background-red: #ffd7d9;
   --cds-tag-color-red: #a2191f;
   --cds-tag-hover-red: #ffc2c5;

@@ -2,9 +2,9 @@
 if (!defined('DOKU_INC')) die();
 
 /**
- * Parse explicit source, retaining the existing regex interpretation and byte boundaries.
- * The title participates in anchor collisions; nested/code-like matches are retained.
- * Recent-headings historically ignores empty titles, while article/index lookup does not.
+ * Split wiki source into sections at headings, keeping byte boundaries of the source.
+ * The page title takes part in anchor collisions, matching DokuWiki's own section IDs; heading-like lines in code count too.
+ * $skipEmptyTitles drops sections whose heading text is empty.
  *
  * @return array<int,array{index:int,level:int,title:string,anchor:string,body:string}>
  */
@@ -32,13 +32,12 @@ function reskin_wiki_sections(string $source, bool $skipEmptyTitles = false): ar
 /**
  * File/ACL boundary with request-local reuse of parsed data, never persistent content caching.
  * Recheck permissions before lookup. Source hashes prevent stale data if a page changes in-process.
- * $useacl=false exists only for legacy caller-authorized article helper compatibility.
  *
  * @return array<int,array{index:int,level:int,title:string,anchor:string,body:string}>
  */
-function reskin_read_wiki_sections(string $pageId, bool $trimSource = false, bool $skipEmptyTitles = false, bool $useacl = true): array
+function reskin_read_wiki_sections(string $pageId, bool $trimSource = false, bool $skipEmptyTitles = false): array
 {
-    if ($useacl && (!page_exists($pageId) || auth_quickaclcheck($pageId) < AUTH_READ)) return [];
+    if ((!page_exists($pageId) || auth_quickaclcheck($pageId) < AUTH_READ)) return [];
     $source = (string) rawWiki($pageId);
     if ($trimSource) $source = trim($source);
     static $cache = [];

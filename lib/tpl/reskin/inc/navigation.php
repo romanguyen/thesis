@@ -1,13 +1,13 @@
 <?php
 if (!defined('DOKU_INC')) die();
 
-/** Top navigation deliberately retains :start, unlike sidebar/title aliases. */
+/** Top navigation keeps :start, so a namespace start and its namespace stay distinct menu targets. */
 function reskin_navigation_top_id(string $pageId): string
 {
     return trim(cleanID($pageId), ':');
 }
 
-/** Preserve the sidebar's raw-ID policy; native data-wiki-id values are already resolved. */
+/** Sidebar IDs drop :start only; native data-wiki-id values are already resolved. */
 function reskin_navigation_sidebar_id(string $pageId): string
 {
     return substr($pageId, -6) === ':start' ? substr($pageId, 0, -6) : $pageId;
@@ -50,7 +50,7 @@ function reskin_navigation_items(DOMXPath $xpath, DOMElement $list): array
 }
 
 /**
- * Parse rendered native HTML once. Retain whole-document links for titles BEFORE
+ * Parse rendered native HTML once. Collect whole-document links for titles BEFORE
  * display cleanup, and the full cleaned DOM so sidebar prose/multiple lists survive.
  * @return array{document:?DOMDocument,links:array<int,array{wiki_id:string,title:string}>,items:array}
  */
@@ -89,7 +89,7 @@ function reskin_parse_navigation(string $html): array
 
 /**
  * Native include boundary with request-local reuse of parsed output, not rendered HTML.
- * Each consumer retains native ACL/fallback/cache/plugin hooks, including NOCACHE.
+ * Each consumer goes through native ACL/fallback/cache/plugin hooks, including NOCACHE.
  * Core owns XHTML caching; changed rendered output gets a different parsed-data key.
  */
 function reskin_navigation_source(string $fragment, string $pageId, string $preferred): array
@@ -113,7 +113,7 @@ function reskin_navigation_source(string $fragment, string $pageId, string $pref
     return $model;
 }
 
-/** Current-request compatibility boundary shared by title, top menu and sidebar. */
+/** The current page's navigation source, shared by title, top menu and sidebar. */
 function reskin_current_navigation(): array
 {
     global $ID, $conf;
@@ -136,7 +136,7 @@ function reskin_navigation_fragment(string $href): string
     return $fragment !== '' ? '#' . $fragment : '';
 }
 
-/** Transform a node to the existing top-menu policy, pruning below its immediate children. */
+/** One top-menu item; children below its immediate children are pruned. */
 function reskin_navigation_top_item(array $node, string $currentId, array $variant, bool $withChildren): array
 {
     $fragment = reskin_navigation_fragment($node['href']);

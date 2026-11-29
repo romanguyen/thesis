@@ -11,7 +11,7 @@
   padding: 0.5rem 1rem;
   background: var(--bs-primary);
   color: var(--mc-color-on-brand);
-  border-radius: 999px;
+  border-radius: var(--bs-border-radius);
 }
 
 .reskin-skip:focus {
@@ -102,7 +102,7 @@
 .reskin-header-meta .reskin-lang-btn.is-current {
   background: var(--bs-primary);
   color: var(--mc-color-on-brand);
-  box-shadow: 0 4px 12px rgba(201, 75, 26, 0.28);
+  box-shadow: 0 4px 12px rgba(var(--bs-primary-rgb), 0.28);
 }
 
 .reskin-header-actions .reskin-nav-link {
@@ -126,7 +126,7 @@
 
 [data-bs-theme="dark"] .reskin-header-meta .reskin-lang-switcher,
 [data-bs-theme="dark"] .reskin-header-actions .reskin-nav-link {
-  background: linear-gradient(180deg, #23201d 0%, #1b1816 100%);
+  background: var(--bs-tertiary-bg);
   box-shadow: none;
 }
 
@@ -134,8 +134,8 @@
 [data-bs-theme="dark"] .reskin-header-meta .reskin-lang-btn:focus,
 [data-bs-theme="dark"] .reskin-header-actions .reskin-nav-link:hover,
 [data-bs-theme="dark"] .reskin-header-actions .reskin-nav-link:focus {
-  color: #ffd0b1;
-  background: rgba(255, 122, 69, 0.14);
+  color: var(--bs-link-hover-color);
+  background: rgba(var(--bs-primary-rgb), 0.14);
 }
 
 [data-bs-theme="dark"] .reskin-header-meta .reskin-lang-btn.is-current {
@@ -146,15 +146,9 @@
 
 .reskin-i18n-fallback {
   border-radius: var(--bs-border-radius);
-  border-color: #f0c78f;
-  background: #fff3df;
-  color: #7a4a1d;
-}
-
-[data-bs-theme="dark"] .reskin-i18n-fallback {
-  border-color: #4f3319;
-  background: #352216;
-  color: #ffd8b0;
+  border-color: var(--bs-warning-border-subtle);
+  background: var(--bs-warning-bg-subtle);
+  color: var(--bs-warning-text-emphasis);
 }
 
 .reskin-search form.search {
@@ -237,7 +231,7 @@
 }
 
 [data-bs-theme="dark"] #qsearch__out strong {
-  color: rgba(244, 241, 236, 0.7);
+  color: rgba(236, 236, 236, 0.7);
 }
 
 #qsearch__out ul {
@@ -420,7 +414,7 @@
   padding: 1rem;
   background: var(--mc-field-background);
   border: 1px solid var(--mc-field-border);
-  border-radius: 8px;
+  border-radius: var(--bs-border-radius);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
   z-index: 1400;
 }
@@ -486,7 +480,7 @@
 [data-bs-theme="dark"] .reskin-nav-tree h1,
 [data-bs-theme="dark"] .reskin-nav-tree h2,
 [data-bs-theme="dark"] .reskin-nav-tree h3 {
-  color: rgba(244, 241, 236, 0.8);
+  color: rgba(236, 236, 236, 0.8);
 }
 
 .reskin-nav-tree ul {
@@ -559,7 +553,7 @@
 }
 
 [data-bs-theme="dark"] .reskin-nav-tree li > ul a {
-  color: rgba(244, 241, 236, 0.75);
+  color: rgba(236, 236, 236, 0.75);
 }
 
 [data-bs-theme="dark"] .reskin-nav-tree li a.is-active,
@@ -686,7 +680,7 @@
   min-height: 3.2rem;
   padding: 0.7rem 1rem;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: var(--bs-border-radius);
   background: var(--bs-secondary-bg);
   font-weight: 600;
   text-decoration: none;
@@ -706,26 +700,26 @@
 
 [data-bs-theme="dark"] .reskin-project-eyebrow,
 [data-bs-theme="dark"] .reskin-page .reskin-project-action {
-  color: #ffab78;
+  color: var(--bs-link-color);
 }
 
 [data-bs-theme="dark"] .reskin-project-period {
-  border-color: #5c5248;
+  border-color: #474747;
 }
 
 [data-bs-theme="dark"] .reskin-project-period span:first-child,
 [data-bs-theme="dark"] .reskin-page .reskin-project-section h4 {
-  color: #c5c1bb;
+  color: #c4c4c4;
 }
 
 [data-bs-theme="dark"] .reskin-page .reskin-project-action {
-  background: #302a25;
+  background: #2a2a2a;
 }
 
 [data-bs-theme="dark"] .reskin-page .reskin-project-action:hover,
 [data-bs-theme="dark"] .reskin-page .reskin-project-action:focus-visible {
-  color: #ffbd94;
-  background: #3c2c22;
+  color: var(--bs-link-hover-color);
+  background: var(--bs-primary-bg-subtle);
 }
 
 @media (max-width: 580px) {
@@ -783,7 +777,6 @@
   content: "";
   width: 0.45rem;
   height: 0.45rem;
-  border-radius: 50%;
   background: var(--bs-primary);
 }
 
@@ -858,7 +851,7 @@
   margin-top: 1.6rem;
   padding: 1rem 1.25rem;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--bs-border-radius);
   background: var(--bs-secondary-bg);
   color: var(--bs-body-color);
   text-decoration: none;
@@ -925,27 +918,27 @@
 [data-bs-theme="dark"] .reskin-news-article-header,
 [data-bs-theme="dark"] .reskin-news-footer,
 [data-bs-theme="dark"] .reskin-news-meta > * + * {
-  border-color: #5a5146;
+  border-color: #474747;
 }
 
 [data-bs-theme="dark"] .reskin-news-body {
-  color: #e3ded8;
+  color: var(--bs-body-color);
 }
 
 [data-bs-theme="dark"] .reskin-news-meta,
 [data-bs-theme="dark"] .reskin-page .reskin-news-permalink,
 [data-bs-theme="dark"] .reskin-news-external-label {
-  color: #b6afa8;
+  color: var(--cesnet-light-grey);
 }
 
 [data-bs-theme="dark"] .reskin-page .reskin-news-external {
-  background: #2b2723;
+  background: #262626;
 }
 
 [data-bs-theme="dark"] .reskin-page .reskin-news-external:hover,
 [data-bs-theme="dark"] .reskin-page .reskin-news-external:focus-visible {
-  background: #3c2c22;
-  color: #ffbe99;
+  background: var(--bs-primary-bg-subtle);
+  color: var(--bs-link-hover-color);
 }
 
 @media (max-width: 575px) {
@@ -970,7 +963,7 @@
 .reskin-hw-drawer-image {
   max-height: min(62vh, 520px);
   object-fit: contain;
-  border-radius: 0.68rem;
+  border-radius: var(--bs-border-radius);
   border: 1px solid var(--bs-border-color);
   background: var(--bs-tertiary-bg);
   margin-bottom: 0.9rem;
@@ -1004,8 +997,8 @@
 }
 
 [data-bs-theme="dark"] .reskin-hw-drawer .offcanvas-header {
-  border-bottom-color: #5c5248;
-  background: #2b2723;
+  border-bottom-color: #474747;
+  background: #262626;
 }
 
 [data-bs-theme="dark"] .reskin-hw-drawer .btn-close {
@@ -1014,25 +1007,25 @@
 }
 
 [data-bs-theme="dark"] .reskin-hw-drawer-image {
-  border-color: #6a5d51;
+  border-color: #555555;
 }
 
 [data-bs-theme="dark"] .reskin-hw-drawer-table {
-  border-color: #5c5248;
+  border-color: #474747;
 }
 
 [data-bs-theme="dark"] .reskin-hw-drawer-table :is(th, td) {
-  border-top-color: #5c5248;
+  border-top-color: #474747;
 }
 
 [data-bs-theme="dark"] .reskin-hw-drawer-table th {
-  color: rgba(244, 241, 236, 0.78);
-  background: #2b2723;
+  color: rgba(236, 236, 236, 0.78);
+  background: #262626;
 }
 
 [data-bs-theme="dark"] .reskin-hw-drawer-table td {
-  color: rgba(244, 241, 236, 0.92);
-  background: #1f1c19;
+  color: rgba(236, 236, 236, 0.92);
+  background: #1c1c1c;
 }
 
 .reskin-site .container-xl {
@@ -1200,7 +1193,7 @@
 }
 
 [data-bs-theme="dark"] .reskin-page-info {
-  color: rgba(244, 241, 236, 0.7);
+  color: rgba(236, 236, 236, 0.7);
 }
 
 .reskin-pagetools ul {
@@ -1279,7 +1272,7 @@
 
 .reskin-footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.18);
-  color: #d0e0f0;
+  color: var(--cesnet-light-grey);
   font-size: 0.85rem;
 }
 
@@ -1317,7 +1310,7 @@
 }
 
 .reskin-topnav-subitem {
-  border-radius: 8px;
+  border-radius: var(--bs-border-radius);
   font-size: 0.9rem;
 }
 
@@ -1336,7 +1329,7 @@
   display: inline-flex;
   margin: 0.65rem 0;
   padding: 0.5rem 0.75rem;
-  border-radius: 10px;
+  border-radius: var(--bs-border-radius);
   border: 1px solid var(--bs-border-color);
   color: var(--bs-body-color);
   background: rgba(255, 255, 255, 0.58);
@@ -1346,12 +1339,12 @@
 }
 
 [data-bs-theme="dark"] .reskin-topnav-dropdown {
-  background: #1b1916;
+  background: #1c1c1c;
 }
 
 [data-bs-theme="dark"] .reskin-topnav-toggler {
   border-color: rgba(255, 255, 255, 0.16);
-  color: rgba(244, 241, 236, 0.92);
+  color: rgba(236, 236, 236, 0.92);
   background: rgba(255, 255, 255, 0.04);
 }
 
@@ -1457,7 +1450,7 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: rgba(17, 16, 15, 0.45);
+    background: rgba(0, 0, 0, 0.45);
     backdrop-filter: blur(2px);
   }
 
@@ -1816,14 +1809,23 @@
 }
 
 .reskin-brand-logo {
-  height: 48px;
+  height: 56px;
 }
 
+/* CESNET manual: Black is a logo ground (3.3) and the binary strip may run along a page's edge (6.1, 8.4). */
 .reskin-footer {
-  background: #222222;
-  border-top: 4px solid var(--bs-primary);
-  color: #e7eff6;
+  position: relative;
+  background: var(--cesnet-black);
+  color: #e6e6e6;
   padding: 3.5rem 0;
+}
+
+.reskin-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 10px;
+  background: url("../img/binary-metacentrum.svg") repeat-x 0 0 / 616px 10px;
 }
 
 .reskin-footer > .container-xl {
@@ -1839,7 +1841,7 @@
 }
 
 .reskin-footer a {
-  color: #e7eff6;
+  color: #e6e6e6;
   transition: color 0.2s ease;
 }
 
@@ -1847,13 +1849,24 @@
   color: var(--mc-color-base-white);
 }
 
-.reskin-footer .reskin-brand-logo,
-[data-bs-theme="dark"] .reskin-header .reskin-brand-logo {
-  filter: brightness(0) invert(1);
+/* The logo files keep the manual's protection zone (3.5) as padding; pull it into the container gutter so the
+   logotype lines up with the content edge while the zone stays clear. */
+:is(.reskin-header, .reskin-footer) .reskin-brand-logo {
+  margin-inline-start: -0.6rem;
+}
+
+/* Dark mode shows the two-colour negative logo (CESNET manual 3.2, for black grounds) instead of the positive one. */
+.reskin-brand-logo--negative,
+[data-bs-theme="dark"] .reskin-header .reskin-brand-logo--positive {
+  display: none;
+}
+
+[data-bs-theme="dark"] .reskin-header .reskin-brand-logo--negative {
+  display: block;
 }
 
 .reskin-footer {
-  --bs-secondary-color: #d0e0f0;
+  --bs-secondary-color: var(--cesnet-light-grey);
 }
 
 .reskin-header-shell {
@@ -1906,7 +1919,7 @@
 }
 
 .reskin-header-shell.is-compact .reskin-brand-logo {
-  height: 36px;
+  height: 44px;
 }
 
 .reskin-topnav-link {
@@ -2017,7 +2030,7 @@
   }
 
   .reskin-header-shell .reskin-header--top .reskin-brand-logo {
-    height: 32px;
+    height: 40px;
   }
 
   .reskin-header--top .reskin-header-meta .reskin-lang-btn {
@@ -2037,17 +2050,17 @@
 
 @media (max-width: 359px) {
   .reskin-header-shell.is-compact .reskin-header--top .reskin-brand-logo {
-    height: 24px;
+    height: 36px;
   }
 }
 
 @media (max-width: 767px) {
   .reskin-header-shell.has-mobile-controls .reskin-header--top .reskin-brand-logo {
-    height: 44px;
+    height: 48px;
   }
 
   .reskin-header-shell.has-mobile-controls.is-compact .reskin-header--top .reskin-brand-logo {
-    height: 36px;
+    height: 40px;
   }
 
   .has-mobile-controls .reskin-header-menu {
@@ -2070,6 +2083,28 @@
   .reskin-header-shell {
     position: static;
   }
+}
+
+/* CESNET design manual 6.1 binary motif: "metacentrum" in 7-bit ASCII, 1 = upper square, 0 = lower square (img/README.md). */
+.reskin-binary-strip {
+  height: 10px;
+  background: url("../img/binary-metacentrum.svg") repeat-x 0 0 / 616px 10px;
+}
+
+/* Its first letter ("m", 1101101) marks section and page titles. */
+.reskin-section-head h2::before,
+.reskin-page h1::before {
+  content: "";
+  display: block;
+  width: 53px;
+  height: 10px;
+  margin-bottom: 0.875rem;
+  background: url("../img/binary-m.svg") no-repeat 0 0 / 53px 10px;
+}
+
+/* News articles already carry their own label above the title. */
+.reskin-page .reskin-news-article h1::before {
+  content: none;
 }
 
 /* Dark Mode Overrides */

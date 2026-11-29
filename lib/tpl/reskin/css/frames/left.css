@@ -37,7 +37,7 @@
 }
 
 .reskin-layout-left .reskin-metrics--inline {
-  padding-top: 0.35rem;
+  padding-top: 1.75rem; /* room for the binary title mark above the heading */
   padding-bottom: 1.5rem;
 }
 

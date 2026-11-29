@@ -13,7 +13,8 @@ if (reskin_variant_context()['style'] === 'metacentrum') {
     ]);
     return;
 }
-$footerLogo = tpl_basedir() . 'img/metacentrum_RGB.svg';
+// The footer is black in both colour modes: CESNET manual 3.2 two-colour negative.
+$footerLogo = tpl_basedir() . 'img/metacentrum_negative.svg';
 ?>
 <footer class="reskin-footer mt-auto">
     <div class="container-xl py-5">

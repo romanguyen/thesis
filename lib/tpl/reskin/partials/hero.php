@@ -19,8 +19,9 @@ $inline = $options['inline'] ?? false;
                         src="<?php echo hsc($model['image_url']); ?>"
                         alt="<?php echo hsc($model['image_alt']); ?>"
                     >
-                    <div class="reskin-hero-rings position-absolute z-2"></div>
                 </div>
+                <?php // CESNET manual 6.1: the binary strip of "metacentrum" sits under the picture like the squares under the logotype. ?>
+                <div class="reskin-binary-strip reskin-hero-strip" aria-hidden="true"></div>
             </div>
         </div>
     </div>

@@ -39,3 +39,24 @@ layouts. This provenance does not expand the supplied artwork's usage rights.
 <https://www.cesnet.cz/gimg/default/2/8/4/284-580-326.jpg>, which the homepage
 hero previously hotlinked from cesnet.cz. It is CESNET's own image; the copy only
 removes the runtime dependency and grants no new usage rights.
+
+## CESNET design manual assets — 2026-11-29
+
+Derived from the CESNET design manual (`Logo_manual_CESNET.pdf`, version 02/2019, cesnet.cz). MetaCentrum is a
+CESNET sub-brand whose colour is Orange `#F27930`.
+
+- `favicon.svg` (manual 10.1): a square with sharp corners in Orange with a white lowercase "c". The glyph is the
+  "c" of the orange "cesnet" tag in `reference-metacentrum-logo.svg`, scaled to the square (no new artwork).
+  `apple-touch-icon.png` is its 180×180 rendering (`rsvg-convert`).
+- `metacentrum_negative.svg` (manual 3.2, two-colour negative for black grounds): `metacentrum_RGB.svg` with the
+  grey `#5a5a5a` fill replaced by white; orange tag and squares unchanged. Used by the black footer and the dark-mode
+  header instead of the former `filter: brightness(0) invert(1)`, which turned the whole logo white.
+- `binary-metacentrum.svg` (manual 6.1, binary strip): every letter of "metacentrum" in 7-bit ASCII
+  (`1101101 1100101 1110100 1100001 1100011 1100101 1101110 1110100 1110010 1110101 1101101`), 1 = upper square,
+  0 = lower square, 5 px squares with a 3 px gap (60 % of the square, as in the manual). The trailing gap is included,
+  so the 616×10 tile repeats seamlessly. `binary-m.svg` is the first letter alone (7 squares, no trailing gap).
+
+The padded `metacentrum_RGB.svg` viewBox is the manual's protection zone (3.5: X = the logotype's x-height). The
+header/footer pull it into the container gutter with a negative inline margin; they never crop it.
+
+This provenance grants no new usage rights; the README's earlier licence note applies.

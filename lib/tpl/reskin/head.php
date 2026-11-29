@@ -16,8 +16,9 @@ $reskinLangTargets = $reskinContext['language_targets'];
     <?php endif; ?>
     <?php $GLOBALS['JSINFO']['reskinPublicPages'] = RESKIN_ANALYTICS_PAGES; // read by js/analytics.js ?>
     <?php tpl_metaheaders() ?>
-    <?php // The template ships only an SVG icon; tpl_favicon() would link the missing images/favicon.ico and apple-touch-icon.png. ?>
+    <?php // Template-owned icons (CESNET manual 10.1); tpl_favicon() would link the missing images/favicon.ico and apple-touch-icon.png. ?>
     <link rel="icon" type="image/svg+xml" href="<?php echo tpl_basedir(); ?>img/favicon.svg" />
+    <link rel="apple-touch-icon" href="<?php echo tpl_basedir(); ?>img/apple-touch-icon.png" />
     <?php tpl_includeFile('meta.html') ?>
 
     <?php foreach ($reskinLangTargets as $code => $target) : ?>

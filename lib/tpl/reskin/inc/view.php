@@ -156,7 +156,7 @@ function reskin_page_header_html(string $headingHtml, array $breadcrumbs, string
  * MetaCentrum brings its own frame, so its chooser offers styles only; the other styles also offer the layout.
  * @param array{language_targets:array,variant_links:array{layouts:array<string,string>,styles:array<string,string>},variant:array{layout:string,style:string}} $context
  * @return array{
- *   brand_url:string,logo_url:string,navigation_header:bool,design_layout:bool,mobile_navigation:bool,labels:array<string,string>,
+ *   brand_url:string,logo_url:string,logo_negative_url:string,navigation_header:bool,design_layout:bool,mobile_navigation:bool,labels:array<string,string>,
  *   languages:list<array{code:string,label:string,url:string,class:string,title:string,current:bool}>,
  *   layouts:list<array{label:string,url:string,icon:string,title:string,current:bool}>,
  *   styles:list<array{label:string,url:string,icon:string,title:string,current:bool}>,logout:array{url:string,label:string}|null,
@@ -223,6 +223,8 @@ function reskin_header_model(array $context): array
         'brand_url' => reskin_i18n_link('start'),
         'logo_url' => tpl_basedir() . 'img/' . ($context['variant']['style'] === 'metacentrum'
             ? 'reference-metacentrum-logo.svg' : 'metacentrum_RGB.svg'),
+        // CESNET manual 3.2: two-colour negative (white name, orange tag and squares) for black/dark grounds.
+        'logo_negative_url' => tpl_basedir() . 'img/metacentrum_negative.svg',
         'navigation_header' => true,
         'design_layout' => $context['variant']['style'] === 'metacentrum',
         'mobile_navigation' => $context['show']['sidebar_offcanvas'],

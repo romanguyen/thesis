@@ -17,7 +17,9 @@ $reskinHeader = reskin_header_model($reskinContext);
         <div class="container-xl">
             <div class="d-flex align-items-center justify-content-between gap-3 py-3 reskin-header-row">
                 <a class="reskin-brand d-flex align-items-center text-decoration-none" href="<?php echo hsc($reskinHeader['brand_url']); ?>">
-                    <img class="reskin-brand-logo reskin-brand-logo--header" src="<?php echo hsc($reskinHeader['logo_url']); ?>" alt="MetaCentrum">
+                    <img class="reskin-brand-logo reskin-brand-logo--header reskin-brand-logo--positive" src="<?php echo hsc($reskinHeader['logo_url']); ?>" alt="MetaCentrum">
+                    <?php // Dark mode shows the manual's two-colour negative instead (CSS swaps them; the hidden one leaves the accessibility tree). ?>
+                    <img class="reskin-brand-logo reskin-brand-logo--header reskin-brand-logo--negative" src="<?php echo hsc($reskinHeader['logo_negative_url']); ?>" alt="MetaCentrum">
                 </a>
 
                 <div class="d-flex align-items-center gap-2 reskin-header-actions">

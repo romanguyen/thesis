@@ -109,10 +109,9 @@
   }
 }
 
-/* Visual parity: the dark theme predates Bootstrap's colour modes, so native controls, code and <mark> kept light values. */
+/* Visual parity: the dark theme predates Bootstrap's colour modes, so native controls and <mark> kept light values. */
 [data-bs-theme="dark"] {
   color-scheme: normal;
-  --bs-code-color: #d63384;
   --bs-highlight-color: #212529;
   --bs-border-color-translucent: rgba(0, 0, 0, 0.175);
 }
@@ -215,7 +214,7 @@
 }
 
 [data-bs-theme="dark"] :is(.reskin-pageid-cs-resources-hardware-start, .reskin-pageid-en-resources-hardware-start) .reskin-page > .level1 > p {
-  color: rgba(244, 241, 236, 0.78);
+  color: rgba(236, 236, 236, 0.78);
 }
 
 :is(.reskin-pageid-cs-resources-hardware-start, .reskin-pageid-en-resources-hardware-start) .reskin-page .table {
@@ -286,17 +285,17 @@
 }
 
 [data-bs-theme="dark"] :is(.reskin-pageid-cs-resources-hardware-start, .reskin-pageid-en-resources-hardware-start) .reskin-page table.inline {
-  background: #1f1c19;
-  color: rgba(244, 241, 236, 0.92);
+  background: #1c1c1c;
+  color: rgba(236, 236, 236, 0.92);
 }
 
 [data-bs-theme="dark"] :is(.reskin-pageid-cs-resources-hardware-start, .reskin-pageid-en-resources-hardware-start) .reskin-page table.inline td {
-  border-top-color: #5c5248;
-  color: rgba(244, 241, 236, 0.92);
+  border-top-color: #474747;
+  color: rgba(236, 236, 236, 0.92);
 }
 
 [data-bs-theme="dark"] :is(.reskin-pageid-cs-resources-hardware-start, .reskin-pageid-en-resources-hardware-start) .reskin-page .table:nth-of-type(2) table.inline td:nth-child(1) {
-  color: rgba(244, 241, 236, 0.88);
+  color: rgba(236, 236, 236, 0.88);
 }
 
 :is(.reskin-pageid-cs-variants-news, .reskin-pageid-en-variants-news) .reskin-page .toc {
@@ -399,19 +398,19 @@
 
 [data-bs-theme="dark"] :is(.reskin-pageid-cs-variants-news, .reskin-pageid-en-variants-news) .reskin-page .section_highlight_wrapper > h2:not(#archiv_novinek):not(#news_archive) + .level2 p:last-child,
 [data-bs-theme="dark"] :is(.reskin-pageid-cs-variants-news, .reskin-pageid-en-variants-news) .reskin-page > h2:not(#archiv_novinek):not(#news_archive) + .level2 p:last-child {
-  color: rgba(244, 241, 236, 0.72);
+  color: rgba(236, 236, 236, 0.72);
 }
 
 [data-bs-theme="dark"] :is(.reskin-pageid-cs-variants-news, .reskin-pageid-en-variants-news) .reskin-page .section_highlight_wrapper > h2:not(#archiv_novinek):not(#news_archive) + .level2 p:last-child em,
 [data-bs-theme="dark"] :is(.reskin-pageid-cs-variants-news, .reskin-pageid-en-variants-news) .reskin-page > h2:not(#archiv_novinek):not(#news_archive) + .level2 p:last-child em {
-  color: rgba(244, 241, 236, 0.9);
+  color: rgba(236, 236, 236, 0.9);
 }
 
 [data-bs-theme="dark"] :is(.reskin-pageid-cs-variants-news, .reskin-pageid-en-variants-news) .reskin-page .section_highlight_wrapper > h2:not(#archiv_novinek):not(#news_archive) + .level2 p:last-child a:first-child::before,
 [data-bs-theme="dark"] :is(.reskin-pageid-cs-variants-news, .reskin-pageid-en-variants-news) .reskin-page > h2:not(#archiv_novinek):not(#news_archive) + .level2 p:last-child a:first-child::before,
 [data-bs-theme="dark"] :is(.reskin-pageid-cs-variants-news, .reskin-pageid-en-variants-news) .reskin-page .section_highlight_wrapper > h2:not(#archiv_novinek):not(#news_archive) + .level2 p:last-child a:first-child::after,
 [data-bs-theme="dark"] :is(.reskin-pageid-cs-variants-news, .reskin-pageid-en-variants-news) .reskin-page > h2:not(#archiv_novinek):not(#news_archive) + .level2 p:last-child a:first-child::after {
-  color: rgba(244, 241, 236, 0.58);
+  color: rgba(236, 236, 236, 0.58);
 }
 
 :is(.reskin-pageid-cs-outages-start, .reskin-pageid-en-outages-start) .reskin-page .toc,
@@ -514,6 +513,81 @@
   font-weight: 700;
 }
 
+/* CESNET manual 9.1 (slide layout) on wiki content: square bullets in the brand colour, en dash sub-items,
+   1 pt rules in the brand colour. Pages that restyle their lists (FAQ, services, news) keep their own markers. */
+.reskin-page ul {
+  list-style-type: square;
+}
+
+.reskin-page ul ul {
+  list-style-type: "\2013\00a0\00a0";
+}
+
+.reskin-page li::marker {
+  color: var(--bs-primary);
+}
+
+.reskin-page ul ul > li::marker {
+  color: var(--bs-secondary-color);
+}
+
+.reskin-page ol > li::marker {
+  color: var(--bs-link-color);
+  font-weight: 700;
+}
+
+.reskin-page hr {
+  border: 0;
+  border-top: 1px solid var(--bs-primary);
+  opacity: 1;
+}
+
+.reskin-page blockquote {
+  margin: 1.5rem 0;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 4px solid var(--bs-primary);
+  color: var(--bs-secondary-color);
+  font-size: 1.125rem;
+}
+
+/* Inline code reads as code, not as a pink link-like accent. */
+.reskin-page code {
+  padding: 0.1em 0.35em;
+  background: var(--bs-tertiary-bg);
+  color: var(--bs-body-color);
+  font-size: 0.9em;
+}
+
+.reskin-page pre {
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--bs-primary);
+  background: var(--bs-tertiary-bg);
+  font-size: 0.875rem;
+}
+
+.reskin-page pre code {
+  padding: 0;
+  background: none;
+}
+
+/* Data tables: header row on the table-header surface with a brand rule (scoped page tables keep their own rules). */
+.reskin-page table.inline {
+  border-collapse: collapse;
+}
+
+.reskin-page table.inline :is(th, td) {
+  padding: 0.5rem 0.875rem;
+  border: 0;
+  border-bottom: 1px solid var(--bs-table-border-color, var(--bs-border-color));
+}
+
+.reskin-page table.inline th {
+  background: var(--mc-table-header);
+  border-bottom: 2px solid var(--bs-primary);
+  color: var(--mc-color-base-black);
+  font-weight: 700;
+}
+
 .reskin-page h3 {
   font-size: clamp(1.375rem, 2vw, 1.75rem);
   line-height: 1.3;
@@ -588,7 +662,7 @@
   padding: 1.25rem 1.25rem 0.5rem;
   border: 1px solid var(--mc-card-border);
   border-bottom: 0;
-  border-radius: 8px 8px 0 0;
+  border-radius: var(--bs-border-radius) var(--bs-border-radius) 0 0;
   background: var(--mc-card-background);
   font-size: clamp(1.25rem, 1.6vw, 1.5rem);
 }
@@ -597,7 +671,7 @@
   padding: 0.25rem 1.25rem 1.25rem;
   border: 1px solid var(--mc-card-border);
   border-top: 0;
-  border-radius: 0 0 8px 8px;
+  border-radius: 0 0 var(--bs-border-radius) var(--bs-border-radius);
   background: var(--mc-card-background);
 }
 
@@ -831,7 +905,7 @@ html {
   background: var(--mc-card-background);
   border: 1px solid var(--mc-card-border);
   border-bottom: none;
-  border-radius: 8px 8px 0 0;
+  border-radius: var(--bs-border-radius) var(--bs-border-radius) 0 0;
   padding: 1.25rem 1.5rem 0.75rem;
   margin-top: 1.5rem;
   position: relative;
@@ -846,14 +920,14 @@ html {
   right: -1px;
   height: 4px;
   background: var(--mc-card-border);
-  border-radius: 8px 8px 0 0;
+  border-radius: var(--bs-border-radius) var(--bs-border-radius) 0 0;
 }
 
 .reskin-site:is( .reskin-pageid-cs-outages-start, .reskin-pageid-en-outages-start ) .reskin-page .section_highlight_wrapper > h2 + .level2,
 .reskin-site:is( .reskin-pageid-cs-outages-start, .reskin-pageid-en-outages-start ) .reskin-page > h2 + .level2 {
   border: 1px solid var(--mc-card-border);
   border-top: none;
-  border-radius: 0 0 8px 8px;
+  border-radius: 0 0 var(--bs-border-radius) var(--bs-border-radius);
   padding: 0.5rem 1.5rem 1.25rem;
   margin-bottom: 1.5rem;
 }

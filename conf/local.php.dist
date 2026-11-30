@@ -27,3 +27,6 @@
 //$conf['plugin']['translation']['copytrans'] = 1;
 //$conf['plugin']['translation']['redirectstart'] = 0;
 //$conf['plugin']['translation']['skiptrans'] = '^:(wiki|playground)(:|$)';
+// vshare video embeds ({{youtube>ID}}): the template's no-referrer policy makes YouTube refuse plain embeds
+// ("Error 153"); extrahard sends only the wiki's origin from the embed and sandboxes it.
+//$conf['plugin']['vshare']['extrahard'] = 1;

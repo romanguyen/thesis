@@ -60,3 +60,11 @@ html[lang="cs"] .b5-l[lang="en"] {
 [data-bs-theme="dark"] .b5-logo {
   filter: brightness(0) invert(1);
 }
+
+/* vshare video ({{youtube>ID?WxH}}): the page sets the size as an inline style, so keep it as the maximum and
+   shrink at 16:9 on narrow screens instead of overflowing; !important beats the inline height. */
+iframe.vshare {
+  max-width: 100%;
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+}

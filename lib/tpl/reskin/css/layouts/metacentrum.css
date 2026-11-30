@@ -604,6 +604,13 @@ th.reskin-update-date {
   block-size: auto;
 }
 
+/* vshare video ({{youtube>ID?WxH}}): the page sets the size as an inline style, so keep it as the maximum and
+   shrink at 16:9 on narrow screens instead of overflowing; !important beats the inline height. */
+.reskin-page iframe.vshare {
+  block-size: auto !important;
+  aspect-ratio: 16 / 9;
+}
+
 .reskin-page :is(.medialeft, .mediaright) {
   margin-block-end: 1rem;
 }

@@ -146,15 +146,39 @@ function reskin_home_story_date(string $dayMonth, string $year, string $lang): a
     return ['date' => $iso !== '' ? reskin_i18n_format_card_date($iso, $lang) : trim($dayMonth . '/' . $year, '/'), 'date_iso' => $iso];
 }
 
-/** Installation-base boundary for project-relative illustration paths; external URLs remain untouched. */
-function reskin_home_story_image_url(string $image): string
+/** Widest image the 16:9 story slot crops; wider event artwork (banners, posters) is shown whole on the slot background. */
+const RESKIN_STORY_CROP_MAX_RATIO = 1.9;
+/** Width the news articles request for their images, so a card and its article share one resized file. */
+const RESKIN_STORY_MEDIA_WIDTH = 800;
+
+/**
+ * Story image cell: a template path (`lib/tpl/reskin/img/…`, prefixed with the installation base), an existing wiki
+ * media ID (native fetch URL; no URL when the reader may not read it) or anything else, passed through unchanged.
+ * @return array{url:string,whole:bool}
+ */
+function reskin_home_story_image(string $image): array
 {
-    return str_starts_with($image, 'lib/tpl/reskin/img/') ? DOKU_BASE . $image : $image;
+    $image = trim($image);
+    if (str_starts_with($image, 'lib/tpl/reskin/img/')) return ['url' => DOKU_BASE . $image, 'whole' => false];
+    if ($image === '' || str_starts_with($image, '/') || str_contains($image, '://')) return ['url' => $image, 'whole' => false];
+
+    $id = cleanID($image);
+    $file = mediaFN($id);
+    if ($id === '' || !is_file($file)) return ['url' => $image, 'whole' => false];
+    if (auth_quickaclcheck($id) < AUTH_READ) return ['url' => '', 'whole' => false];
+
+    $size = @getimagesize($file);
+    $width = $size[0] ?? 0;
+    $height = $size[1] ?? 0;
+    return [
+        'url' => ml($id, $width > RESKIN_STORY_MEDIA_WIDTH ? ['w' => RESKIN_STORY_MEDIA_WIDTH] : [], true, '&'),
+        'whole' => $height > 0 && $width / $height > RESKIN_STORY_CROP_MAX_RATIO,
+    ];
 }
 
 /**
  * @param string|null $lang
- * @return array<int, array{date:string,date_iso:string,year:string,title:string,url:string,image:string}>
+ * @return array<int, array{date:string,date_iso:string,year:string,title:string,url:string,image:string,image_whole:bool}>
  */
 function reskin_i18n_start_story_cards(?string $lang = null): array
 {
@@ -163,11 +187,13 @@ function reskin_i18n_start_story_cards(?string $lang = null): array
     $rows = reskin_i18n_home_fragment_rows(RESKIN_FRAGMENT_STORIES, 5, $lang);
     $cards = [];
     foreach ($rows as $row) {
+        $image = reskin_home_story_image($row[4]);
         $cards[] = [
             'year' => $row[1],
             'title' => $row[2],
             'url' => reskin_i18n_home_link($row[3]),
-            'image' => reskin_home_story_image_url($row[4]),
+            'image' => $image['url'],
+            'image_whole' => $image['whole'],
         ] + reskin_home_story_date($row[0], $row[1], $lang);
     }
 

@@ -432,6 +432,12 @@
   background-color: var(--mc-table-header-sorted);
 }
 
+/* Event artwork wider than the slot (banners, posters): whole, centred on the slot background, never cropped. */
+.reskin-story-image--whole {
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
 .reskin-story-image::after {
   position: absolute;
   inset: 0;

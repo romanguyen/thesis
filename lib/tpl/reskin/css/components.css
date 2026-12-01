@@ -2142,3 +2142,53 @@
 [data-bs-theme="dark"] .reskin-page-toc {
   border-color: var(--bs-border-color);
 }
+
+/* Analytics consent (partials/analytics-consent.php): the site's last child, sticky at the viewport bottom, so at the
+   page end it follows the footer instead of covering it. js/analytics.js publishes its height for focus scrolling. */
+html {
+  scroll-padding-bottom: var(--analytics-consent-block-size, 0px);
+}
+
+.reskin-consent {
+  position: sticky;
+  bottom: 0;
+  z-index: 1030; /* below Bootstrap drawers and backdrops (1040+) */
+  padding-block: 1rem;
+  background: var(--bs-body-bg);
+  border-top: 1px solid var(--bs-border-color);
+}
+
+.reskin-consent[hidden] {
+  display: none;
+}
+
+.reskin-consent:focus {
+  outline: none;
+}
+
+.reskin-consent-title {
+  font-weight: 600;
+}
+
+.reskin-consent-open {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+.reskin-consent-open:hover,
+.reskin-consent-open:focus {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media print {
+  .reskin-consent,
+  .reskin-consent-open {
+    display: none !important;
+  }
+}

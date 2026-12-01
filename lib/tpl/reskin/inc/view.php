@@ -237,3 +237,21 @@ function reskin_header_model(array $context): array
         'elements_url' => reskin_local_asset('vendor/metacentrum/mc-elements.js')['url'],
     ];
 }
+
+/**
+ * Analytics consent prompt, rendered hidden after the footer on analytics pages; js/analytics.js shows it while no
+ * valid choice is stored. MetaCentrum uses the design's info Alert, CESNET a Bootstrap bar.
+ * @return array{design:bool,labels:array{title:string,text:string,allow:string,decline:string}}
+ */
+function reskin_analytics_consent_model(bool $design): array
+{
+    return [
+        'design' => $design,
+        'labels' => [
+            'title' => reskin_i18n_t('analytics_consent_title'),
+            'text' => reskin_i18n_t('analytics_consent_text'),
+            'allow' => reskin_i18n_t('analytics_consent_allow'),
+            'decline' => reskin_i18n_t('analytics_consent_decline'),
+        ],
+    ];
+}

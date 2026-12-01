@@ -40,7 +40,7 @@ function reskin_variant_context(): array
 
 /**
  * The only reader of DokuWiki's request globals, so the rest of request preparation takes plain inputs and is testable.
- * @return array{id:string,action:mixed,historical:bool,variant:array{layout:string,style:string},fallback_from:string,news_page:int,start:string,sidebar:string}
+ * @return array{id:string,action:mixed,historical:bool,anonymous:bool,variant:array{layout:string,style:string},fallback_from:string,news_page:int,start:string,sidebar:string}
  */
 function reskin_request_state(): array
 {
@@ -49,6 +49,7 @@ function reskin_request_state(): array
         'id' => (string) $ID,
         'action' => $ACT,
         'historical' => !empty($REV) || !empty($DATE_AT),
+        'anonymous' => $INPUT->server->str('REMOTE_USER') === '',
         'variant' => reskin_variant_context(),
         'fallback_from' => $INPUT->str('fallback_from'),
         'news_page' => $INPUT->int('page', 1),
@@ -136,9 +137,9 @@ function reskin_page_visibility(string $base, string $startPage, string $layout,
 
 /**
  * Prepare one stable page model; native content/TOC rendering still happens later in main.
- * @param array{id:string,action:mixed,historical?:bool,variant:array{layout:string,style:string},fallback_from:string,start:string,sidebar:string} $request
+ * @param array{id:string,action:mixed,historical?:bool,anonymous?:bool,variant:array{layout:string,style:string},fallback_from:string,start:string,sidebar:string} $request
  * @return array{
- *   request:array{id:string,action:mixed,historical?:bool,variant:array{layout:string,style:string},fallback_from:string,start:string,sidebar:string},
+ *   request:array{id:string,action:mixed,historical?:bool,anonymous?:bool,variant:array{layout:string,style:string},fallback_from:string,start:string,sidebar:string},
  *   page:array{lang:string,base:string,localized:bool,id:string},variant:array{layout:string,style:string},
  *   show:array{
  *     sidebar_aside:bool,top_navigation:bool,sidebar_mobile_trigger:bool,sidebar_offcanvas:bool,
@@ -150,7 +151,7 @@ function reskin_page_visibility(string $base, string $startPage, string $layout,
  *   language_targets:array<string,array{label:string,url:string,url_abs:string,current:bool,available:bool,resolved_lang:string}>,
  *   variant_links:array{layouts:array{left:string,top:string},styles:array{cesnet:string,metacentrum:string,bootstrap5:string}},
  *   fallback_notice:string|null,outdated_notice:string,
- *   hardware:bool,hardware_catalog_url:string,page_class:string
+ *   hardware:bool,hardware_catalog_url:string,page_class:string,analytics:bool
  * }
  */
 function reskin_page_context(array $request): array
@@ -183,5 +184,7 @@ function reskin_page_context(array $request): array
         'hardware' => $hardware,
         'hardware_catalog_url' => $hardware ? (DOKU_BASE . 'lib/exe/fetch.php?media=' . rawurlencode(RESKIN_MEDIA_HARDWARE_CATALOG)) : '',
         'page_class' => 'reskin-pageid-' . ($pageClass !== '' ? $pageClass : 'start'),
+        // Tracker, consent prompt and its footer control: anonymous page views only (js/analytics.js).
+        'analytics' => $show && !empty($request['anonymous']),
     ];
 }

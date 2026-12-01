@@ -38,7 +38,7 @@ $reskinLangTargets = $reskinContext['language_targets'];
         <?php // Paint the sidebar shell first instead of the native fallback; a failed load only unblocks rendering. ?>
         <script type="module" blocking="render" src="<?php echo hsc(reskin_local_asset('vendor/metacentrum/mc-elements.js')['url']); ?>"></script>
     <?php endif; ?>
-    <?php if ($ACT === 'show' && $INPUT->server->str('REMOTE_USER') === '') : ?>
+    <?php if ($reskinContext['analytics']) : ?>
         <script defer src="<?php echo hsc(reskin_local_asset('js/analytics.js')['url']); ?>"></script>
     <?php endif; ?>
 </head>

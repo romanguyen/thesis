@@ -316,6 +316,62 @@ body.reskin-body:not(:has([data-design-ready])) {
   font-weight: var(--mc-font-weight-bold);
 }
 
+/* Analytics consent: the design's info Alert in a bar that is the site's last child and sticks to the viewport bottom,
+   so at the page end it follows the footer. js/analytics.js publishes its height for focus scrolling. */
+html {
+  scroll-padding-block-end: var(--analytics-consent-block-size, 0px);
+}
+
+.reskin-consent {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 1030; /* with the sidebar header, below Bootstrap drawers (1040+) */
+  background: var(--mc-page-background);
+}
+
+.reskin-consent[hidden] {
+  display: none;
+}
+
+.reskin-consent:focus {
+  outline: none;
+}
+
+.reskin-consent .mc-page-container {
+  padding-block: 0.5rem;
+}
+
+.reskin-consent .mc-alert__action {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-end: 0;
+}
+
+/* Looks like the footer's other links. */
+.reskin-consent-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cds-link-primary);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.reskin-consent-open:focus-visible {
+  outline: 2px solid var(--cds-focus);
+  outline-offset: 2px;
+}
+
+@media print {
+  .reskin-consent,
+  .reskin-consent-open {
+    display: none;
+  }
+}
+
 /* --- Page sections --- */
 
 .reskin-section {

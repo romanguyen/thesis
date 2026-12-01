@@ -1,6 +1,6 @@
 <?php
 if (!defined('DOKU_INC')) die();
-/** @var array{content_html:string,tagline:string,copyright:string,asset_base:string} $model Contact details come only from the localized `footer` page. */
+/** @var array{content_html:string,tagline:string,copyright:string,asset_base:string,analytics_settings:string} $model Contact details come only from the localized `footer` page; a non-empty `analytics_settings` adds the consent-prompt control. */
 ?>
 <div class="reskin-design-footer" data-design-footer>
     <mc-footer>
@@ -10,6 +10,9 @@ if (!defined('DOKU_INC')) die();
                 <div class="reskin-footer-wiki"><?php echo $model['content_html']; ?></div>
             <?php endif; ?>
             <p><a href="https://pki.cesnet.cz">CESNET PKI</a> · <a href="https://www.egi.eu">EGI.eu</a></p>
+            <?php if ($model['analytics_settings'] !== '') : ?>
+                <p data-analytics-consent-slot hidden><button type="button" class="reskin-consent-open" data-analytics-consent-open><?php echo hsc($model['analytics_settings']); ?></button></p>
+            <?php endif; ?>
         </div>
         <div class="reskin-design-footer-fallback" aria-label="MetaCentrum, CESNET, e-INFRA CZ">
             <a href="https://metacentrum.cz"><img src="<?php echo hsc($model['asset_base']); ?>reference-metacentrum-logo.svg" alt="MetaCentrum"></a>

@@ -196,6 +196,7 @@ $reskinPageIdClass = $reskinContext['page_class'];
         <?php if ($reskinDesign) echo '</div>'; ?></main>
 
         <?php require __DIR__ . '/footer.php'; ?>
+        <?php if ($reskinContext['analytics']) reskin_render_partial('analytics-consent', reskin_analytics_consent_model($reskinDesign)); ?>
     </div>
 
     <div class="no"><?php tpl_indexerWebBug() ?></div>

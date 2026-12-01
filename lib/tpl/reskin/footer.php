@@ -10,6 +10,7 @@ if (reskin_variant_context()['style'] === 'metacentrum') {
         'tagline' => reskin_i18n_t('footer_tagline'),
         'copyright' => '© ' . date('Y') . ' CESNET',
         'asset_base' => tpl_basedir() . 'img/',
+        'analytics_settings' => $reskinContext['analytics'] ? reskin_i18n_t('analytics_settings') : '',
     ]);
     return;
 }
@@ -45,6 +46,10 @@ $footerLogo = tpl_basedir() . 'img/metacentrum_negative.svg';
         <div class="reskin-footer-bottom mt-4 pt-4">
             <div class="d-flex flex-column flex-md-row gap-2 justify-content-between">
                 <span>&copy; 1991–<?php echo date('Y'); ?> CESNET, z. s. p. o.</span>
+                <?php if ($reskinContext['analytics']) : ?>
+                    <?php // Reopens the consent prompt; js/analytics.js reveals it only where the prompt can work. ?>
+                    <button type="button" class="reskin-consent-open" data-analytics-consent-slot data-analytics-consent-open hidden><?php echo hsc(reskin_i18n_t('analytics_settings')); ?></button>
+                <?php endif; ?>
             </div>
         </div>
     </div>

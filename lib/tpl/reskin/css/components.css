@@ -106,7 +106,9 @@
 }
 
 .reskin-header-actions .reskin-nav-link {
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
   height: var(--mc-control-height);
   border-radius: var(--bs-border-radius);
   border: 1px solid var(--mc-field-border);

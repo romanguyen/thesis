@@ -2,9 +2,12 @@
    Palette: snapshot of metacentrum-design/src/tokens/tokens.json at revision 30de28a (2026-11-21, token JSON SHA-256
    ae07c8762bf25d1a654666510712a3a3e9991e9de1b4f1ac42d8c39f1252a11f), limited to the tokens used here; source names kept.
    It has no dark values: the dark block is wiki-owned. MetaCentrum loads the design's own tokens instead. */
-/* Source Code Pro, the CESNET design manual's monospaced face (02/2019, 5.4: Regular and Bold) and the only web font used here
-   (--bs-font-monospace), self-hosted: latin + latin-ext (Czech). Files and unicode ranges from @fontsource/source-code-pro
-   5.3.1 (npm); licence: SIL OFL 1.1, ../fonts/source-code-pro/OFL.txt. */
+/* The two web fonts, both self-hosted: latin + latin-ext (Czech), files and unicode ranges from Fontsource 5.3.1 (npm),
+   licence SIL OFL 1.1 (../fonts/<family>/OFL.txt). Source Code Pro is the CESNET design manual's monospaced face (02/2019,
+   5.4: Regular and Bold; --bs-font-monospace). Source Sans 3 is the current release of the manual's supplementary face
+   Source Sans Pro (5.3, allowed online): body text where Avenir is not installed (--cesnet-font-sans). Its real Medium
+   serves Bootstrap's 500 (headings, .fw-medium); Regular and Bold have italics, other weights fall back to the nearest one.
+   Browsers download a face only when text needs it, so systems with Avenir normally fetch no Source Sans 3 file. */
 @font-face {
   font-family: "Source Code Pro";
   font-style: normal;
@@ -38,6 +41,114 @@
   font-weight: 700;
   font-display: swap;
   src: url("../fonts/source-code-pro/source-code-pro-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/source-sans-3/source-sans-3-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/source-sans-3/source-sans-3-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/source-sans-3/source-sans-3-latin-ext-400-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/source-sans-3/source-sans-3-latin-400-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/source-sans-3/source-sans-3-latin-ext-500-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/source-sans-3/source-sans-3-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/source-sans-3/source-sans-3-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/source-sans-3/source-sans-3-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/source-sans-3/source-sans-3-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/source-sans-3/source-sans-3-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/source-sans-3/source-sans-3-latin-ext-700-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/source-sans-3/source-sans-3-latin-700-italic.woff2") format("woff2");
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
@@ -88,7 +199,7 @@
 
 /* Avenir (CESNET manual 5.1) from the visitor's own system: Avenir has no 600 face, so browsers substituted different faces
    for semibold (Chromium Heavy, Firefox lighter). These local() faces pin each weight, with 600 on Medium. Nothing is
-   downloaded; where Avenir is not installed every face fails and the stack continues with Arial as before. */
+   downloaded; where Avenir is not installed every face fails and the stack continues with Source Sans 3. */
 @font-face {
   font-family: "Reskin Avenir";
   font-style: normal;
@@ -160,8 +271,9 @@
 }
 
 /* CESNET design manual 02/2019 (cesnet.cz, "Logo manual CESNET"), by its names. 2.1 primary and 2.2 supplementary colours;
-   MetaCentrum is a CESNET sub-brand whose colour is Orange (= --mc-color-base-orange). 5.1-5.2 type: Avenir is the brand face
-   (installed on Apple systems; not distributed here), Arial the manual's substitute for office and online use. */
+   MetaCentrum is a CESNET sub-brand whose colour is Orange (= --mc-color-base-orange). 5.1-5.3 type: Avenir is the brand face
+   (installed on Apple systems; not distributed here), otherwise Source Sans 3 (5.3, self-hosted above); Arial, the manual's
+   substitute for office and online use (5.2), shows only while Source Sans 3 loads or if it cannot be fetched. */
 :root {
   --cesnet-blue: #0068a2;
   --cesnet-grey: #5a5a5a;
@@ -171,7 +283,7 @@
   --cesnet-yellow: #fbb731;
   --cesnet-green: #008547;
   --cesnet-black: #000000;
-  --cesnet-font-sans: "Reskin Avenir", Avenir, "Avenir Next", Arial, Helvetica, sans-serif;
+  --cesnet-font-sans: "Reskin Avenir", Avenir, "Avenir Next", "Source Sans 3", Arial, Helvetica, sans-serif;
 }
 
 :root,

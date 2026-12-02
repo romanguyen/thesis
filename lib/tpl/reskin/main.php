@@ -126,10 +126,10 @@ $reskinPageIdClass = $reskinContext['page_class'];
                         <?php echo $reskinContext['outdated_notice']; // trusted plugin HTML (inc/translation.php) ?>
 
                         <?php if ($reskinFallbackNotice && $reskinDesign) : ?>
-                            <?php reskin_render_partial('design-alert', ['title' => $reskinFallbackNotice]); ?>
+                            <?php reskin_render_partial('design-alert', ['title' => $reskinFallbackNotice['text'], 'lang' => $reskinFallbackNotice['lang']]); ?>
                         <?php elseif ($reskinFallbackNotice) : ?>
-                            <div class="alert alert-warning reskin-i18n-fallback" role="status">
-                                <?php echo hsc($reskinFallbackNotice); ?>
+                            <div class="alert alert-warning reskin-i18n-fallback" role="status" lang="<?php echo hsc($reskinFallbackNotice['lang']); ?>">
+                                <?php echo hsc($reskinFallbackNotice['text']); ?>
                             </div>
                         <?php endif; ?>
 

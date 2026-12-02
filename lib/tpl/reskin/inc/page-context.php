@@ -93,14 +93,18 @@ function reskin_handle_request(array $request): void
     send_redirect($redirect['url'], 302);
 }
 
-/** Notice after a language fallback; a page without a language prefix counts as the fallback language. */
-function reskin_fallback_notice(array $page, string $from): ?string
+/**
+ * Notice after a language fallback, in the requested language: the reader asked for it and may not read the one shown.
+ * A page without a language prefix counts as the fallback language.
+ * @return array{text:string,lang:string}|null
+ */
+function reskin_fallback_notice(array $page, string $from): ?array
 {
     $from = trim($from);
     if (!isset(RESKIN_I18N_LANGS[$from])) return null;
     $to = $page['localized'] ? $page['lang'] : RESKIN_I18N_FALLBACK_LANG;
     if (!isset(RESKIN_I18N_LANGS[$to]) || $to === $from) return null;
-    return reskin_i18n_t('fallback_notice', [RESKIN_I18N_LANGS[$from], RESKIN_I18N_LANGS[$to]], $page['lang']);
+    return ['text' => reskin_i18n_t('fallback_notice', [RESKIN_I18N_LANGS[$from], RESKIN_I18N_LANGS[$to]], $from), 'lang' => $from];
 }
 
 /**
@@ -150,7 +154,7 @@ function reskin_page_visibility(string $base, string $startPage, string $layout,
  *   news_paging:array{current:int,total:int,pages:list<array{number:int,url:string,current:bool}>,prev:string,next:string}|array{},
  *   language_targets:array<string,array{label:string,url:string,url_abs:string,current:bool,available:bool,resolved_lang:string}>,
  *   variant_links:array{layouts:array{left:string,top:string},styles:array{cesnet:string,metacentrum:string,bootstrap5:string}},
- *   fallback_notice:string|null,outdated_notice:string,
+ *   fallback_notice:array{text:string,lang:string}|null,outdated_notice:string,
  *   hardware:bool,hardware_catalog_url:string,page_class:string,analytics:bool
  * }
  */

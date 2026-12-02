@@ -794,8 +794,12 @@ th.reskin-update-date {
   display: none;
 }
 
+/* Card headings take their level from the page outline, so their type does not follow the heading level. */
 .reskin-page .reskin-project-title {
   margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  letter-spacing: 0;
 }
 
 .reskin-project-period {
@@ -805,8 +809,11 @@ th.reskin-update-date {
   color: var(--cds-text-secondary);
 }
 
-.reskin-page .reskin-project-section h4 {
+.reskin-page .reskin-project-section-title {
   margin-block: 1rem 0.25rem;
+  font-size: var(--cds-heading-02-font-size, 1rem);
+  line-height: var(--cds-heading-02-line-height, 1.5);
+  letter-spacing: var(--cds-heading-02-letter-spacing, 0);
 }
 
 .reskin-project-actions {

@@ -630,7 +630,7 @@
 }
 
 .reskin-project-period span:first-child,
-.reskin-page .reskin-project-section h4 {
+.reskin-page .reskin-project-section-title {
   color: var(--mc-color-base-grey);
   font-size: 0.82rem;
   font-weight: 700;
@@ -645,7 +645,7 @@
   margin-top: 1.5rem;
 }
 
-.reskin-page .reskin-project-section h4 {
+.reskin-page .reskin-project-section-title {
   margin: 0 0 0.6rem;
   text-transform: uppercase;
 }
@@ -710,7 +710,7 @@
 }
 
 [data-bs-theme="dark"] .reskin-project-period span:first-child,
-[data-bs-theme="dark"] .reskin-page .reskin-project-section h4 {
+[data-bs-theme="dark"] .reskin-page .reskin-project-section-title {
   color: #c4c4c4;
 }
 

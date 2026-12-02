@@ -15,6 +15,8 @@ MetaCentrum's contribution.
 ~~ENDPROJECT~~
 ```
 
+Card headings follow the page outline. The card title is one level below the last wiki heading before the card (h2 if there is none), and the Goal and Tasks labels are one level below the title, up to h6. Someone moving through the page by headings then finds each card inside its category (WCAG 1.3.1).
+
 The two `LINKS` slots are Info and Results, in that order. Leave a slot empty if there is no destination: `~~LINKS:|https://example.org/results~~`. Only HTTP(S) URLs are accepted. Period and section markers are optional. Always close each opened section and card. Keep markers on their own lines and leave a blank line before and after wiki lists.
 
 Labels come from `lang/{cs,en}/lang.php` through `getLang()`, so they follow DokuWiki's UI language. With the translation plugin's `translateui` (enabled in `conf/local.php`) that is the page's language. `action.php` adds the UI language to DokuWiki's XHTML cache name, so a page rendered once in the other language (for example `do=export_xhtml` with a session language) cannot keep those labels for every reader.

@@ -402,12 +402,33 @@
   padding-right: 3.5rem;
 }
 
+/* Native horizontal scrolling: swipe, trackpad, Shift+wheel and keyboard focus move the strip; nothing moves it on its
+   own. Snapping stops at every card edge. js/story-slider.js only adds the one-card buttons; it slides only while
+   scroll-behavior is smooth, so reduced motion moves the strip at once. */
 .reskin-story-viewport {
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 4px;
+  scroll-behavior: smooth;
+}
+
+/* DokuWiki swaps `no-js` for `js` in the head, before first paint: with JavaScript the buttons replace the
+   scrollbar; without it the buttons would do nothing, so they are hidden and the strip stays scrollable. */
+.js .reskin-story-viewport {
+  scrollbar-width: none;
+}
+
+.js .reskin-story-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.no-js .reskin-story-controls {
+  display: none;
 }
 
 .reskin-story-track {
-  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
   will-change: transform;
   padding: 4px;
 }
@@ -415,6 +436,14 @@
 .reskin-story-item {
   flex: 0 0 calc((100% - 2rem) / 3);
   min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reskin-story-viewport {
+    scroll-behavior: auto;
+  }
 }
 
 .reskin-story-card {

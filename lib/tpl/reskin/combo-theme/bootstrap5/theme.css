@@ -56,6 +56,12 @@
   margin: 0;
 }
 
+/* Long unbroken words in the wiki text (file paths, hashes) break instead of widening the page: on resources:frontends
+   a link text made the page 326px wide at 320px. break-word keeps table column sizes (tables scroll in their wrapper). */
+#main-content {
+  overflow-wrap: break-word;
+}
+
 /* Only the language that matches <html lang> is shown (bilingual static frame). */
 html[lang="en"] .b5-l[lang="cs"],
 html[lang="cs"] .b5-l[lang="en"] {

@@ -3,6 +3,7 @@ if (!defined('DOKU_INC')) die();
 
 require_once __DIR__ . '/i18n-config.php';
 require_once __DIR__ . '/video-frames.php';
+require_once __DIR__ . '/combo.php';
 
 /**
  * Confines the ComboStrap plugin (`combo`) to the requests that use it (see inc/combo.php and
@@ -58,7 +59,9 @@ function reskin_combo_style_settings(string $id): array
             'preformattedEnable' => 1,
             'imageEnable' => 1,
             'privateRailbar' => 1, // no combo admin railbar for anonymous visitors
-            'useCDN' => 0, // combo serves its bundled Bootstrap/Popper/anchor copies, like the reskin vendor/ files
+            // Combo serves its bundled Bootstrap/Popper; anchor-js and Glide stay hard-coded CDN URLs in combo, which
+            // inc/combo.php points at the reskin vendor/ copies.
+            'useCDN' => 0,
         ],
         // <html lang>, DokuWiki and combo strings follow the page language.
         'lang' => explode(':', $id, 2)[0],
@@ -112,7 +115,7 @@ class action_plugin_reskincombo extends \dokuwiki\Extension\ActionPlugin
 {
     public function getInfo()
     {
-        return ['base' => 'reskincombo', 'name' => 'reskin combo guard', 'desc' => 'Separate parser cache for combo requests (lib/tpl/reskin/inc/plugin-controller.php)'];
+        return ['base' => 'reskincombo', 'name' => 'reskin combo guard', 'desc' => 'Separate parser cache, local libraries and video titles for combo requests (lib/tpl/reskin/inc/plugin-controller.php)'];
     }
 
     public function register(\dokuwiki\Extension\EventHandler $controller)
@@ -120,6 +123,9 @@ class action_plugin_reskincombo extends \dokuwiki\Extension\ActionPlugin
         $controller->register_hook('PARSER_CACHE_USE', 'BEFORE', null, 'reskin_separate_combo_parser_cache', null, -RESKIN_COMBO_HOOK_SEQUENCE);
         // Combo renders the Bootstrap 5 style without main.php; name its video frames when the page is rendered.
         $controller->register_hook('RENDERER_CONTENT_POSTPROCESS', 'AFTER', null, 'reskin_title_video_frames_event');
+        // Local anchor-js and Glide on every combo request; after combo's own handlers (sequence 0).
+        $controller->register_hook('TPL_METAHEADER_OUTPUT', 'BEFORE', null, 'reskin_combo_local_head_libraries', null, RESKIN_COMBO_HOOK_SEQUENCE);
+        $controller->register_hook('RENDERER_CONTENT_POSTPROCESS', 'AFTER', null, 'reskin_combo_local_content_libraries', null, RESKIN_COMBO_HOOK_SEQUENCE);
     }
 }
 

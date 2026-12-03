@@ -17,11 +17,26 @@ if (!defined('DOKU_INC')) die();
  *   visitors they cut css.php from ~51 KB to ~5 KB (DokuWiki core, template and plugin styles);
  * - combo's snippet scripts for the removed menu items, appended to the page body (non-strap templates) as
  *   `<script class="snippet-backlink|metadata|quality-cs">`;
- * - combo's TPL_TOC_RENDER handler, which replaces the TOC with ids that do not match the native headings.
+ * - combo's TPL_TOC_RENDER handler, which replaces the TOC with ids that do not match the native headings;
+ * - the CDN URLs in RESKIN_COMBO_LOCAL_LIBRARIES, combo's inline `snippet-combo-loader-cs` script defining
+ *   `combos.loader.loadExternalScript|loadExternalStylesheet(url, integrity, class, callback)`, used by carrousel.js.
  * tests/m4.php pins these; re-check them on every combo update.
  */
 
 const RESKIN_COMBO_BOOTSTRAP_CLASS = 'snippet-bootstrap-cs';
+
+/**
+ * Libraries combo loads from cdn.jsdelivr.net whatever its useCDN setting, served from vendor/ instead (vendor/README.md;
+ * byte-identical, so combo's SRI hashes still match): anchor-js, attached by HeadingTag to pages with outline headings
+ * (a head entry in the Bootstrap 5 style, a content snippet on demo pages), and Glide, which combo's carrousel.js
+ * fetches at run time through combos.loader.
+ */
+const RESKIN_COMBO_LOCAL_LIBRARIES = [
+    'https://cdn.jsdelivr.net/npm/anchor-js@4.3.0/anchor.min.js' => 'anchor-js/anchor.min.js?v=4.3.0',
+    'https://cdn.jsdelivr.net/npm/@glidejs/glide@3.5.2/dist/glide.min.js' => 'glide/glide.min.js?v=3.5.2',
+    'https://cdn.jsdelivr.net/npm/@glidejs/glide@3.5.2/dist/css/glide.core.min.css' => 'glide/glide.core.min.css?v=3.5.2',
+];
+const RESKIN_COMBO_LOCAL_LOADER_CLASS = 'reskin-combo-local-libraries';
 
 /** Register once per request, before tpl_metaheaders() and the page menu run. */
 function reskin_register_combo_guards(): void
@@ -109,4 +124,58 @@ function reskin_drop_combo_menu_snippets($event): void
 {
     if (($event->data[0] ?? '') !== 'xhtml' || !is_string($event->data[1] ?? null)) return;
     $event->data[1] = preg_replace('~<script class="snippet-(?:backlink|metadata|quality)-cs"[^>]*>.*?</script>\s*~s', '', $event->data[1]);
+}
+
+/** Local URL of the vendored copy of a combo CDN library, or null for any other URL. */
+function reskin_combo_local_library(string $url): ?string
+{
+    $path = RESKIN_COMBO_LOCAL_LIBRARIES[$url] ?? null;
+    return $path === null ? null : DOKU_BASE . 'lib/tpl/reskin/vendor/' . $path;
+}
+
+/** Inline script placed right after combo's loader: its run-time CDN requests (Glide) get the local URLs. */
+function reskin_combo_local_loader_script(): string
+{
+    $local = [];
+    foreach (array_keys(RESKIN_COMBO_LOCAL_LIBRARIES) as $url) $local[$url] = reskin_combo_local_library($url);
+    return '(function (loader, local) { if (!loader) return; ["loadExternalScript", "loadExternalStylesheet"].forEach(function (name) {'
+        . ' var load = loader[name]; if (typeof load !== "function") return;'
+        . ' loader[name] = function (url) { var args = Array.prototype.slice.call(arguments);'
+        . ' if (Object.prototype.hasOwnProperty.call(local, url)) args[0] = local[url]; return load.apply(this, args); }; });'
+        . ' })(window.combos && window.combos.loader, ' . json_encode($local, JSON_HEX_TAG | JSON_HEX_AMP) . ');';
+}
+
+/** TPL_METAHEADER_OUTPUT (all combo requests): local anchor-js, and the loader script after combo's loader entry. */
+function reskin_combo_local_head_libraries($event): void
+{
+    foreach (['script' => 'src', 'link' => 'href'] as $type => $attribute) {
+        if (!is_array($event->data[$type] ?? null)) continue;
+        $entries = [];
+        foreach ($event->data[$type] as $entry) {
+            if (is_array($entry) && is_string($entry[$attribute] ?? null) && ($local = reskin_combo_local_library($entry[$attribute])) !== null) {
+                $entry[$attribute] = $local;
+            }
+            $entries[] = $entry;
+            if ($type === 'script' && is_array($entry) && strpos((string) ($entry['class'] ?? ''), 'snippet-combo-loader-cs') !== false) {
+                $entries[] = ['class' => RESKIN_COMBO_LOCAL_LOADER_CLASS, '_data' => reskin_combo_local_loader_script()];
+            }
+        }
+        $event->data[$type] = $entries;
+    }
+}
+
+/** RENDERER_CONTENT_POSTPROCESS (all combo requests): the same for snippets combo appends to the content (demo pages). */
+function reskin_combo_local_content_libraries($event): void
+{
+    if (($event->data[0] ?? '') !== 'xhtml' || !is_string($event->data[1] ?? null)) return;
+    $html = $event->data[1];
+    foreach (array_keys(RESKIN_COMBO_LOCAL_LIBRARIES) as $url) {
+        $html = str_replace('"' . $url . '"', '"' . reskin_combo_local_library($url) . '"', $html);
+    }
+    if (strpos($html, RESKIN_COMBO_LOCAL_LOADER_CLASS) === false) {
+        $html = preg_replace_callback('~<script class="snippet-combo-loader-cs">.*?</script>~s', static function (array $m): string {
+            return $m[0] . '<script class="' . RESKIN_COMBO_LOCAL_LOADER_CLASS . '">' . reskin_combo_local_loader_script() . '</script>';
+        }, $html, 1) ?? $html;
+    }
+    $event->data[1] = $html;
 }

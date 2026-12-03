@@ -25,6 +25,12 @@
   color: #000 !important;
 }
 
+/* Bootstrap compiles .btn-outline-secondary text as #6c757d in both modes: 3.71:1 on the dark page (header language,
+   Style and colour-mode buttons). Hover, active and focus keep Bootstrap's white on #6c757d (4.69:1). */
+[data-bs-theme="dark"] .btn-outline-secondary {
+  --bs-btn-color: var(--bs-secondary-color);
+}
+
 /* Bootstrap compiles the dropdown highlight as its default blue. */
 .dropdown-menu {
   --bs-dropdown-link-active-bg: var(--bs-primary);

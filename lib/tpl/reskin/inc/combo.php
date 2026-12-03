@@ -195,5 +195,6 @@ function reskin_combo_style_home_heading($event): void
     $title = trim((string) p_get_first_heading($lang . ':hero'));
     if ($title === '') return;
     $done = true;
-    $event->data[1] = '<h1>' . hsc($title) . "</h1>\n" . $event->data[1];
+    // Combo's heading classes, so it looks like the H1 of every other page in this style.
+    $event->data[1] = '<h1 class="outline-heading-cs heading-cs">' . hsc($title) . "</h1>\n" . $event->data[1];
 }

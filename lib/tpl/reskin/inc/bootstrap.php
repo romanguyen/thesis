@@ -18,3 +18,4 @@ require_once __DIR__ . '/navigation.php';
 require_once __DIR__ . '/title-resolver.php';
 require_once __DIR__ . '/home-data.php';
 require_once __DIR__ . '/view.php';
+require_once __DIR__ . '/video-frames.php';

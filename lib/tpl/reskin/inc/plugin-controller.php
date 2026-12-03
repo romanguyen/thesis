@@ -2,6 +2,7 @@
 if (!defined('DOKU_INC')) die();
 
 require_once __DIR__ . '/i18n-config.php';
+require_once __DIR__ . '/video-frames.php';
 
 /**
  * Confines the ComboStrap plugin (`combo`) to the requests that use it (see inc/combo.php and
@@ -117,6 +118,8 @@ class action_plugin_reskincombo extends \dokuwiki\Extension\ActionPlugin
     public function register(\dokuwiki\Extension\EventHandler $controller)
     {
         $controller->register_hook('PARSER_CACHE_USE', 'BEFORE', null, 'reskin_separate_combo_parser_cache', null, -RESKIN_COMBO_HOOK_SEQUENCE);
+        // Combo renders the Bootstrap 5 style without main.php; name its video frames when the page is rendered.
+        $controller->register_hook('RENDERER_CONTENT_POSTPROCESS', 'AFTER', null, 'reskin_title_video_frames_event');
     }
 }
 

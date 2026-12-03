@@ -68,3 +68,12 @@ iframe.vshare {
   height: auto !important;
   aspect-ratio: 16 / 9;
 }
+
+/* Combo's carousel arrows sit 1rem outside the carousel, but below the xl width the fluid container has only 0.75rem
+   padding, so the right arrow stuck out of the viewport and the page scrolled sideways (4px). Let it end at the
+   container edge; the left one overhangs on the left, which never scrolls. */
+@media (max-width: 1199.98px) {
+  .carrousel-cs .glide__arrow--right {
+    right: -0.75rem;
+  }
+}

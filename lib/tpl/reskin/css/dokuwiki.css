@@ -123,6 +123,12 @@
   --bs-table-border-color: #dee2e6;
 }
 
+/* Links on that white surface keep the light-mode link colour in every state (the dark one is 2.78:1 on white).
+   Hardware tables are drawn dark (rules further down), so their links keep the dark-mode colour. */
+[data-bs-theme="dark"] .reskin-site:not(.reskin-pageid-cs-resources-hardware-start, .reskin-pageid-en-resources-hardware-start) .reskin-page .table a {
+  color: var(--mc-color-brand-700);
+}
+
 .reskin-site :is(input.edit, textarea.edit, select.edit) {
   color: var(--bs-body-color);
   background: var(--mc-field-background);

@@ -1,0 +1,2 @@
+<?php
+$meta['enforce'] = ['onoff'];

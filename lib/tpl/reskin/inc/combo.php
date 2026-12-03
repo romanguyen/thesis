@@ -179,3 +179,21 @@ function reskin_combo_local_content_libraries($event): void
     }
     $event->data[1] = $html;
 }
+
+/**
+ * RENDERER_CONTENT_POSTPROCESS, Bootstrap 5 style only: the language homepages have no H1 in their wiki text (the other
+ * styles show the `<lang>:hero` fragment's heading above it), so the page had none. Prepend that fragment's first
+ * heading to the homepage's rendered content, once per request; nothing when the content already has an H1.
+ */
+function reskin_combo_style_home_heading($event): void
+{
+    global $ID, $conf;
+    static $done = false;
+    if ($done || ($event->data[0] ?? '') !== 'xhtml' || !is_string($event->data[1] ?? null)) return;
+    [$lang, $page] = array_pad(explode(':', (string) $ID, 2), 2, '');
+    if ($page !== $conf['start'] || !isset(RESKIN_I18N_LANGS[$lang]) || stripos($event->data[1], '<h1') !== false) return;
+    $title = trim((string) p_get_first_heading($lang . ':hero'));
+    if ($title === '') return;
+    $done = true;
+    $event->data[1] = '<h1>' . hsc($title) . "</h1>\n" . $event->data[1];
+}

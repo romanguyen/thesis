@@ -126,6 +126,9 @@ class action_plugin_reskincombo extends \dokuwiki\Extension\ActionPlugin
         // Local anchor-js and Glide on every combo request; after combo's own handlers (sequence 0).
         $controller->register_hook('TPL_METAHEADER_OUTPUT', 'BEFORE', null, 'reskin_combo_local_head_libraries', null, RESKIN_COMBO_HOOK_SEQUENCE);
         $controller->register_hook('RENDERER_CONTENT_POSTPROCESS', 'AFTER', null, 'reskin_combo_local_content_libraries', null, RESKIN_COMBO_HOOK_SEQUENCE);
+        if (reskin_combo_request_mode() === 'style') {
+            $controller->register_hook('RENDERER_CONTENT_POSTPROCESS', 'AFTER', null, 'reskin_combo_style_home_heading', null, RESKIN_COMBO_HOOK_SEQUENCE);
+        }
     }
 }
 

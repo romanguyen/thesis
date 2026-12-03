@@ -582,9 +582,16 @@
 }
 
 .reskin-nav-toggle:hover,
-.reskin-nav-toggle:focus {
+.reskin-nav-toggle:focus,
+.reskin-nav-toggle-input:focus-visible ~ .reskin-nav-item .reskin-nav-toggle {
   opacity: 1;
   background: var(--bs-primary-bg-subtle);
+}
+
+/* The checkbox takes the keyboard focus but is invisible, so its label shows the focus (WCAG 2.4.7). */
+.reskin-nav-toggle-input:focus-visible ~ .reskin-nav-item .reskin-nav-toggle {
+  outline: 2px solid var(--mc-color-focus);
+  outline-offset: 2px;
 }
 
 .reskin-nav-toggle::before {
@@ -1805,7 +1812,8 @@
 }
 
 .reskin-offcanvas--top-cesnet .reskin-nav-tree .reskin-nav-toggle:hover,
-.reskin-offcanvas--top-cesnet .reskin-nav-tree .reskin-nav-toggle:focus-visible {
+.reskin-offcanvas--top-cesnet .reskin-nav-tree .reskin-nav-toggle:focus-visible,
+.reskin-offcanvas--top-cesnet .reskin-nav-tree .reskin-nav-toggle-input:focus-visible ~ .reskin-nav-item .reskin-nav-toggle {
   background: var(--bs-secondary-bg);
   color: var(--bs-link-color);
 }

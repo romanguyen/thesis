@@ -975,9 +975,10 @@ html {
   border-bottom: none;
 }
 
+/* Orange fills take on-brand text in every state, as .btn-primary does (bootstrap-overrides.css): white is 2.78:1. */
 .reskin-site:is( .reskin-pageid-cs-resources-hardware-start, .reskin-pageid-en-resources-hardware-start ) .reskin-hw-detail-btn {
   background: var(--bs-primary);
-  color: var(--mc-color-base-white);
+  color: var(--mc-color-on-brand);
   font-weight: 600;
   padding: 0.4rem 0.8rem;
   transition: all 0.2s ease;
@@ -985,7 +986,8 @@ html {
 }
 
 .reskin-site:is( .reskin-pageid-cs-resources-hardware-start, .reskin-pageid-en-resources-hardware-start ) .reskin-hw-detail-btn:hover {
-  background: var(--bs-link-color);
+  background: var(--mc-color-brand-500);
+  color: var(--mc-color-on-brand);
   transform: translateY(-1px);
   box-shadow: 0 4px 8px color-mix(in srgb, var(--bs-primary) 20%, transparent);
 }

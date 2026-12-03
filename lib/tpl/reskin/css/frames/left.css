@@ -9,9 +9,11 @@
   z-index: 200;
 }
 
+/* The sidebar scrolls on its own, so the page's scroll padding for the open analytics prompt (components.css) does
+   not reach it: end its scroll area above the prompt instead (0px when the prompt is closed). */
 .reskin-sidebar.sticky-top {
   top: calc(var(--sticky-header-height, 9rem) + 1rem);
-  max-height: calc(100dvh - var(--sticky-header-height, 9rem) - 2rem);
+  max-height: calc(100dvh - var(--sticky-header-height, 9rem) - 2rem - var(--analytics-consent-block-size, 0px));
 }
 
 .reskin-layout-left .reskin-page th {

@@ -2,7 +2,6 @@
 
 namespace dokuwiki\Parsing\ParserMode;
 
-use dokuwiki\Parsing\Handler;
 use dokuwiki\Parsing\Lexer\Lexer;
 
 class Smiley extends AbstractMode
@@ -17,12 +16,6 @@ class Smiley extends AbstractMode
     public function __construct($smileys)
     {
         $this->smileys = $smileys;
-    }
-
-    /** @inheritdoc */
-    public function getSort()
-    {
-        return 230;
     }
 
     /** @inheritdoc */
@@ -42,15 +35,14 @@ class Smiley extends AbstractMode
     {
         if (!count($this->smileys)) return;
 
-        if ((string) $this->pattern !== '') {
+        if (strlen($this->pattern) > 0) {
             $this->Lexer->addSpecialPattern($this->pattern, $mode, 'smiley');
         }
     }
 
     /** @inheritdoc */
-    public function handle($match, $state, $pos, Handler $handler)
+    public function getSort()
     {
-        $handler->addCall('smiley', [$match], $pos);
-        return true;
+        return 230;
     }
 }

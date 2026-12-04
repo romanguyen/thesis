@@ -3,7 +3,6 @@
 namespace dokuwiki\Extension;
 
 use dokuwiki\Logger;
-use dokuwiki\MailUtils;
 
 /**
  * Provides standard DokuWiki plugin behaviour
@@ -20,7 +19,7 @@ trait PluginTrait
      */
     public function getInfo()
     {
-        $class = $this::class;
+        $class = get_class($this);
         $parts = sexplode('_', $class, 3);
         $ext = $parts[2];
 
@@ -83,7 +82,7 @@ trait PluginTrait
      */
     public function getPluginType()
     {
-        [$t] = explode('_', $this::class, 2);
+        [$t] = explode('_', get_class($this), 2);
         return $t;
     }
 
@@ -92,7 +91,7 @@ trait PluginTrait
      */
     public function getPluginName()
     {
-        [/* t */, /* p */, $n] = sexplode('_', $this::class, 4, '');
+        [/* t */, /* p */, $n] = sexplode('_', get_class($this), 4, '');
         return $n;
     }
 
@@ -101,7 +100,7 @@ trait PluginTrait
      */
     public function getPluginComponent()
     {
-        [/* t */, /* p */, /* n */, $c] = sexplode('_', $this::class, 4, '');
+        [/* t */, /* p */, /* n */, $c] = sexplode('_', get_class($this), 4, '');
         return $c;
     }
 
@@ -123,9 +122,7 @@ trait PluginTrait
      */
     public function locale_xhtml($id)
     {
-        // plugin-bundled locale files are authored in DokuWiki syntax; render
-        // them as 'dw' regardless of the configured wiki syntax preference
-        return p_cached_output($this->localFN($id), 'xhtml', '', 'dw');
+        return p_cached_output($this->localFN($id));
     }
 
     /**
@@ -246,11 +243,10 @@ trait PluginTrait
     public function email($email, $name = '', $class = '', $more = '')
     {
         if (!$email) return $name;
-        $display = MailUtils::obfuscate($email);
-        $href = MailUtils::obfuscateUrl($email);
-        if (!$name) $name = $display;
+        $email = obfuscate($email);
+        if (!$name) $name = $email;
         $class = "class='" . ($class ?: 'mail') . "'";
-        return "<a href='mailto:$href' $class title='$display' $more>$name</a>";
+        return "<a href='mailto:$email' $class title='$email' $more>$name</a>";
     }
 
     /**
@@ -275,9 +271,9 @@ trait PluginTrait
     /**
      * @see PluginInterface::render_text()
      */
-    public function render_text($text, $format = 'xhtml', $syntax = 'dw')
+    public function render_text($text, $format = 'xhtml')
     {
-        return p_render($format, p_get_instructions($text, $syntax), $info);
+        return p_render($format, p_get_instructions($text), $info);
     }
 
     // endregion

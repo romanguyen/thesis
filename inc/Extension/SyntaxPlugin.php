@@ -2,8 +2,8 @@
 
 namespace dokuwiki\Extension;
 
-use dokuwiki\Parsing\Handler;
 use dokuwiki\Parsing\ParserMode\Plugin;
+use Doku_Handler;
 use Doku_Renderer;
 
 /**
@@ -17,6 +17,8 @@ use Doku_Renderer;
  */
 abstract class SyntaxPlugin extends Plugin
 {
+    protected $allowedModesSetup = false;
+
     /**
      * Syntax Type
      *
@@ -70,10 +72,10 @@ abstract class SyntaxPlugin extends Plugin
      * @param   string $match The text matched by the patterns
      * @param   int $state The lexer state for the match
      * @param   int $pos The character position of the matched text
-     * @param   Handler $handler The Handler object
+     * @param   Doku_Handler $handler The Doku_Handler object
      * @return  bool|array Return an array with all data you want to use in render, false don't add an instruction
      */
-    abstract public function handle($match, $state, $pos, Handler $handler);
+    abstract public function handle($match, $state, $pos, Doku_Handler $handler);
 
     /**
      * Handles the actual output creation.
@@ -101,23 +103,29 @@ abstract class SyntaxPlugin extends Plugin
     abstract public function render($format, Doku_Renderer $renderer, $data);
 
     /**
-     * The categories a plugin allows nested are declared via getAllowedTypes().
+     *  There should be no need to override this function
      *
-     * @inheritdoc
+     * @param string $mode
+     * @return bool
      */
-    protected function allowedCategories(): array
+    public function accepts($mode)
     {
-        return $this->getAllowedTypes();
-    }
 
-    /**
-     * Exclude the plugin's own mode so it cannot nest inside itself.
-     *
-     * @inheritdoc
-     */
-    protected function filterAllowedModes(array $modes): array
-    {
-        $self = substr(static::class, 7);
-        return array_values(array_filter($modes, static fn($mode) => $mode !== $self));
+        if (!$this->allowedModesSetup) {
+            global $PARSER_MODES;
+
+            $allowedModeTypes = $this->getAllowedTypes();
+            foreach ($allowedModeTypes as $mt) {
+                $this->allowedModes = array_merge($this->allowedModes, $PARSER_MODES[$mt]);
+            }
+
+            $idx = array_search(substr(get_class($this), 7), (array)$this->allowedModes, true);
+            if ($idx !== false) {
+                unset($this->allowedModes[$idx]);
+            }
+            $this->allowedModesSetup = true;
+        }
+
+        return parent::accepts($mode);
     }
 }

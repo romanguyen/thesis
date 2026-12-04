@@ -2,16 +2,8 @@
 
 namespace dokuwiki\Parsing\ParserMode;
 
-use dokuwiki\Parsing\Handler;
-
 class Notoc extends AbstractMode
 {
-    /** @inheritdoc */
-    public function getSort()
-    {
-        return 30;
-    }
-
     /** @inheritdoc */
     public function connectTo($mode)
     {
@@ -19,9 +11,8 @@ class Notoc extends AbstractMode
     }
 
     /** @inheritdoc */
-    public function handle($match, $state, $pos, Handler $handler)
+    public function getSort()
     {
-        $handler->addCall('notoc', [], $pos);
-        return true;
+        return 30;
     }
 }

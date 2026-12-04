@@ -2,17 +2,15 @@
 
 namespace dokuwiki\Parsing\Handler;
 
-use dokuwiki\Parsing\Handler;
-
 class CallWriter implements CallWriterInterface
 {
-    /** @var Handler $Handler */
+    /** @var \Doku_Handler $Handler */
     protected $Handler;
 
     /**
-     * @param Handler $Handler
+     * @param \Doku_Handler $Handler
      */
-    public function __construct(Handler $Handler)
+    public function __construct(\Doku_Handler $Handler)
     {
         $this->Handler = $Handler;
     }

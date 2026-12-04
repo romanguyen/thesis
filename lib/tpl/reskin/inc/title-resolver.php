@@ -65,5 +65,5 @@ function reskin_page_title(?string $id = null): string
         return 'MetaCentrum';
     }
 
-    return \dokuwiki\Utf8\PhpString::ucfirst(str_replace('_', ' ', $fallback));
+    return utf8_ucfirst(str_replace('_', ' ', $fallback));
 }

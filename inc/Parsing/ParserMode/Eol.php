@@ -2,20 +2,13 @@
 
 namespace dokuwiki\Parsing\ParserMode;
 
-use dokuwiki\Parsing\Handler;
-
 class Eol extends AbstractMode
 {
     /** @inheritdoc */
-    public function getSort()
-    {
-        return 370;
-    }
-
-    /** @inheritdoc */
     public function connectTo($mode)
     {
-        if (in_array($mode, $this->registry->getBlockEolModes())) {
+        $badModes = ['listblock', 'table'];
+        if (in_array($mode, $badModes)) {
             return;
         }
         // see FS#1652, pattern extended to swallow preceding whitespace to avoid
@@ -24,9 +17,8 @@ class Eol extends AbstractMode
     }
 
     /** @inheritdoc */
-    public function handle($match, $state, $pos, Handler $handler)
+    public function getSort()
     {
-        $handler->addCall('eol', [], $pos);
-        return true;
+        return 370;
     }
 }

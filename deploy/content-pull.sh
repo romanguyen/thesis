@@ -44,5 +44,5 @@ else
   echo "content-pull: $before -> $after"
 fi
 
-as_user "$web_user" php "$wiki/bin/indexer.php" --loglevel warning
+as_user "$web_user" php "$wiki/bin/indexer.php" -q
 echo "content-pull: indexer finished"

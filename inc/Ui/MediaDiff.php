@@ -4,9 +4,7 @@ namespace dokuwiki\Ui;
 
 use dokuwiki\ChangeLog\MediaChangeLog;
 use dokuwiki\ChangeLog\RevisionInfo;
-use dokuwiki\File\MediaFile;
 use dokuwiki\Form\Form;
-use dokuwiki\Ui\Media\Display;
 use InvalidArgumentException;
 use JpegMeta;
 
@@ -96,9 +94,10 @@ class MediaDiff extends Diff
 
             if ($this->is_img) {
                 $rev = $isCurrent ? '' : $RevInfo->val('date');
-                // get display dimensions for the media manager preview panel (fit=1, no upscaling)
+                $meta = new JpegMeta(mediaFN($this->id, $rev));
+                // get image width and height for the media manager preview panel
                 $RevInfo->append([
-                    'previewSize' => (new MediaFile($this->id, $rev))->getDisplayDimensions(500, 500, true)
+                    'previewSize' => media_image_preview_size($this->id, $rev, $meta)
                 ]);
             }
         }
@@ -143,10 +142,16 @@ class MediaDiff extends Diff
             echo '<div id="mediamanager__diff" >';
         }
 
-        match ($this->preference['difftype']) {
-            'opacity', 'portions' => $this->showImageDiff(),
-            default => $this->showFileDiff(),
-        };
+        switch ($this->preference['difftype']) {
+            case 'opacity':
+            case 'portions':
+                $this->showImageDiff();
+                break;
+            case 'both':
+            default:
+                $this->showFileDiff();
+                break;
+        }
 
         if ($this->is_img && !$this->preference['fromAjax']) {
             echo '</div>';
@@ -204,8 +209,8 @@ class MediaDiff extends Diff
             }
         }
 
-        $rev1Src = ml($this->id, ['rev' => $rev1, 'h' => $rev1Size[1], 'w' => $rev1Size[0], 'fit' => 1]);
-        $rev2Src = ml($this->id, ['rev' => $rev2, 'h' => $rev1Size[1], 'w' => $rev1Size[0], 'fit' => 1]);
+        $rev1Src = ml($this->id, ['rev' => $rev1, 'h' => $rev1Size[1], 'w' => $rev1Size[0]]);
+        $rev2Src = ml($this->id, ['rev' => $rev2, 'h' => $rev1Size[1], 'w' => $rev1Size[0]]);
 
         // slider
         echo '<div class="slider" style="max-width: ' . ($rev1Size[0] - 20) . 'px;" ></div>';
@@ -259,17 +264,17 @@ class MediaDiff extends Diff
 
         echo '<tr class="image">';
         echo '<td>';
-        echo (new Display(new MediaFile($this->id, $rev1)))->getDetailHtml();
+        media_preview($this->id, $auth, $rev1, $rev1Meta); // $auth not used in media_preview()?
         echo '</td>';
 
         echo '<td>';
-        echo (new Display(new MediaFile($this->id, $rev2)))->getDetailHtml();
+        media_preview($this->id, $auth, $rev2, $rev2Meta);
         echo '</td>';
         echo '</tr>';
 
         echo '<tr class="actions">';
         echo '<td>';
-        media_preview_buttons($this->id, $auth, $rev1);
+        media_preview_buttons($this->id, $auth, $rev1); // $auth used in media_preview_buttons()
         echo '</td>';
 
         echo '<td>';

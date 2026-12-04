@@ -660,29 +660,60 @@ class JpegMeta {
         $earliestTime = time();
         $earliestTimeSource = "";
 
-        $exifDateFields = array(
-            'DateTime' => 'ExifDateTime',
-            'DateTimeOriginal' => 'ExifDateTimeOriginal',
-            'DateTimeDigitized' => 'ExifDateTimeDigitized',
-        );
+        if (@isset($this->_info['exif']['DateTime'])) {
+            $dates['ExifDateTime'] = $this->_info['exif']['DateTime'];
 
-        foreach ($exifDateFields as $field => $source) {
-            if (!isset($this->_info['exif'][$field])) {
-                continue;
+            $aux = $this->_info['exif']['DateTime'];
+            $aux[4] = "-";
+            $aux[7] = "-";
+            $t = strtotime($aux);
+
+            if ($t && $t > $latestTime) {
+                $latestTime = $t;
+                $latestTimeSource = "ExifDateTime";
             }
 
-            $dates[$source] = $this->_info['exif'][$field];
+            if ($t && $t < $earliestTime) {
+                $earliestTime = $t;
+                $earliestTimeSource = "ExifDateTime";
+            }
+        }
 
-            foreach ($this->parseExifDateTime($this->_info['exif'][$field]) as $t) {
-                if ($t && $t > $latestTime) {
-                    $latestTime = $t;
-                    $latestTimeSource = $source;
-                }
+        if (@isset($this->_info['exif']['DateTimeOriginal'])) {
+            $dates['ExifDateTimeOriginal'] = $this->_info['exif']['DateTimeOriginal'];
 
-                if ($t && $t < $earliestTime) {
-                    $earliestTime = $t;
-                    $earliestTimeSource = $source;
-                }
+            $aux = $this->_info['exif']['DateTimeOriginal'];
+            $aux[4] = "-";
+            $aux[7] = "-";
+            $t = strtotime($aux);
+
+            if ($t && $t > $latestTime) {
+                $latestTime = $t;
+                $latestTimeSource = "ExifDateTimeOriginal";
+            }
+
+            if ($t && $t < $earliestTime) {
+                $earliestTime = $t;
+                $earliestTimeSource = "ExifDateTimeOriginal";
+            }
+        }
+
+        if (@isset($this->_info['exif']['DateTimeDigitized'])) {
+            $dates['ExifDateTimeDigitized'] = $this->_info['exif']['DateTimeDigitized'];
+
+            $aux = $this->_info['exif']['DateTimeDigitized'];
+            $aux[4] = "-";
+            $aux[7] = "-";
+            $t = strtotime($aux);
+
+            if ($t && $t > $latestTime) {
+                $latestTime = $t;
+                $latestTimeSource = "ExifDateTimeDigitized";
+            }
+
+            if ($t && $t < $earliestTime) {
+                $earliestTime = $t;
+                $earliestTimeSource = "ExifDateTimeDigitized";
             }
         }
 
@@ -731,36 +762,6 @@ class JpegMeta {
         $dates['LatestTimeStr'] = date("Y-m-d H:i:s", $latestTime);
 
         return $dates;
-    }
-
-    /**
-     * Parse one or more EXIF date strings to unix timestamps
-     *
-     * EXIF tags can occur multiple times in different IFDs. In that case the
-     * metadata parser stores the field as an array of values.
-     *
-     * @return int[]
-     */
-    protected function parseExifDateTime(string|array $value): array {
-        $timestamps = [];
-        foreach ((array) $value as $date) {
-            if (is_array($date) && isset($date['val'])) {
-                $date = $date['val'];
-            }
-
-            if (!is_string($date) || strlen($date) < 10) {
-                continue;
-            }
-
-            $date[4] = '-';
-            $date[7] = '-';
-            $timestamp = strtotime($date);
-            if ($timestamp) {
-                $timestamps[] = $timestamp;
-            }
-        }
-
-        return $timestamps;
     }
 
     /**
@@ -1430,8 +1431,7 @@ class JpegMeta {
             $data = null;
             $count = count($this->_markers);
             for ($i = 0; $i < $count; $i++) {
-                if ($this->_markers[$i]['marker'] == 0xE0
-                    && strlen($this->_markers[$i]['data']) >= 4) {
+                if ($this->_markers[$i]['marker'] == 0xE0) {
                     $signature = $this->_getFixedString($this->_markers[$i]['data'], 0, 4);
                     if ($signature == 'JFIF') {
                         $data =& $this->_markers[$i]['data'];
@@ -1570,8 +1570,7 @@ class JpegMeta {
             $data = null;
             $count = count($this->_markers);
             for ($i = 0; $i < $count; $i++) {
-                if ($this->_markers[$i]['marker'] == 0xE1
-                    && strlen($this->_markers[$i]['data']) >= 29) {
+                if ($this->_markers[$i]['marker'] == 0xE1) {
                     $signature = $this->_getFixedString($this->_markers[$i]['data'], 0, 29);
                     if ($signature == "http://ns.adobe.com/xap/1.0/\0") {
                         $data = substr($this->_markers[$i]['data'], 29);
@@ -1678,8 +1677,7 @@ class JpegMeta {
             $data = null;
             $count = count($this->_markers);
             for ($i = 0; $i < $count; $i++) {
-                if ($this->_markers[$i]['marker'] == 0xE1
-                    && strlen($this->_markers[$i]['data']) >= 6) {
+                if ($this->_markers[$i]['marker'] == 0xE1) {
                     $signature = $this->_getFixedString($this->_markers[$i]['data'], 0, 6);
                     if ($signature == "Exif\0\0") {
                         $data =& $this->_markers[$i]['data'];
@@ -1960,8 +1958,7 @@ class JpegMeta {
         $data = null;
         $count = count($this->_markers);
         for ($i = 0; $i < $count; $i++) {
-            if ($this->_markers[$i]['marker'] == 0xE1
-                && strlen($this->_markers[$i]['data']) >= 6) {
+            if ($this->_markers[$i]['marker'] == 0xE1) {
                 $signature = $this->_getFixedString($this->_markers[$i]['data'], 0, 6);
                 if ($signature == "Exif\0\0") {
                     $data =& $this->_markers[$i]['data'];
@@ -2423,8 +2420,7 @@ class JpegMeta {
             $data = null;
             $count = count($this->_markers);
             for ($i = 0; $i < $count; $i++) {
-                if ($this->_markers[$i]['marker'] == 0xED
-                    && strlen($this->_markers[$i]['data']) >= 14) {
+                if ($this->_markers[$i]['marker'] == 0xED) {
                     $signature = $this->_getFixedString($this->_markers[$i]['data'], 0, 14);
                     if ($signature == "Photoshop 3.0\0") {
                         $data =& $this->_markers[$i]['data'];

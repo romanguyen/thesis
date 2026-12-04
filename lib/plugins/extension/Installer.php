@@ -39,6 +39,7 @@ class Installer
     public const STATUS_INSTALLED = 'installed';
     public const STATUS_REMOVED = 'removed';
 
+
     /**
      * Initialize a new extension installer
      *
@@ -94,7 +95,7 @@ class Installer
         if (!$url) {
             throw new Exception('error_nourl', [$extension->getId()]);
         }
-        $this->installFromUrl($url, $extension->getBase());
+        $this->installFromUrl($url);
     }
 
     /**
@@ -127,12 +128,14 @@ class Installer
             throw new Exception('msg_upload_failed', [$_FILES[$field]['error']]);
         }
 
-        $tmpbase = $this->fileToBase($_FILES[$field]['name']) ?: 'upload';
         $tmp = $this->mkTmpDir();
-        if (!move_uploaded_file($_FILES[$field]['tmp_name'], "$tmp/$tmpbase.archive")) {
+        if (!move_uploaded_file($_FILES[$field]['tmp_name'], "$tmp/upload.archive")) {
             throw new Exception('msg_upload_failed', ['move failed']);
         }
-        $this->installFromArchive("$tmp/$tmpbase.archive");
+        $this->installFromArchive(
+            "$tmp/upload.archive",
+            $this->fileToBase($_FILES[$field]['name']),
+        );
     }
 
     /**
@@ -147,7 +150,8 @@ class Installer
      */
     public function installFromArchive($archive, $base = null)
     {
-        $target = $this->mkTmpDir() . '/' . ($base ?? $this->fileToBase($archive));
+        if ($base === null) $base = $this->fileToBase($archive);
+        $target = $this->mkTmpDir() . '/' . $base;
         $this->extractArchive($archive, $target);
         $extensions = $this->findExtensions($target, $base);
         foreach ($extensions as $extension) {
@@ -430,7 +434,7 @@ class Installer
     protected function fileToBase($file)
     {
         $base = PhpString::basename($file);
-        $base = preg_replace('/\.(tar\.gz|tar\.bz|tar\.bz2|tar|tgz|tbz|zip|archive)$/', '', $base);
+        $base = preg_replace('/\.(tar\.gz|tar\.bz|tar\.bz2|tar|tgz|tbz|zip)$/', '', $base);
         return preg_replace('/\W+/', '', $base);
     }
 
@@ -484,6 +488,7 @@ class Installer
         if (count($files) === 1 && is_dir($files[0])) {
             $dir = $files[0];
         }
+        $base ??= PhpString::basename($dir);
         return [Extension::createFromDirectory($dir, null, $base)];
     }
 
@@ -500,7 +505,7 @@ class Installer
         $magic = fread($fh, 5);
         fclose($fh);
 
-        if (str_starts_with($magic, "\x50\x4b\x03\x04")) {
+        if (strpos($magic, "\x50\x4b\x03\x04") === 0) {
             $archiver = new Zip();
         } else {
             $archiver = new Tar();

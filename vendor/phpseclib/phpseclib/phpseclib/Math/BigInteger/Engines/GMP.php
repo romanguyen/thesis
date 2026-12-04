@@ -120,7 +120,8 @@ class GMP extends Engine
     public function toBits($twos_compliment = false)
     {
         $hex = $this->toHex($twos_compliment);
-        $bits = strlen($hex) ? gmp_strval(gmp_init($hex, 16), 2) : '';
+
+        $bits = gmp_strval(gmp_init($hex, 16), 2);
 
         if ($this->precision > 0) {
             $bits = substr($bits, -$this->precision);
@@ -295,10 +296,7 @@ class GMP extends Engine
      */
     public function extendedGCD(GMP $n)
     {
-        $extended = gmp_gcdext($this->value, $n->value);
-        $g = $extended['g'];
-        $s = $extended['s'];
-        $t = $extended['t'];
+        extract(gmp_gcdext($this->value, $n->value));
 
         return [
             'gcd' => $this->normalize(new self($g)),

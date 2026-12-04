@@ -2,7 +2,7 @@
 
 namespace dokuwiki\Remote\OpenApiDoc;
 
-class Type implements \Stringable
+class Type
 {
     protected $typehint;
     protected $context;
@@ -22,9 +22,9 @@ class Type implements \Stringable
      *
      * @return string
      */
-    public function __toString(): string
+    public function __toString()
     {
-        return (string) $this->typehint;
+        return $this->typehint;
     }
 
     /**
@@ -88,14 +88,22 @@ class Type implements \Stringable
      */
     public function getOpenApiType()
     {
-        return match ($this->getBaseType()) {
-            'int' => 'integer',
-            'bool' => 'boolean',
-            'array' => 'array',
-            'string', 'mixed' => 'string',
-            'double', 'float' => 'number',
-            default => 'object',
-        };
+        switch ($this->getBaseType()) {
+            case 'int':
+                return 'integer';
+            case 'bool':
+                return 'boolean';
+            case 'array':
+                return 'array';
+            case 'string':
+            case 'mixed':
+                return 'string';
+            case 'double':
+            case 'float':
+                return 'number';
+            default:
+                return 'object';
+        }
     }
 
 

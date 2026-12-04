@@ -2,33 +2,21 @@
 
 namespace dokuwiki\Parsing\ParserMode;
 
-use dokuwiki\Parsing\Handler;
-use dokuwiki\Parsing\Handler\Lists;
-use dokuwiki\Parsing\ModeRegistry;
-
 class Listblock extends AbstractMode
 {
-    /** @inheritdoc */
-    protected function allowedCategories(): array
+    /**
+     * Listblock constructor.
+     */
+    public function __construct()
     {
-        return [
-            ModeRegistry::CATEGORY_FORMATTING,
-            ModeRegistry::CATEGORY_SUBSTITUTION,
-            ModeRegistry::CATEGORY_DISABLED,
-            ModeRegistry::CATEGORY_PROTECTED,
-        ];
-    }
+        global $PARSER_MODES;
 
-    /** @inheritdoc */
-    public function getSort()
-    {
-        return 10;
-    }
-
-    /** @inheritdoc */
-    public function preConnect()
-    {
-        $this->registry->registerBlockEolMode('listblock');
+        $this->allowedModes = array_merge(
+            $PARSER_MODES['formatting'],
+            $PARSER_MODES['substition'],
+            $PARSER_MODES['disabled'],
+            $PARSER_MODES['protected']
+        );
     }
 
     /** @inheritdoc */
@@ -48,26 +36,8 @@ class Listblock extends AbstractMode
     }
 
     /** @inheritdoc */
-    public function handle($match, $state, $pos, Handler $handler)
+    public function getSort()
     {
-        switch ($state) {
-            case DOKU_LEXER_ENTER:
-                $handler->setCallWriter(new Lists($handler->getCallWriter()));
-                $handler->addCall('list_open', [$match], $pos);
-                break;
-            case DOKU_LEXER_EXIT:
-                $handler->addCall('list_close', [], $pos);
-                /** @var Lists $reWriter */
-                $reWriter = $handler->getCallWriter();
-                $handler->setCallWriter($reWriter->process());
-                break;
-            case DOKU_LEXER_MATCHED:
-                $handler->addCall('list_item', [$match], $pos);
-                break;
-            case DOKU_LEXER_UNMATCHED:
-                $handler->addCall('cdata', [$match], $pos);
-                break;
-        }
-        return true;
+        return 10;
     }
 }

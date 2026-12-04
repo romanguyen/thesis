@@ -38,9 +38,14 @@ class Nest extends AbstractRewriter
     }
 
     /** @inheritdoc */
-    protected function getClosingCall(): string
+    public function finalise()
     {
-        return $this->closingInstruction;
+        $last_call = end($this->calls);
+        $this->writeCall([$this->closingInstruction, [], $last_call[2]]);
+
+        $this->process();
+        $this->callWriter->finalise();
+        unset($this->callWriter);
     }
 
     /** @inheritdoc */

@@ -107,12 +107,7 @@ class Notice
         $dependencies = $this->extension->getDependencyList();
         $missing = [];
         foreach ($dependencies as $dependency) {
-            try {
-                $dep = Extension::createFromId($dependency);
-            } catch (\RuntimeException) {
-                // ignore malformed dependency ids in the repository metadata
-                continue;
-            }
+            $dep = Extension::createFromId($dependency);
             if (!$dep->isInstalled()) $missing[] = $dep;
         }
         if (!$missing) return;
@@ -132,12 +127,7 @@ class Notice
         $conflicts = $this->extension->getConflictList();
         $found = [];
         foreach ($conflicts as $conflict) {
-            try {
-                $dep = Extension::createFromId($conflict);
-            } catch (\RuntimeException) {
-                // ignore malformed conflict ids in the repository metadata
-                continue;
-            }
+            $dep = Extension::createFromId($conflict);
             if ($dep->isInstalled()) $found[] = $dep;
         }
         if (!$found) return;

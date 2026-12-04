@@ -372,7 +372,7 @@ class OpenAPIGenerator
                         $this->typeToSchema($propertyDoc->getType())
                     );
                 }
-            } catch (ReflectionException) {
+            } catch (ReflectionException $e) {
                 // The class is not available, so we cannot generate a schema
             }
         }

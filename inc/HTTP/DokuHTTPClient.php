@@ -38,7 +38,7 @@ class DokuHTTPClient extends HTTPClient
                 isset($_REQUEST['httpdebug']) ||
                 (
                     isset($_SERVER['HTTP_REFERER']) &&
-                    str_contains($_SERVER['HTTP_REFERER'], 'httpdebug')
+                    strpos($_SERVER['HTTP_REFERER'], 'httpdebug') !== false
                 )
             ) {
                 $this->debug = true;

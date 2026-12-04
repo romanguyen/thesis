@@ -57,14 +57,14 @@ class Conversion
         if (!$entities) {
             return preg_replace_callback(
                 '/(&#([Xx])?([0-9A-Za-z]+);)/m',
-                self::decodeNumericEntity(...),
+                [self::class, 'decodeNumericEntity'],
                 $str
             );
         }
 
         return preg_replace_callback(
             '/&(#)?([Xx])?([0-9A-Za-z]+);/m',
-            self::decodeAnyEntity(...),
+            [self::class, 'decodeAnyEntity'],
             $str
         );
     }
@@ -83,7 +83,7 @@ class Conversion
             $table = get_html_translation_table(HTML_ENTITIES);
             $table = array_flip($table);
             $table = array_map(
-                static fn($c) => Unicode::toUtf8([ord($c[0])]),
+                static fn($c) => Unicode::toUtf8([ord($c)]),
                 $table
             );
         }
@@ -107,10 +107,15 @@ class Conversion
      */
     protected static function decodeNumericEntity($ent)
     {
-        $cp = match ($ent[2]) {
-            'X', 'x' => hexdec($ent[3]),
-            default => (int) $ent[3],
-        };
+        switch ($ent[2]) {
+            case 'X':
+            case 'x':
+                $cp = hexdec($ent[3]);
+                break;
+            default:
+                $cp = (int) $ent[3];
+                break;
+        }
         return Unicode::toUtf8([$cp]);
     }
 

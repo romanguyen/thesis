@@ -108,7 +108,7 @@ class WantedPagesCLI extends CLI
             return WantedPagesCLI::DIR_CONTINUE;
         }
         if (is_dir($basepath . '/' . $entry)) {
-            if (str_starts_with($entry, '_')) {
+            if (strpos($entry, '_') === 0) {
                 return WantedPagesCLI::DIR_CONTINUE;
             }
             return WantedPagesCLI::DIR_NS;

@@ -16,7 +16,7 @@ class SettingArray extends Setting
     protected function fromString($string)
     {
         $array = explode(',', $string);
-        $array = array_map(trim(...), $array);
+        $array = array_map('trim', $array);
         $array = array_filter($array);
         $array = array_unique($array);
         return $array;
@@ -47,7 +47,7 @@ class SettingArray extends Setting
 
         $input = $this->fromString($input);
 
-        $value = $this->local ?? $this->default;
+        $value = is_null($this->local) ? $this->default : $this->local;
         if ($value == $input) return false;
 
         foreach ($input as $item) {
@@ -73,7 +73,7 @@ class SettingArray extends Setting
         } elseif ($echo && $this->error) {
             $value = $this->input;
         } else {
-            $value = $this->local ?? $this->default;
+            $value = is_null($this->local) ? $this->default : $this->local;
         }
 
         $key = htmlspecialchars($this->key);

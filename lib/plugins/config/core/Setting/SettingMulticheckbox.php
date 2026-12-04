@@ -20,7 +20,7 @@ class SettingMulticheckbox extends SettingString
         $input = $input ?: [];
         $input = $this->array2str($input);
 
-        $value = $this->local ?? $this->default;
+        $value = is_null($this->local) ? $this->default : $this->local;
         if ($value == $input) return false;
 
         if ($this->pattern && !preg_match($this->pattern, $input)) {
@@ -45,7 +45,7 @@ class SettingMulticheckbox extends SettingString
         } elseif ($echo && $this->error) {
             $value = $this->input;
         } else {
-            $value = $this->local ?? $this->default;
+            $value = is_null($this->local) ? $this->default : $this->local;
         }
 
         $key = htmlspecialchars($this->key);

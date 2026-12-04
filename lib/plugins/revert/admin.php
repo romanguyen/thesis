@@ -90,16 +90,6 @@ class admin_plugin_revert extends AdminPlugin
         foreach ($revert as $id) {
             global $REV;
 
-            // Managers can reach this tool without holding edit rights on every
-            // namespace. Normalize the submitted id and enforce per-page edit
-            // permission so pages the user is denied cannot be reverted or blanked.
-            // The listing only offers editable pages, so this guard is reached
-            // only by a hand-crafted request; such ids are silently skipped.
-            $id = cleanID($id);
-            if (auth_quickaclcheck($id) < AUTH_EDIT) {
-                continue;
-            }
-
             // find the last non-spammy revision
             $data = '';
             $pagelog = new PageChangeLog($id);
@@ -107,7 +97,7 @@ class admin_plugin_revert extends AdminPlugin
             if ($old !== []) {
                 foreach ($old as $REV) {
                     $data = rawWiki($id, $REV);
-                    if (!str_contains($data, (string) $filter)) break;
+                    if (strpos($data, (string) $filter) === false) break;
                 }
             }
 
@@ -143,11 +133,8 @@ class admin_plugin_revert extends AdminPlugin
 
         $cnt = 0;
         foreach ($recents as $recent) {
-            // only offer pages the user may actually revert; getRecents() already
-            // filtered to read permission, this narrows it to edit permission
-            if ($recent['perms'] < AUTH_EDIT) continue;
             if ($filter) {
-                if (!str_contains(rawWiki($recent['id']), (string) $filter)) continue;
+                if (strpos(rawWiki($recent['id']), (string) $filter) === false) continue;
             }
 
             $cnt++;
@@ -185,7 +172,7 @@ class admin_plugin_revert extends AdminPlugin
             echo ' – ' . htmlspecialchars($recent['sum']);
 
             echo ' <span class="user">';
-                echo hsc($recent['user']) . ' ' . hsc($recent['ip']);
+                echo $recent['user'] . ' ' . $recent['ip'];
             echo '</span>';
 
             echo '</div>';

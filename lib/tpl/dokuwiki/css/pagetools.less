@@ -6,34 +6,35 @@
  * @author Andreas Gohr <andi@splitbrain.org>
  */
 
-@pagetools-ico-width: 1.75rem;
-@pagetools-ico-margin: 0.5rem;
-@pagetools-item-width: (@pagetools-ico-width + @pagetools-ico-margin + @pagetools-ico-margin);
-@pagetools-item-height: (@pagetools-ico-width + @pagetools-ico-margin);
-
 #dokuwiki__site > .site {
     /* give space to the right so the tools won't disappear on smaller screens */
-    padding-right: @pagetools-item-width;
+    /* it's 40px because the 30px wide icons will have 5px more spacing to the left and right */
+    padding-right: 40px;
     /* give the same space to the left to balance it out */
-    padding-left: @pagetools-item-width;
+    padding-left: 40px;
 }
 
 .dokuwiki div.page {
-    height: (@pagetools-item-height * 6 + @pagetools-ico-margin * 2);
-    min-height: (@pagetools-item-height * 6 + @pagetools-ico-margin * 2);
+    height: 190px;
+    min-height: 190px; /* 30 (= height of icons) x 6 (= maximum number of possible tools) + 2x5 */
     height: auto;
 }
 
 #dokuwiki__pagetools {
+    @ico-width: 28px;
+    @ico-margin: 8px;
+    @item-width: (@ico-width + @ico-margin + @ico-margin);
+    @item-height: (@ico-width + @ico-margin);
+
     position: absolute;
-    right: (-1 * @pagetools-item-width);
+    right: (-1 * @item-width);
     /* on same vertical level as first headline, because .page has 2em padding */
     top: 2em;
-    width: @pagetools-item-width;
+    width: @item-width;
 
     div.tools {
         position: fixed;
-        width: @pagetools-item-width;
+        width: @item-width;
 
         ul {
             position: absolute;
@@ -57,19 +58,19 @@
                     /* add transparent border to prevent jumping when proper border is added on focus */
                     border: 1px solid transparent;
                     white-space: nowrap;
-                    line-height: @pagetools-item-height;
+                    line-height: @item-height;
                     vertical-align: middle;
-                    height: @pagetools-item-height;
+                    height: @item-height;
 
                     span {
                         display: none; // hide label until hover
-                        margin: 0 @pagetools-ico-margin;
+                        margin: 0 @ico-margin;
                     }
 
                     svg {
-                        width: @pagetools-ico-width;
-                        height: @pagetools-ico-width;
-                        margin: 0 @pagetools-ico-margin;
+                        width: @ico-width;
+                        height: @ico-width;
+                        margin: 0 @ico-margin;
                         display: inline-block;
                         vertical-align: middle;
                         fill: @ini_border;
@@ -96,7 +97,7 @@
 
     [dir=rtl] & {
         right: auto;
-        left: (-1 * @pagetools-item-width);
+        left: (-1 * @item-width);
 
         div.tools {
             ul {

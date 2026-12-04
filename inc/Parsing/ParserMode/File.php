@@ -2,17 +2,8 @@
 
 namespace dokuwiki\Parsing\ParserMode;
 
-class File extends Code
+class File extends AbstractMode
 {
-    /** @var string The call type used in addCall ('code' or 'file') */
-    protected $type = 'file';
-
-    /** @inheritdoc */
-    public function getSort()
-    {
-        return 210;
-    }
-
     /** @inheritdoc */
     public function connectTo($mode)
     {
@@ -23,5 +14,11 @@ class File extends Code
     public function postConnect()
     {
         $this->Lexer->addExitPattern('</file>', 'file');
+    }
+
+    /** @inheritdoc */
+    public function getSort()
+    {
+        return 210;
     }
 }

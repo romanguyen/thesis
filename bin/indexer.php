@@ -1,10 +1,8 @@
 #!/usr/bin/env php
 <?php
 
-use dokuwiki\Logger;
 use splitbrain\phpcli\CLI;
 use splitbrain\phpcli\Options;
-use dokuwiki\Search\Indexer;
 
 if (!defined('DOKU_INC')) define('DOKU_INC', realpath(__DIR__ . '/../') . '/');
 define('NOSESSION', 1);
@@ -38,7 +36,7 @@ class IndexerCLI extends CLI
         );
         $options->registerOption(
             'quiet',
-            'DEPRECATED',
+            'don\'t produce any output',
             'q'
         );
     }
@@ -56,11 +54,6 @@ class IndexerCLI extends CLI
         $this->clear = $options->getOpt('clear');
         $this->quiet = $options->getOpt('quiet');
 
-        if ($this->quiet) {
-            Logger::deprecated('Calling bin/indexer.php with -q/--quiet is deprecated. Use --loglevel instead.');
-            $this->setLogLevel('emergency');
-        }
-
         if ($this->clear) $this->clearindex();
 
         $this->update();
@@ -73,9 +66,9 @@ class IndexerCLI extends CLI
     {
         global $conf;
         $data = [];
-        $this->notice('Searching pages...');
+        $this->quietecho("Searching pages... ");
         search($data, $conf['datadir'], 'search_allpages', ['skipacl' => true]);
-        $this->info(count($data) . ' pages found.');
+        $this->quietecho(count($data) . " pages found.\n");
 
         foreach ($data as $val) {
             $this->index($val['id']);
@@ -89,15 +82,9 @@ class IndexerCLI extends CLI
      */
     protected function index($id)
     {
-        $this->notice("$id indexing...");
-        try {
-            (new Indexer())->addPage($id, $this->clear);
-            $this->success("$id indexed.");
-        } catch (Throwable $e) {
-            $this->error("$id indexing error: " . $e->getMessage());
-            $this->debug($e->getTraceAsString());
-            return;
-        }
+        $this->quietecho("$id... ");
+        idx_addPage($id, !$this->quiet, $this->clear);
+        $this->quietecho("done.\n");
     }
 
     /**
@@ -105,9 +92,19 @@ class IndexerCLI extends CLI
      */
     protected function clearindex()
     {
-        $this->notice('Clearing index...');
-        (new Indexer())->clear();
-        $this->success('Index cleared.');
+        $this->quietecho("Clearing index... ");
+        idx_get_indexer()->clear();
+        $this->quietecho("done.\n");
+    }
+
+    /**
+     * Print message if not supressed
+     *
+     * @param string $msg
+     */
+    protected function quietecho($msg)
+    {
+        if (!$this->quiet) echo $msg;
     }
 }
 

@@ -10,7 +10,7 @@ use dokuwiki\TreeBuilder\Node\Top;
 /**
  * Abstract class to generate a tree
  */
-abstract class AbstractBuilder implements \Stringable
+abstract class AbstractBuilder
 {
     protected bool $generated = false;
 

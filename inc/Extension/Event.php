@@ -9,7 +9,7 @@ use dokuwiki\Logger;
 /**
  * The Action plugin event
  */
-class Event implements \Stringable
+class Event
 {
     /** @var string READONLY  event name, objects must register against this name to see the event */
     public $name = '';
@@ -45,7 +45,7 @@ class Event implements \Stringable
     /**
      * @return string
      */
-    public function __toString(): string
+    public function __toString()
     {
         return $this->name;
     }

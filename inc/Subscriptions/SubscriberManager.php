@@ -190,7 +190,7 @@ class SubscriberManager
             $lines = file($file);
             foreach ($lines as $line) {
                 // fix old style subscription files
-                if (!str_contains($line, ' ')) {
+                if (strpos($line, ' ') === false) {
                     $line = trim($line) . " every\n";
                 }
 

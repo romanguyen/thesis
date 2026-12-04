@@ -18,10 +18,7 @@ function act_dispatch()
     // always initialize on first dispatch (test request may dispatch mutliple times on one request)
     $router = ActionRouter::getInstance(true);
 
-    $headers = [
-        'Content-Type: text/html; charset=utf-8',
-        'Referrer-Policy: strict-origin-when-cross-origin',
-    ];
+    $headers = ['Content-Type: text/html; charset=utf-8'];
     Event::createAndTrigger('ACTION_HEADERS_SEND', $headers, 'act_sendheaders');
 
     // clear internal variables

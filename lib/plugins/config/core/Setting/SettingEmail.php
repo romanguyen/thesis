@@ -2,8 +2,6 @@
 
 namespace dokuwiki\plugin\config\core\Setting;
 
-use dokuwiki\MailUtils;
-
 /**
  * Class setting_email
  */
@@ -18,7 +16,7 @@ class SettingEmail extends SettingString
         if (is_null($input)) return false;
         if ($this->isProtected()) return false;
 
-        $value = $this->local ?? $this->default;
+        $value = is_null($this->local) ? $this->default : $this->local;
         if ($value == $input) return false;
         if ($input === '') {
             $this->local = $input;
@@ -35,7 +33,7 @@ class SettingEmail extends SettingString
 
         // multiple mail addresses?
         if ($this->multiple) {
-            $mails = array_filter(array_map(trim(...), explode(',', $mail)));
+            $mails = array_filter(array_map('trim', explode(',', $mail)));
         } else {
             $mails = [$mail];
         }
@@ -49,7 +47,7 @@ class SettingEmail extends SettingString
                 $addr = $mail;
             }
 
-            if (!MailUtils::isValid($addr)) {
+            if (!mail_isvalid($addr)) {
                 $this->error = true;
                 $this->input = $input;
                 return false;

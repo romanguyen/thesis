@@ -4,7 +4,6 @@
  * Initialize some defaults needed for DokuWiki
  */
 
-use dokuwiki\Ip;
 use dokuwiki\Extension\PluginController;
 use dokuwiki\ErrorHandler;
 use dokuwiki\Input\Input;
@@ -50,9 +49,6 @@ if (!defined('DOKU_E_LEVEL')) {
     error_reporting(DOKU_E_LEVEL);
 }
 
-// autoloader
-require_once(DOKU_INC . 'inc/load.php');
-
 // avoid caching issues #1594
 header('Vary: Cookie');
 
@@ -86,13 +82,6 @@ foreach (['default', 'local', 'protected'] as $config_group) {
     }
 }
 
-// precalculate file creation modes
-init_creationmodes();
-
-// make real paths and check them
-init_paths();
-init_files();
-
 //prepare license array()
 global $license;
 $license = [];
@@ -107,20 +96,8 @@ foreach (['default', 'local'] as $config_group) {
     }
 }
 
-if ($conf === []) {
-    nice_die("No configuration found in " . DOKU_CONF . ".");
-}
-
 // set timezone (as in pre 5.3.0 days)
 date_default_timezone_set(@date_default_timezone_get());
-
-
-// don't let cookies ever interfere with request vars
-$_REQUEST = array_merge($_GET, $_POST);
-// input handle class
-global $INPUT;
-$INPUT = new Input();
-
 
 // define baseURL
 if (!defined('DOKU_REL')) define('DOKU_REL', getBaseURL(false));
@@ -175,7 +152,7 @@ if (!defined('DOKU_TPLINC')) {
 
 // enable gzip compression if supported
 $httpAcceptEncoding = $_SERVER['HTTP_ACCEPT_ENCODING'] ?? '';
-$conf['gzip_output'] &= (str_contains($httpAcceptEncoding, 'gzip'));
+$conf['gzip_output'] &= (strpos($httpAcceptEncoding, 'gzip') !== false);
 global $ACT;
 if (
     $conf['gzip_output'] &&
@@ -208,14 +185,25 @@ if (!headers_sent() && !defined('NOSESSION')) {
     }
 }
 
+// don't let cookies ever interfere with request vars
+$_REQUEST = array_merge($_GET, $_POST);
 
 // we don't want a purge URL to be digged
 if (isset($_REQUEST['purge']) && !empty($_SERVER['HTTP_REFERER'])) unset($_REQUEST['purge']);
 
+// precalculate file creation modes
+init_creationmodes();
+
+// make real paths and check them
+init_paths();
+init_files();
 
 // setup plugin controller class (can be overwritten in preload.php)
 global $plugin_controller_class, $plugin_controller;
 if (empty($plugin_controller_class)) $plugin_controller_class = PluginController::class;
+
+// autoloader
+require_once(DOKU_INC . 'inc/load.php');
 
 // from now on everything is an exception
 ErrorHandler::register();
@@ -229,6 +217,10 @@ if ($conf['compression'] == 'bz2' && !DOKU_HAS_BZIP) {
 if ($conf['compression'] == 'gz' && !DOKU_HAS_GZIP) {
     $conf['compression'] = 0;
 }
+
+// input handle class
+global $INPUT;
+$INPUT = new Input();
 
 // initialize plugin controller
 $plugin_controller = new $plugin_controller_class();
@@ -247,7 +239,7 @@ if (!defined('NOSESSION')) {
 }
 
 // setup mail system
-Mailer::configInit();
+mail_setup();
 
 $nil = null;
 Event::createAndTrigger('DOKUWIKI_INIT_DONE', $nil, null, false);
@@ -268,7 +260,7 @@ function init_session()
         'lifetime' => DOKU_SESSION_LIFETIME,
         'path' => DOKU_SESSION_PATH,
         'domain' => DOKU_SESSION_DOMAIN,
-        'secure' => ($conf['securecookie'] && Ip::isSsl()),
+        'secure' => ($conf['securecookie'] && is_ssl()),
         'httponly' => true,
         'samesite' => 'Lax',
     ]);
@@ -471,9 +463,9 @@ function getBaseURL($abs = null)
 
     if (!empty($conf['basedir'])) {
         $dir = $conf['basedir'];
-    } elseif (str_ends_with($_SERVER['SCRIPT_NAME'], '.php')) {
+    } elseif (substr($_SERVER['SCRIPT_NAME'], -4) == '.php') {
         $dir = dirname($_SERVER['SCRIPT_NAME']);
-    } elseif (str_ends_with($_SERVER['PHP_SELF'], '.php')) {
+    } elseif (substr($_SERVER['PHP_SELF'], -4) == '.php') {
         $dir = dirname($_SERVER['PHP_SELF']);
     } elseif ($_SERVER['DOCUMENT_ROOT'] && $_SERVER['SCRIPT_FILENAME']) {
         $dir = preg_replace(
@@ -502,12 +494,28 @@ function getBaseURL($abs = null)
     if (!empty($conf['baseurl'])) return rtrim($conf['baseurl'], '/') . $dir;
 
     //split hostheader into host and port
-    $hostname = Ip::hostName();
-    $parsed_host = parse_url('http://' . $hostname);
-    $host = $parsed_host['host'] ?? '';
-    $port = $parsed_host['port'] ?? '';
+    if (isset($_SERVER['HTTP_HOST'])) {
+        if (
+            (!empty($conf['trustedproxy'])) && isset($_SERVER['HTTP_X_FORWARDED_HOST'])
+             && preg_match('/' . $conf['trustedproxy'] . '/', $_SERVER['REMOTE_ADDR'])
+        ) {
+            $cur_host = $_SERVER['HTTP_X_FORWARDED_HOST'];
+        } else {
+            $cur_host = $_SERVER['HTTP_HOST'];
+        }
+        $parsed_host = parse_url('http://' . $cur_host);
+        $host = $parsed_host['host'] ?? '';
+        $port = $parsed_host['port'] ?? '';
+    } elseif (isset($_SERVER['SERVER_NAME'])) {
+        $parsed_host = parse_url('http://' . $_SERVER['SERVER_NAME']);
+        $host = $parsed_host['host'] ?? '';
+        $port = $parsed_host['port'] ?? '';
+    } else {
+        $host = php_uname('n');
+        $port = '';
+    }
 
-    if (!Ip::isSsl()) {
+    if (!is_ssl()) {
         $proto = 'http://';
         if ($port == '80') {
             $port = '';
@@ -525,12 +533,31 @@ function getBaseURL($abs = null)
 }
 
 /**
- * @deprecated 2025-06-03
+ * Check if accessed via HTTPS
+ *
+ * Apache leaves ,$_SERVER['HTTPS'] empty when not available, IIS sets it to 'off'.
+ * 'false' and 'disabled' are just guessing
+ *
+ * @returns bool true when SSL is active
  */
 function is_ssl()
 {
-    dbg_deprecated('Ip::isSsl()');
-    return Ip::isSsl();
+    global $conf;
+
+    // check if we are behind a reverse proxy
+    if (
+        (!empty($conf['trustedproxy'])) && isset($_SERVER['HTTP_X_FORWARDED_PROTO'])
+         && preg_match('/' . $conf['trustedproxy'] . '/', $_SERVER['REMOTE_ADDR'])
+         && ($_SERVER['HTTP_X_FORWARDED_PROTO'] == 'https')
+    ) {
+        return true;
+    }
+
+    if (preg_match('/^(|off|false|disabled)$/i', $_SERVER['HTTPS'] ?? 'off')) {
+        return false;
+    }
+
+    return true;
 }
 
 /**

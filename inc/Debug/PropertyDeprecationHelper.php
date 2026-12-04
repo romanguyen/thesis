@@ -53,7 +53,7 @@ trait PropertyDeprecationHelper
         $property,
         $class = null
     ) {
-        $this->deprecatedPublicProperties[$property] = $class ?: $this::class;
+        $this->deprecatedPublicProperties[$property] = $class ?: get_class($this);
     }
 
     public function __get($name)
@@ -64,7 +64,7 @@ trait PropertyDeprecationHelper
             return $this->$name;
         }
 
-        $qualifiedName = self::class . '::$' . $name;
+        $qualifiedName = get_class() . '::$' . $name;
         if ($this->deprecationHelperGetPropertyOwner($name)) {
             // Someone tried to access a normal non-public property. Try to behave like PHP would.
             throw new \RuntimeException("Cannot access non-public property $qualifiedName");
@@ -84,7 +84,7 @@ trait PropertyDeprecationHelper
             return;
         }
 
-        $qualifiedName = self::class . '::$' . $name;
+        $qualifiedName = get_class() . '::$' . $name;
         if ($this->deprecationHelperGetPropertyOwner($name)) {
             // Someone tried to access a normal non-public property. Try to behave like PHP would.
             throw new \RuntimeException("Cannot access non-public property $qualifiedName");
@@ -119,7 +119,7 @@ trait PropertyDeprecationHelper
         $obfuscatedPropTail = "\0$property";
         foreach ($obfuscatedProps as $obfuscatedProp) {
             // private props are in the form \0<classname>\0<propname>
-            if (str_contains(substr($obfuscatedProp, 1), $obfuscatedPropTail)) {
+            if (strpos($obfuscatedProp, $obfuscatedPropTail, 1) !== false) {
                 $classname = substr($obfuscatedProp, 1, -strlen($obfuscatedPropTail));
                 if ($classname === '*') {
                     // sanity; this shouldn't be possible as protected properties were handled earlier

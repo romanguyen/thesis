@@ -2,7 +2,6 @@
 
 namespace dokuwiki\Parsing\ParserMode;
 
-use dokuwiki\Parsing\Handler;
 use dokuwiki\Parsing\Lexer\Lexer;
 
 /**
@@ -23,12 +22,6 @@ class Wordblock extends AbstractMode
     }
 
     /** @inheritdoc */
-    public function getSort()
-    {
-        return 250;
-    }
-
-    /** @inheritdoc */
     public function preConnect()
     {
 
@@ -46,15 +39,14 @@ class Wordblock extends AbstractMode
     /** @inheritdoc */
     public function connectTo($mode)
     {
-        if ((string) $this->pattern !== '') {
+        if (strlen($this->pattern) > 0) {
             $this->Lexer->addSpecialPattern($this->pattern, $mode, 'wordblock');
         }
     }
 
     /** @inheritdoc */
-    public function handle($match, $state, $pos, Handler $handler)
+    public function getSort()
     {
-        $handler->addCall('wordblock', [$match], $pos);
-        return true;
+        return 250;
     }
 }

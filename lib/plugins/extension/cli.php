@@ -206,7 +206,7 @@ class cli_plugin_extension extends CLIPlugin
 
             try {
                 if (preg_match("/^https?:\/\//i", $extname)) {
-                    $installer->installFromURL($extname);
+                    $installer->installFromURL($extname, true);
                 } else {
                     $installer->installFromId($extname);
                 }
@@ -308,7 +308,7 @@ class cli_plugin_extension extends CLIPlugin
                 $vcolor = null;
             }
 
-            if ($filter && !str_contains($status, $filter)) {
+            if ($filter && strpos($status, $filter) === false) {
                 continue;
             }
 

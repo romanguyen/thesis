@@ -225,10 +225,10 @@ class adLDAPUsers {
             $filter = "objectguid=" . $username;
         }
         else if (strstr($username, "@")) {
-             $filter = "userPrincipalName=" . $this->adldap->utilities()->ldapSlashes($username);
+             $filter = "userPrincipalName=" . $username;
         }
         else {
-             $filter = "samaccountname=" . $this->adldap->utilities()->ldapSlashes($username);
+             $filter = "samaccountname=" . $username;
         }
         $filter = "(&(objectCategory=person)({$filter}))";
         if ($fields === NULL) { 

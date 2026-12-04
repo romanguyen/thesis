@@ -104,9 +104,7 @@ class PageRevisions extends Revisions
         $form->addTagClose('ul');  // end of revision list
 
         // show button for diff view
-        if (actionOK('diff')) {
-            $form->addButton('do[diff]', $lang['diff2'])->attr('type', 'submit');
-        }
+        $form->addButton('do[diff]', $lang['diff2'])->attr('type', 'submit');
 
         $form->addTagClose('div'); // close div class=no
 

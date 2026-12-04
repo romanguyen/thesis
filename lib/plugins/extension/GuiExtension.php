@@ -80,7 +80,7 @@ class GuiExtension extends Gui
             'alt' => '',
         ];
 
-        if ($screen && $this->isValidURL($screen)) {
+        if ($screen) {
             $link = [
                 'href' => $screen,
                 'target' => '_blank',
@@ -169,18 +169,20 @@ class GuiExtension extends Gui
         $html = '<div class="linkbar">';
 
 
-        $params = $this->prepareLinkAttributes($this->extension->getURL(), 'homepage');
-        if ($params) {
+        $homepage = $this->extension->getURL();
+        if ($homepage) {
+            $params = $this->prepareLinkAttributes($homepage, 'homepage');
             $html .= ' <a ' . buildAttributes($params, true) . '>' . $this->getLang('homepage_link') . '</a>';
         }
 
-        $params = $this->prepareLinkAttributes($this->extension->getBugtrackerURL(), 'bugs');
-        if ($params) {
+        $bugtracker = $this->extension->getBugtrackerURL();
+        if ($bugtracker) {
+            $params = $this->prepareLinkAttributes($bugtracker, 'bugs');
             $html .= ' <a ' . buildAttributes($params, true) . '>' . $this->getLang('bugs_features') . '</a>';
         }
 
-        $params = $this->prepareLinkAttributes($this->extension->getDonationURL(), 'donate');
-        if ($params) {
+        if ($this->extension->getDonationURL()) {
+            $params = $this->prepareLinkAttributes($this->extension->getDonationURL(), 'donate');
             $html .= ' <a ' . buildAttributes($params, true) . '>' . $this->getLang('donate_action') . '</a>';
         }
 
@@ -235,13 +237,13 @@ class GuiExtension extends Gui
 
         if (!$this->extension->isBundled() && $this->extension->getCompatibleVersions()) {
             $list['compatible'] = implode(', ', array_map(
-                static fn($date, $version) => '<bdi>' . hsc($version['label']) . ' (' . hsc($date) . ')</bdi>',
+                static fn($date, $version) => '<bdi>' . $version['label'] . ' (' . $date . ')</bdi>',
                 array_keys($this->extension->getCompatibleVersions()),
                 array_values($this->extension->getCompatibleVersions())
             ));
         }
 
-        $list['provides'] = implode(', ', array_map(hsc(...), $this->extension->getComponentTypes()));
+        $list['provides'] = implode(', ', array_map('hsc', $this->extension->getComponentTypes()));
 
         $tags = $this->extension->getTags();
         if ($tags) {
@@ -286,7 +288,7 @@ class GuiExtension extends Gui
         }
 
         $names = explode(',', $this->extension->getAuthor());
-        $names = array_map(trim(...), $names);
+        $names = array_map('trim', $names);
         if (count($names) > 2) {
             $names = array_slice($names, 0, 2);
             $names[] = '…';
@@ -297,7 +299,7 @@ class GuiExtension extends Gui
         if ($mailid) {
             $url = $this->tabURL('search', ['q' => 'authorid:' . $mailid]);
             $html = '<a href="' . $url . '" class="author" title="' . $this->getLang('author_hint') . '" >' .
-                '<img src="//www.gravatar.com/avatar/' . hsc($mailid) .
+                '<img src="//www.gravatar.com/avatar/' . $mailid .
                 '?s=60&amp;d=mm" width="20" height="20" alt="" /> ' .
                 hsc($name) . '</a>';
         } else {
@@ -349,7 +351,7 @@ class GuiExtension extends Gui
         // check permissions
         try {
             Installer::ensurePermissions($this->extension);
-        } catch (\Exception) {
+        } catch (\Exception $e) {
             return '';
         }
 
@@ -399,33 +401,17 @@ class GuiExtension extends Gui
     }
 
     /**
-     * Check whether the given URL is a safe http(s) URL
-     *
-     * Remote repository data must not be able to smuggle in other schemes
-     * such as javascript: which would execute in the admin's session.
-     *
-     * @param string $url The URL to check
-     * @return bool
-     */
-    protected function isValidURL($url)
-    {
-        return (bool)preg_match('#^https?://#i', (string)$url);
-    }
-
-    /**
      * Create an attributes array for a link
      *
      * Handles interwiki links to dokuwiki.org
      *
      * @param string $url The URL to link to
      * @param string $class Additional classes to add
-     * @return array Empty when the URL is missing or not a safe http(s) URL
+     * @return array
      */
     protected function prepareLinkAttributes($url, $class)
     {
         global $conf;
-
-        if (!$this->isValidURL($url)) return [];
 
         $attributes = [
             'href' => $url,
@@ -461,8 +447,7 @@ class GuiExtension extends Gui
      */
     protected function shortlink($url, $class, $fallback = '')
     {
-        $params = $this->prepareLinkAttributes($url, $class);
-        if (!$params) return $fallback;
+        if (!$url) return $fallback;
 
         $link = parse_url($url);
         $base = $link['host'];
@@ -472,6 +457,7 @@ class GuiExtension extends Gui
 
         $name = shorten($base, $long, 55);
 
+        $params = $this->prepareLinkAttributes($url, $class);
         $html = '<a ' . buildAttributes($params, true) . '>' . hsc($name) . '</a>';
         return $html;
     }

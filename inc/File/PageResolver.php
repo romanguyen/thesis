@@ -19,7 +19,7 @@ class PageResolver extends Resolver
         $id = (string) $id;
 
         // pages may have a hash attached, we separate it on resolving
-        if (str_contains($id, '#')) {
+        if (strpos($id, '#') !== false) {
             [$id, $hash] = sexplode('#', $id, 2);
             $hash = cleanID($hash);
         } else {

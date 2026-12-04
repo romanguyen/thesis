@@ -39,9 +39,6 @@ class PageTreeBuilder extends AbstractBuilder
     /** @var int The given namespace should be added as top element */
     public const FLAG_SELF_TOP = 16;
 
-    /** @var int Do not filter out pages/namespaces with invalid IDs */
-    public const FLAG_KEEP_INVALID = 32;
-
     /** @var string The top level namespace to iterate over */
     protected string $namespace;
 
@@ -127,15 +124,10 @@ class PageTreeBuilder extends AbstractBuilder
         global $conf;
         $base = $conf['datadir'] . '/';
 
-        $dirs = glob($base . $dir . '/*', GLOB_ONLYDIR); // will always ignore hidden dirs
+        $dirs = glob($base . $dir . '/*', GLOB_ONLYDIR);
         foreach ($dirs as $subdir) {
             $subdir = basename($subdir);
             $id = pathID($dir . '/' . $subdir);
-
-            // Skip namespaces with invalid IDs (_private)
-            if ($this->hasNotFlag(self::FLAG_KEEP_INVALID) && cleanID($id) !== $id) {
-                continue;
-            }
 
             $node = $this->createNamespaceNode($id, $subdir);
 
@@ -188,11 +180,6 @@ class PageTreeBuilder extends AbstractBuilder
 
             // Skip already shown start pages
             if (isset($this->startpages[$id])) {
-                continue;
-            }
-
-            // Skip pages with invalid IDs (e.g., __template.txt)
-            if ($this->hasNotFlag(self::FLAG_KEEP_INVALID) && cleanID($id) !== $id) {
                 continue;
             }
 

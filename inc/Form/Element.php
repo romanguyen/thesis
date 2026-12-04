@@ -131,7 +131,7 @@ abstract class Element
      */
     public function id($id = null)
     {
-        if (!str_contains($id, '__')) {
+        if (strpos($id, '__') === false) {
             throw new \InvalidArgumentException('IDs in DokuWiki have to contain two subsequent underscores');
         }
 

@@ -15,9 +15,14 @@ class Table extends AbstractRewriter
     protected $countTableHeadRows = 0;
 
     /** @inheritdoc */
-    protected function getClosingCall(): string
+    public function finalise()
     {
-        return 'table_end';
+        $last_call = end($this->calls);
+        $this->writeCall(['table_end', [], $last_call[2]]);
+
+        $this->process();
+        $this->callWriter->finalise();
+        unset($this->callWriter);
     }
 
     /** @inheritdoc */

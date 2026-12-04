@@ -45,7 +45,7 @@ class MediaChange extends ApiResponse
     }
 
     /** @inheritdoc */
-    public function __toString(): string
+    public function __toString()
     {
         return $this->id . '@' . $this->revision;
     }

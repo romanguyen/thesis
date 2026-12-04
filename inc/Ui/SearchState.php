@@ -2,8 +2,6 @@
 
 namespace dokuwiki\Ui;
 
-use dokuwiki\Search\Query\QueryParser;
-
 class SearchState
 {
     /**
@@ -119,7 +117,7 @@ class SearchState
             'target' => $conf['target']['wiki'],
         ];
 
-        $newQuery = (new QueryParser())->revert(
+        $newQuery = ft_queryUnparser_simple(
             $parsedQuery['and'],
             $parsedQuery['not'],
             $parsedQuery['phrases'],

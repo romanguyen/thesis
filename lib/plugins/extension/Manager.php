@@ -84,7 +84,7 @@ class Manager
         if (!$date) return null;
         try {
             return new \DateTime($date);
-        } catch (\Exception) {
+        } catch (\Exception $e) {
             return null;
         }
     }
@@ -103,7 +103,7 @@ class Manager
         if (!$date) return null;
         try {
             return new \DateTime($date);
-        } catch (\Exception) {
+        } catch (\Exception $e) {
             return null;
         }
     }

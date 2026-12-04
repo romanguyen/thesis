@@ -15,27 +15,15 @@ class Manifest
         $manifest['scope'] = DOKU_REL;
 
         if (empty($manifest['name'])) {
-            $manifest['name'] = html_entity_decode(
-                strip_tags($conf['title']),
-                ENT_QUOTES | ENT_HTML5,
-                'UTF-8'
-            );
+            $manifest['name'] = $conf['title'];
         }
 
         if (empty($manifest['short_name'])) {
-            $manifest['short_name'] = html_entity_decode(
-                strip_tags($conf['title']),
-                ENT_QUOTES | ENT_HTML5,
-                'UTF-8'
-            );
+            $manifest['short_name'] = $conf['title'];
         }
 
         if (empty($manifest['description'])) {
-            $manifest['description'] = html_entity_decode(
-                strip_tags($conf['tagline']),
-                ENT_QUOTES | ENT_HTML5,
-                'UTF-8'
-            );
+            $manifest['description'] = $conf['tagline'];
         }
 
         if (empty($manifest['start_url'])) {

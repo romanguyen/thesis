@@ -2,8 +2,6 @@
 
 namespace dokuwiki\Ui;
 
-use dokuwiki\Search\MetadataSearch;
-
 /**
  * DokuWiki Backlinks Interface
  *
@@ -27,9 +25,9 @@ class Backlinks extends Ui
         // print intro
         echo p_locale_xhtml('backlinks');
 
-        $data = (new MetadataSearch())->backlinks($ID);
+        $data = ft_backlinks($ID);
 
-        if ($data !== []) {
+        if (!empty($data)) {
             echo '<ul class="idx">';
             foreach ($data as $blink) {
                 echo '<li><div class="li">';

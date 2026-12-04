@@ -2,7 +2,6 @@
 
 namespace dokuwiki\Parsing\ParserMode;
 
-use dokuwiki\Parsing\Handler;
 use dokuwiki\Parsing\Lexer\Lexer;
 
 class Entity extends AbstractMode
@@ -19,11 +18,6 @@ class Entity extends AbstractMode
         $this->entities = $entities;
     }
 
-    /** @inheritdoc */
-    public function getSort()
-    {
-        return 260;
-    }
 
     /** @inheritdoc */
     public function preConnect()
@@ -42,15 +36,14 @@ class Entity extends AbstractMode
     {
         if (!count($this->entities)) return;
 
-        if ((string) $this->pattern !== '') {
+        if (strlen($this->pattern) > 0) {
             $this->Lexer->addSpecialPattern($this->pattern, $mode, 'entity');
         }
     }
 
     /** @inheritdoc */
-    public function handle($match, $state, $pos, Handler $handler)
+    public function getSort()
     {
-        $handler->addCall('entity', [$match], $pos);
-        return true;
+        return 260;
     }
 }

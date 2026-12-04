@@ -14,7 +14,7 @@ use ReflectionMethod;
  */
 abstract class RemotePlugin extends Plugin
 {
-    private readonly Api $api;
+    private Api $api;
 
     /**
      * Constructor

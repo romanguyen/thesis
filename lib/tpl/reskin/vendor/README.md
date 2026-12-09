@@ -7,7 +7,7 @@ and checking them against the release's published SRI hashes.
 | --- | --- | --- | --- |
 | `bootstrap/` | Bootstrap 5.3.8 (MIT, `LICENSE`) | `npm bootstrap@5.3.8`: `dist/css/bootstrap.min.css`, `dist/js/bootstrap.bundle.min.js` | css `sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB`, js `FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI` |
 | `bootstrap-icons/` | Bootstrap Icons 1.11.3 (MIT, `LICENSE`) | `npm bootstrap-icons@1.11.3`: `font/bootstrap-icons.min.css`, `font/fonts/*` | css `XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+` |
-| `metacentrum/` | MetaCentrum design build | see `metacentrum/README.md` | `metacentrum/manifest.json` |
+| `metacentrum/` | MetaCentrum design build (Apache-2.0, `metacentrum-design-LICENSE.txt`) | see `metacentrum/README.md` | `metacentrum/manifest.json` |
 | `anchor-js/` | AnchorJS 4.3.0 (MIT, `LICENSE`) | `npm anchor-js@4.3.0`: `anchor.min.js` | sha256 `LGOWMG4g6/zc0chji4hZP1d8RxR2bPvXMzl/7oPZqjs=` |
 | `glide/` | Glide.js 3.5.2 (MIT, `LICENSE`) | `npm @glidejs/glide@3.5.2`: `dist/glide.min.js`, `dist/css/glide.core.min.css` | sha256 js `cXguqBvlUaDoW4nGjs4YamNC2mlLGJUOl64bhts/ztU=`, css `bmdlmBAVo1Q6XV2cHiyaBuBfe9KgYQhCrfQmoRq8+Sg=` |
 

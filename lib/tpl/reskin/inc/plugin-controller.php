@@ -125,6 +125,8 @@ class action_plugin_reskincombo extends \dokuwiki\Extension\ActionPlugin
         $controller->register_hook('RENDERER_CONTENT_POSTPROCESS', 'AFTER', null, 'reskin_title_video_frames_event');
         // Local anchor-js and Glide on every combo request; after combo's own handlers (sequence 0).
         $controller->register_hook('TPL_METAHEADER_OUTPUT', 'BEFORE', null, 'reskin_combo_local_head_libraries', null, RESKIN_COMBO_HOOK_SEQUENCE);
+        // css.php of the Bootstrap 5 style: combo drops template styles; keep the style.ini palette.
+        $controller->register_hook('CSS_STYLES_INCLUDED', 'BEFORE', null, 'reskin_combo_keep_palette', null, RESKIN_COMBO_HOOK_SEQUENCE);
         $controller->register_hook('RENDERER_CONTENT_POSTPROCESS', 'AFTER', null, 'reskin_combo_local_content_libraries', null, RESKIN_COMBO_HOOK_SEQUENCE);
         if (reskin_combo_request_mode() === 'style') {
             $controller->register_hook('RENDERER_CONTENT_POSTPROCESS', 'AFTER', null, 'reskin_combo_style_home_heading', null, RESKIN_COMBO_HOOK_SEQUENCE);

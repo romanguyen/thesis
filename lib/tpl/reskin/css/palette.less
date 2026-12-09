@@ -1,0 +1,19 @@
+/* Brand palette from style.ini, compiled by DokuWiki's css.php (LESS, @ini_* = the __*__ replacements). The only file
+   that turns the palette into CSS: --reskin-brand-<shade> hex values and the RGB triplets that Bootstrap's rgba() rules
+   need (CSS cannot derive a triplet from a colour). css/tokens.css maps these names to --mc-color-* and --bs-*; the
+   MetaCentrum style ignores them. inc/plugin-controller.php keeps this file in the Bootstrap 5 style's css.php. */
+:root {
+  --reskin-brand-50: @ini_brand_50;
+  --reskin-brand-200: @ini_brand_200;
+  --reskin-brand-300: @ini_brand_300;
+  --reskin-brand-400: @ini_theme_color;
+  --reskin-brand-500: @ini_brand_500;
+  --reskin-brand-700: @ini_link;
+  --reskin-brand-800: @ini_brand_800;
+  --reskin-brand-on: @ini_brand_on;
+  --reskin-brand-dark-subtle: @ini_brand_dark_subtle;
+  --reskin-brand-300-rgb: red(@ini_brand_300), green(@ini_brand_300), blue(@ini_brand_300);
+  --reskin-brand-400-rgb: red(@ini_theme_color), green(@ini_theme_color), blue(@ini_theme_color);
+  --reskin-brand-700-rgb: red(@ini_link), green(@ini_link), blue(@ini_link);
+  --reskin-brand-800-rgb: red(@ini_brand_800), green(@ini_brand_800), blue(@ini_brand_800);
+}

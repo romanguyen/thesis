@@ -1,7 +1,7 @@
 base     dokuwiki
-author   MetaCentrum Reskin
-email    info@cesnet.cz
-date     2025-02-14
+author   Duong Nguyen Hoang
+email    romanguyen110@gmail.com
+date     2026-12-08
 name     Reskin Template
 desc     Bootstrap-based reskin of the MetaCentrum NGI layout
-url      https://example.com
+url      https://github.com/romanguyen/thesis

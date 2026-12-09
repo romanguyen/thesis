@@ -1,6 +1,7 @@
 /*
- * Bootstrap 5 style: brand values are Bootstrap 5.3 CSS variables in css/tokens.css, shared with the CESNET style
- * (no reskin component stylesheet). Components, grid, spacing and colour modes are Bootstrap's own.
+ * Bootstrap 5 style: brand values are Bootstrap 5.3 CSS variables in css/tokens.css, shared with the CESNET style and
+ * built from the style.ini palette that css.php delivers (inc/combo.php keeps it there); no reskin component stylesheet.
+ * Components, grid, spacing and colour modes are Bootstrap's own.
  * Imported here, not linked from the page template: combo caches whole pages, which would miss a new link.
  */
 @import url("../../css/tokens.css");
@@ -14,15 +15,16 @@
   --bs-heading-color: #fff;
 }
 
-/* White text on the brand orange is below 4.5:1. Combo's button skin inlines color:#fff, hence !important. */
+/* White text on the brand orange is below 4.5:1, so primary buttons take the palette's on-brand text (style.ini).
+   Combo's button skin inlines color:#fff, hence !important. */
 .btn-primary {
-  --bs-btn-color: #000;
-  --bs-btn-hover-color: #000;
-  --bs-btn-active-color: #000;
+  --bs-btn-color: var(--mc-color-on-brand);
+  --bs-btn-hover-color: var(--mc-color-on-brand);
+  --bs-btn-active-color: var(--mc-color-on-brand);
 }
 
 .btn-primary[style] {
-  color: #000 !important;
+  color: var(--mc-color-on-brand) !important;
 }
 
 /* Bootstrap compiles .btn-outline-secondary text as #6c757d in both modes: 3.71:1 on the dark page (header language,

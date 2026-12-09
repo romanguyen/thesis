@@ -15,6 +15,8 @@ if (!defined('DOKU_INC')) die();
  * - combo's section-edit buttons in its own format carry no `secid` (core requires it);
  * - the `ano`, `minimal-front` and `combo-theme-enabled` flags combo appends to the css.php link: for anonymous
  *   visitors they cut css.php from ~51 KB to ~5 KB (DokuWiki core, template and plugin styles);
+ * - with `combo-theme-enabled`, combo's CSS_STYLES_INCLUDED handler drops every file under lib/tpl, so
+ *   reskin_combo_keep_palette() puts the palette (css/palette.less) back for the Bootstrap 5 style;
  * - combo's snippet scripts for the removed menu items, appended to the page body (non-strap templates) as
  *   `<script class="snippet-backlink|metadata|quality-cs">`;
  * - combo's TPL_TOC_RENDER handler, which replaces the TOC with ids that do not match the native headings;
@@ -83,6 +85,20 @@ function reskin_drop_combo_head_entries($event): void
             return !($type === 'meta' && reskin_combo_foreign_meta($entry));
         }));
     }
+}
+
+/** Template stylesheet that turns the style.ini palette into --reskin-brand-* variables (listed in style.ini). */
+const RESKIN_PALETTE_STYLESHEET = 'css/palette.less';
+
+/**
+ * CSS_STYLES_INCLUDED, after combo (sequence 0): the Bootstrap 5 style's css.php carries `combo-theme-enabled`, for
+ * which combo removes all template styles. Its theme.css (via css/tokens.css) needs the palette, so add it back.
+ */
+function reskin_combo_keep_palette($event): void
+{
+    global $INPUT;
+    if (($event->data['mediatype'] ?? '') !== 'all' || !$INPUT->has('combo-theme-enabled')) return;
+    $event->data['files'][DOKU_INC . 'lib/tpl/reskin/' . RESKIN_PALETTE_STYLESHEET] = DOKU_BASE . 'lib/tpl/reskin/';
 }
 
 /** MENU_ITEMS_ASSEMBLY: combo's page-menu items; its BacklinkMenuItem replaces native Backlink, so restore that. */

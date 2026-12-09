@@ -1,5 +1,7 @@
 base   projectcard
-author MetaCentrum
-date   2026-09-28
+author Duong Nguyen Hoang
+email  romanguyen110@gmail.com
+date   2026-12-09
 name   Project Cards
 desc   Renders structured project cards while keeping project descriptions in wiki syntax
+url    https://github.com/romanguyen/thesis

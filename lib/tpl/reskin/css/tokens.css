@@ -1,7 +1,9 @@
 /* Brand values for Bootstrap 5.3, loaded after its CSS by the CESNET style and by the Bootstrap 5 (ComboStrap) theme.
-   Palette: snapshot of metacentrum-design/src/tokens/tokens.json at revision 30de28a (2026-11-21, token JSON SHA-256
-   ae07c8762bf25d1a654666510712a3a3e9991e9de1b4f1ac42d8c39f1252a11f), limited to the tokens used here; source names kept.
-   It has no dark values: the dark block is wiki-owned. MetaCentrum loads the design's own tokens instead. */
+   Names: metacentrum-design/src/tokens/tokens.json at revision 30de28a (2026-11-21, token JSON SHA-256
+   ae07c8762bf25d1a654666510712a3a3e9991e9de1b4f1ac42d8c39f1252a11f), limited to the tokens used here. The brand
+   colours themselves are set only in ../style.ini (palette) and arrive as --reskin-brand-* from css/palette.less;
+   this file holds no brand colour value. The design has no dark values: the dark block is wiki-owned. MetaCentrum
+   loads the design's own tokens instead. */
 /* The two web fonts, both self-hosted: latin + latin-ext (Czech), files and unicode ranges from Fontsource 5.3.1 (npm),
    licence SIL OFL 1.1 (../fonts/<family>/OFL.txt). Source Code Pro is the CESNET design manual's monospaced face (02/2019,
    5.4: Regular and Bold; --bs-font-monospace). Source Sans 3 is the current release of the manual's supplementary face
@@ -153,18 +155,18 @@
 }
 
 :root {
-  --mc-color-base-orange: #f27930;
+  --mc-color-base-orange: var(--reskin-brand-400);
   --mc-color-base-grey: #5a5a5a;
   --mc-color-base-white: #ffffff;
   --mc-color-base-black: #000000;
-  --mc-color-brand-50: #fef5f0;
-  --mc-color-brand-200: #fac9af;
-  --mc-color-brand-300: #f6a37c;
+  --mc-color-brand-50: var(--reskin-brand-50);
+  --mc-color-brand-200: var(--reskin-brand-200);
+  --mc-color-brand-300: var(--reskin-brand-300);
   --mc-color-brand-400: var(--mc-color-base-orange);
-  --mc-color-brand-500: #e85f0c;
-  --mc-color-brand-700: #b5380a;
-  --mc-color-brand-800: #922e0f;
-  --mc-color-on-brand: #161616;
+  --mc-color-brand-500: var(--reskin-brand-500);
+  --mc-color-brand-700: var(--reskin-brand-700);
+  --mc-color-brand-800: var(--reskin-brand-800);
+  --mc-color-on-brand: var(--reskin-brand-on);
   --mc-color-focus: #8c8c8c;
   --mc-color-status-error-main: #f65a4f;
   --mc-color-status-error-strong: #d13b24;
@@ -279,7 +281,6 @@
   --cesnet-grey: #5a5a5a;
   --cesnet-light-grey: #aaaaaa;
   --cesnet-red: #e60000;
-  --cesnet-orange: #f27930;
   --cesnet-yellow: #fbb731;
   --cesnet-green: #008547;
   --cesnet-black: #000000;
@@ -289,14 +290,14 @@
 :root,
 [data-bs-theme="light"] {
   --bs-primary: var(--mc-color-brand-400);
-  --bs-primary-rgb: 242, 121, 48;
+  --bs-primary-rgb: var(--reskin-brand-400-rgb);
   --bs-primary-text-emphasis: var(--mc-color-brand-700);
   --bs-primary-bg-subtle: var(--mc-color-brand-50);
   --bs-primary-border-subtle: var(--mc-color-brand-200);
   --bs-link-color: var(--mc-color-brand-700);
-  --bs-link-color-rgb: 181, 56, 10;
+  --bs-link-color-rgb: var(--reskin-brand-700-rgb);
   --bs-link-hover-color: var(--mc-color-brand-800);
-  --bs-link-hover-color-rgb: 146, 46, 15;
+  --bs-link-hover-color-rgb: var(--reskin-brand-800-rgb);
   /* Status: the manual's Red, Yellow and Green, and CESNET blue for information (Red, Green and blue are AA as text). */
   --bs-danger: var(--cesnet-red);
   --bs-danger-rgb: 230, 0, 0;
@@ -341,14 +342,14 @@
 /* The exact brand Orange is 6.3:1 on the dark page, so dark mode needs no invented lighter orange; neutral greys only. */
 [data-bs-theme="dark"] {
   --bs-primary: var(--mc-color-brand-400);
-  --bs-primary-rgb: 242, 121, 48;
+  --bs-primary-rgb: var(--reskin-brand-400-rgb);
   --bs-primary-text-emphasis: var(--mc-color-brand-300);
-  --bs-primary-bg-subtle: #33231a;
+  --bs-primary-bg-subtle: var(--reskin-brand-dark-subtle);
   --bs-primary-border-subtle: var(--mc-color-brand-700);
   --bs-link-color: var(--mc-color-brand-400);
-  --bs-link-color-rgb: 242, 121, 48;
+  --bs-link-color-rgb: var(--reskin-brand-400-rgb);
   --bs-link-hover-color: var(--mc-color-brand-300);
-  --bs-link-hover-color-rgb: 246, 163, 124;
+  --bs-link-hover-color-rgb: var(--reskin-brand-300-rgb);
   --bs-danger: #ff5c5c;
   --bs-danger-rgb: 255, 92, 92;
   --bs-danger-text-emphasis: #ffb3b3;

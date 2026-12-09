@@ -78,15 +78,15 @@ $reskinPageIdClass = $reskinContext['page_class'];
                 $reskinUpdatesModel = reskin_home_updates_model($reskinCurrentLang);
                 ?>
             <?php endif; ?>
-            <?php if ($showUpdatesSection) : ?>
-                <?php reskin_render_partial($reskinDesign ? 'design-updates' : 'updates', $reskinUpdatesModel); ?>
-            <?php endif; ?>
-
             <?php if ($showMetricsSection || $showStoriesSection || $showMetricsInline || $showStoriesInline) : ?>
                 <?php $reskinHomeModels = reskin_home_feature_models($reskinCurrentLang); ?>
             <?php endif; ?>
+            <?php // Main entry points come before News and Outages, so that they are on the first screen. ?>
             <?php if ($showMetricsSection) : ?>
                 <?php reskin_render_partial($reskinDesign ? 'design-metrics' : 'metrics', $reskinHomeModels['metrics']); ?>
+            <?php endif; ?>
+            <?php if ($showUpdatesSection) : ?>
+                <?php reskin_render_partial($reskinDesign ? 'design-updates' : 'updates', $reskinUpdatesModel); ?>
             <?php endif; ?>
             <?php if ($showStoriesSection) : ?>
                 <?php reskin_render_partial($reskinDesign ? 'design-stories' : 'stories', $reskinHomeModels['stories'], ['track_id' => 'reskinStoryTrack']); ?>
@@ -105,15 +105,15 @@ $reskinPageIdClass = $reskinContext['page_class'];
 
                     <div class="<?php echo $showSidebarAside ? 'col-12 col-lg-9' : 'col-12'; ?>">
                         <?php if ($showHeroSection && $reskinLayout === 'left') reskin_render_partial('hero', $reskinHeroModel, ['inline' => true]); ?>
+                        <?php if ($showMetricsInline) : ?>
+                            <?php reskin_render_partial($reskinDesign ? 'design-metrics' : 'metrics', $reskinHomeModels['metrics'], ['inline' => true]); ?>
+                        <?php endif; ?>
+
                         <?php if ($showUpdatesInline) : ?>
                             <?php reskin_render_partial($reskinDesign ? 'design-updates' : 'updates', $reskinUpdatesModel, [
                                 'inline' => true,
                                 'stacked' => $reskinLayout === 'left',
                             ]); ?>
-                        <?php endif; ?>
-
-                        <?php if ($showMetricsInline) : ?>
-                            <?php reskin_render_partial($reskinDesign ? 'design-metrics' : 'metrics', $reskinHomeModels['metrics'], ['inline' => true]); ?>
                         <?php endif; ?>
 
                         <?php if ($showStoriesInline) : ?>

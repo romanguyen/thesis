@@ -143,19 +143,21 @@ function reskin_i18n_log_missing(string $base, string $wantedLang, string $serve
     }
 }
 
-/** Native fragment rendering boundary; restore DokuWiki's own TOC handling. */
-function reskin_include_page(string $page, string $preferred, string $pageId, bool $print = true, bool $propagate = true, bool $useacl = true)
+/**
+ * Native fragment rendering boundary (ACL-checked, nearest namespace first); returns the HTML, false when missing.
+ * @return string|false
+ */
+function reskin_include_page(string $page, string $preferred, string $pageId)
 {
-    $resolved = $propagate
-        ? reskin_resolve_fragment($page, $preferred, $pageId, $useacl)
-        : reskin_resolve_page($page, $preferred, $useacl);
+    $resolved = reskin_resolve_fragment($page, $preferred, $pageId);
     if (!$resolved['found'] || $resolved['id'] === '') return false;
     if ($resolved['fallback']) reskin_i18n_log_missing($page, $preferred, $resolved['lang'], 'include');
-    return tpl_include_page($resolved['id'], $print, false, $useacl);
+    return tpl_include_page($resolved['id'], false, false, true);
 }
 
-function reskin_i18n_include_page(string $page, bool $print = true, bool $propagate = true, bool $useacl = true)
+/** @return string|false */
+function reskin_i18n_include_page(string $page)
 {
     global $ID;
-    return reskin_include_page($page, reskin_i18n_current_lang(), (string) $ID, $print, $propagate, $useacl);
+    return reskin_include_page($page, reskin_i18n_current_lang(), (string) $ID);
 }

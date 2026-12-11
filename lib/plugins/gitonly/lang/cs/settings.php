@@ -1,2 +1,2 @@
 <?php
-$lang['enforce'] = 'Odmítat ukládání stránek a nahrávání, obnovu a mazání médií';
+$lang['enforce'] = 'Odmítat ukládání stránek a nahrávání a mazání médií';

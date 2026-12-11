@@ -1,6 +1,6 @@
 <?php
 if (!defined('DOKU_INC')) die();
-/** @var array{title:string,description:string,archive_url:string,archive_label:string,cta_label:string,cards:array<int,array{date:string,date_iso:string,year:string,title:string,url:string}>} $model */
+/** @var array{title:string,description:string,archive_url:string,archive_label:string,cta_label:string,cards:array<int,array{date:string,date_iso:string,title:string,url:string}>} $model */
 /** @var array{inline?:bool} $options */
 if ($model['cards'] === []) return;
 ?>

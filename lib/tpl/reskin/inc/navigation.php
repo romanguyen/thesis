@@ -98,7 +98,7 @@ function reskin_navigation_source(string $fragment, string $pageId, string $pref
     $originalId = $ID;
     $originalToc = $TOC;
     try {
-        $html = reskin_include_page($fragment, $preferred, $pageId, false, true, true);
+        $html = reskin_include_page($fragment, $preferred, $pageId);
     } finally {
         $ID = $originalId;
         $TOC = $originalToc;

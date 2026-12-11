@@ -904,11 +904,11 @@ table.reskin-hw-drawer-table {
   padding-inline-start: 1.625rem;
 }
 
-.reskin-page :is(#dw__login, #dw__register, #dw__profile, #dw__profiledelete, #dw__resendpwd) {
+.reskin-page :is(#dw__login, #dw__register, #dw__profiledelete, #dw__resendpwd) {
   max-inline-size: 32rem;
 }
 
-.reskin-page :is(#dw__login, #dw__register, #dw__profile, #dw__resendpwd) p {
+.reskin-page :is(#dw__login, #dw__register, #dw__resendpwd) p {
   margin-block: 1rem 0;
 }
 
@@ -1099,7 +1099,7 @@ table.reskin-hw-drawer-table {
 }
 
 /* Revisions and differences. */
-.reskin-page :is(#page__revisions, #dw__recent, .changesRecent) li {
+.reskin-page :is(#page__revisions, #dw__recent) li {
   overflow-wrap: anywhere;
 }
 

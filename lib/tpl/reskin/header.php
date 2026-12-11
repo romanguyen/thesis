@@ -10,7 +10,7 @@ $reskinHeader = reskin_header_model($reskinContext);
     <?php reskin_render_partial('design-header', $reskinHeader); ?>
     <?php return; ?>
 <?php endif; ?>
-<header class="reskin-header position-relative<?php echo $reskinHeader['navigation_header'] ? ' reskin-header--top' : ''; ?>">
+<header class="reskin-header position-relative reskin-header--top">
     <a class="reskin-skip position-absolute text-decoration-none" href="#reskin-main"><?php echo hsc($reskinHeader['labels']['skip_to_content']); ?></a>
 
     <div class="reskin-header-bar position-relative">
@@ -73,7 +73,7 @@ $reskinHeader = reskin_header_model($reskinContext);
                     <div class="reskin-preferences-home" data-header-preferences-home>
                         <?php reskin_render_partial('header-preferences', $reskinHeader); ?>
                     </div>
-                    <?php if ($reskinHeader['navigation_header'] && $reskinHeader['mobile_navigation']) : ?>
+                    <?php if ($reskinHeader['mobile_navigation']) : ?>
                         <button class="btn reskin-header-menu" type="button" data-bs-toggle="offcanvas" data-bs-target="#reskinSidebar" aria-controls="reskinSidebar" aria-expanded="false" aria-label="<?php echo hsc($reskinHeader['labels']['menu']); ?>" data-header-menu>
                             <i class="bi bi-list" aria-hidden="true"></i>
                             <span><?php echo hsc($reskinHeader['labels']['menu']); ?></span>

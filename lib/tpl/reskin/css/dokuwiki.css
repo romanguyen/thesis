@@ -4,7 +4,7 @@
   text-align: start;
 }
 
-.reskin-page :is(#dw__login, #dw__register, #dw__resendpwd, #dw__profile, #dw__profiledelete, #subscribe__form) {
+.reskin-page :is(#dw__login, #dw__register, #dw__resendpwd, #dw__profiledelete, #subscribe__form) {
   max-width: 32rem;
 }
 
@@ -782,7 +782,7 @@
   }
 }
 
-/* The complete Top header stays available, with a quieter utility surface. */
+/* Anchors and keyboard focus land below the sticky header (height set by js/header.js). */
 html {
   scroll-padding-top: calc(var(--sticky-header-height, 9rem) + 1rem);
 }

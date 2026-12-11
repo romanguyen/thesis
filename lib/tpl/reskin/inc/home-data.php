@@ -154,11 +154,13 @@ const RESKIN_STORY_MEDIA_WIDTH = 800;
 /**
  * Story image cell: a template path (`lib/tpl/reskin/img/…`, prefixed with the installation base), an existing wiki
  * media ID (native fetch URL; no URL when the reader may not read it) or anything else, passed through unchanged.
+ * The URL lands inside CSS `url('…')`, where HTML escaping does not help, so a value that could end it gives no image.
  * @return array{url:string,whole:bool}
  */
 function reskin_home_story_image(string $image): array
 {
     $image = trim($image);
+    if (preg_match('/[\s\'"()\\\\<>]/', $image)) return ['url' => '', 'whole' => false];
     if (str_starts_with($image, 'lib/tpl/reskin/img/')) return ['url' => DOKU_BASE . $image, 'whole' => false];
     if ($image === '' || str_starts_with($image, '/') || str_contains($image, '://')) return ['url' => $image, 'whole' => false];
 
@@ -178,7 +180,7 @@ function reskin_home_story_image(string $image): array
 
 /**
  * @param string|null $lang
- * @return array<int, array{date:string,date_iso:string,year:string,title:string,url:string,image:string,image_whole:bool}>
+ * @return array<int, array{date:string,date_iso:string,title:string,url:string,image:string,image_whole:bool}>
  */
 function reskin_i18n_start_story_cards(?string $lang = null): array
 {
@@ -189,7 +191,6 @@ function reskin_i18n_start_story_cards(?string $lang = null): array
     foreach ($rows as $row) {
         $image = reskin_home_story_image($row[4]);
         $cards[] = [
-            'year' => $row[1],
             'title' => $row[2],
             'url' => reskin_i18n_home_link($row[3]),
             'image' => $image['url'],
@@ -222,9 +223,7 @@ function reskin_home_updates_model(string $lang): array
             'archive_url' => reskin_i18n_link($group['base']),
             'archive_label' => reskin_i18n_t('updates_' . $kind . '_archive', [], $lang),
             'empty_label' => reskin_i18n_t('updates_empty', [], $lang),
-            'items' => array_map(static function (array $item): array {
-                return $item + ['date' => '', 'date_iso' => '', 'end_date' => '', 'end_date_iso' => '', 'date_range_start' => '', 'date_range_separator' => ''];
-            }, $items[$kind]),
+            'items' => $items[$kind], // reskin_update_item_dates() already sets every date key
         ];
     }
     return ['label' => reskin_i18n_t('updates_block', [], $lang), 'cards' => $cards];

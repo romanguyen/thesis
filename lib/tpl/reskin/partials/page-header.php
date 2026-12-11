@@ -1,6 +1,6 @@
 <?php
 if (!defined('DOKU_INC')) die();
-/** @var array{heading_html:string,breadcrumbs:list<array{label:string,url:string}>,content_html:string} $model PageHeader; components.scss gives the native H1 its title style. */
+/** @var array{heading_html:string,breadcrumbs:list<array{label:string,url:string}>} $model PageHeader; components.scss gives the native H1 its title style. */
 ?>
 <header class="mc-page-header">
     <?php if ($model['breadcrumbs'] !== []) : ?>
@@ -18,7 +18,4 @@ if (!defined('DOKU_INC')) die();
         </nav>
     <?php endif; ?>
     <div class="mc-page-header__row"><?php echo $model['heading_html']; ?></div>
-    <?php if ($model['content_html'] !== '') : ?>
-        <div class="mc-page-header__content"><?php echo $model['content_html']; ?></div>
-    <?php endif; ?>
 </header>

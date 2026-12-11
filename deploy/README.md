@@ -11,7 +11,9 @@ On each run it:
 
 1. stops with an error if the clone has local changes (pages and media change only through Git);
 2. runs `git fetch` and `git merge --ff-only` as the clone's owner, who holds the read-only deploy key;
-3. runs `bin/indexer.php --loglevel warning` as `www-data`, also when nothing new was fetched, so a run that stopped
+3. when new commits arrived, touches `data/cache/purgefile` as `www-data`, as a save in the browser does, so cached
+   pages re-check which of their links exist;
+4. runs `bin/indexer.php --loglevel warning` as `www-data`, also when nothing new was fetched, so a run that stopped
    after the merge is completed by the next one.
 
 The script is in the application repository, not in the content repository, so merging content cannot

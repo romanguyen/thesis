@@ -73,12 +73,12 @@ function reskin_language_targets(array $page, array $variant): array
 }
 
 /** Real, readable namespace destinations only; language namespaces are not pages in the trail. */
-function reskin_page_breadcrumbs(string $pageId, string $title, array $variant, bool $article = false): array
+function reskin_page_breadcrumbs(string $pageId, string $title, array $variant): array
 {
     global $conf;
     $page = reskin_parse_page_id($pageId);
     $home = reskin_i18n_build_id($conf['start'], $page['lang']);
-    if ($pageId === $home && !$article) return [];
+    if ($pageId === $home) return [];
 
     $candidates = [$home];
     $parts = explode(':', $pageId);
@@ -90,11 +90,10 @@ function reskin_page_breadcrumbs(string $pageId, string $title, array $variant, 
         $start = $namespace . ':' . $conf['start'];
         $candidates[] = page_exists($start) ? $start : $namespace;
     }
-    if ($article) $candidates[] = $pageId;
 
     $crumbs = [];
     foreach (array_unique($candidates) as $candidate) {
-        if ((!$article && $candidate === $pageId) || !page_exists($candidate) || auth_quickaclcheck($candidate) < AUTH_READ) continue;
+        if ($candidate === $pageId || !page_exists($candidate) || auth_quickaclcheck($candidate) < AUTH_READ) continue;
         $crumbs[] = [
             'label' => reskin_page_title($candidate),
             'url' => wl($candidate, reskin_url_variant_params($variant), false, '&'),

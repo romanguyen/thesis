@@ -13,6 +13,9 @@ conf/users.auth.php
 conf/acl.auth.php
 conf/mysql.conf.php
 conf/plugins.local.php
+conf/*.bak.php
+conf/local.protected.php
+conf/plugins.protected.php
 
 # DokuWiki generated runtime data
 data/cache/
@@ -29,11 +32,6 @@ data/deleted.files
 # Common plugin/runtime temp files
 lib/plugins/*/tmp/
 *.log
-
-# Log files
-*.log
-error.log
-debug.log
 
 # Harness repo
 /thesis/

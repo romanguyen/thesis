@@ -1,4 +1,4 @@
-/* Left layout: look comes from top.css; only the sidebar placement differs. */
+/* Left layout: look comes from components.css/home.css, shared with Top; only the sidebar placement differs. */
 /* The desktop panel exists only in the left layout; tree behavior stays shared. */
 .reskin-sidebar {
   background: var(--bs-tertiary-bg);
@@ -33,7 +33,7 @@
   }
 }
 
-/* Inline home sections sit beside the sidebar, so top.css's full-width 3rem band padding would push them below it. */
+/* Inline home sections sit beside the sidebar, so home.css's full-width 3rem band padding would push them below it. */
 .reskin-layout-left .reskin-updates--inline {
   padding: 0.25rem 0 0.4rem;
 }

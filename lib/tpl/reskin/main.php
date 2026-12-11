@@ -26,7 +26,6 @@ $reskinDesign = $reskinStyle === 'metacentrum';
 if (!$reskinDesign) reskin_register_form_classes();
 $showSidebarAside = $reskinContext['show']['sidebar_aside'];
 $showTopNavigation = $reskinContext['show']['top_navigation'];
-$showSidebarMobileTrigger = $reskinContext['show']['sidebar_mobile_trigger'];
 $showSidebarOffcanvas = $reskinContext['show']['sidebar_offcanvas'];
 $isStart = $reskinContext['show']['start'];
 $showHeroSection = $reskinContext['show']['hero'];
@@ -62,7 +61,7 @@ $reskinPageIdClass = $reskinContext['page_class'];
 
             <?php if ($showHeroSection) : ?>
                 <?php
-                $reskinHeroHtml = (string) reskin_i18n_include_page('hero', false, true);
+                $reskinHeroHtml = (string) reskin_i18n_include_page('hero');
                 $reskinHeroModel = [
                     'content_html' => $reskinHeroHtml,
                     'image_url' => tpl_basedir() . 'img/hero-infrastructure.jpg', // local copy, source in img/README.md
@@ -204,7 +203,7 @@ $reskinPageIdClass = $reskinContext['page_class'];
     <div id="screen__mode" class="no"></div>
 
     <?php if ($showSidebarOffcanvas) : ?>
-        <div class="offcanvas offcanvas-start reskin-offcanvas<?php echo ' reskin-offcanvas--' . ($reskinLayout === 'left' ? 'top' : $reskinLayout) . '-cesnet'; ?>" tabindex="-1" id="reskinSidebar" aria-labelledby="reskinSidebarLabel">
+        <div class="offcanvas offcanvas-start reskin-offcanvas reskin-offcanvas--top-cesnet" tabindex="-1" id="reskinSidebar" aria-labelledby="reskinSidebarLabel">
             <div class="offcanvas-header">
                 <h5 class="offcanvas-title" id="reskinSidebarLabel"><?php echo hsc(reskin_i18n_t('navigation')); ?></h5>
                 <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="<?php echo hsc(reskin_i18n_t('close')); ?>"></button>

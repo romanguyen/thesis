@@ -9,6 +9,8 @@
 # 3. Run DokuWiki's indexer (as www-data) on every run, also when nothing new was fetched, so a run
 #    that stopped after the merge is completed by the next one. The indexer only re-reads pages
 #    whose file is newer than their index entry.
+# When new commits arrived, it also touches data/cache/purgefile, as a save in the browser does, so cached pages
+# re-check which of their links exist (assumes the default savedir, DOKUWIKI_DIR/data).
 set -euo pipefail
 umask 022   # new files 644, new folders 755: www-data (group) can read them, not change them
 
@@ -42,6 +44,7 @@ if [[ $before == "$after" ]]; then
   echo "content-pull: no new commits ($after)"
 else
   echo "content-pull: $before -> $after"
+  as_user "$web_user" touch "$wiki/data/cache/purgefile"
 fi
 
 as_user "$web_user" php "$wiki/bin/indexer.php" --loglevel warning

@@ -142,11 +142,11 @@ function reskin_news_excerpt_html(string $source): string
     return preg_match('~<p\b[^>]*>.*?</p>~su', reskin_news_body_html($source), $match) ? $match[0] : '';
 }
 
-/** Heading HTML is trusted native output or escaped template-owned news markup. */
-function reskin_page_header_html(string $headingHtml, array $breadcrumbs, string $contentHtml = ''): string
+/** Heading HTML is the trusted native H1. */
+function reskin_page_header_html(string $headingHtml, array $breadcrumbs): string
 {
     ob_start();
-    reskin_render_partial('page-header', ['heading_html' => $headingHtml, 'breadcrumbs' => $breadcrumbs, 'content_html' => $contentHtml]);
+    reskin_render_partial('page-header', ['heading_html' => $headingHtml, 'breadcrumbs' => $breadcrumbs]);
     return (string) ob_get_clean();
 }
 
@@ -156,7 +156,7 @@ function reskin_page_header_html(string $headingHtml, array $breadcrumbs, string
  * MetaCentrum brings its own frame, so its chooser offers styles only; the other styles also offer the layout.
  * @param array{language_targets:array,variant_links:array{layouts:array<string,string>,styles:array<string,string>},variant:array{layout:string,style:string}} $context
  * @return array{
- *   brand_url:string,logo_url:string,logo_negative_url:string,navigation_header:bool,design_layout:bool,mobile_navigation:bool,labels:array<string,string>,
+ *   brand_url:string,logo_url:string,logo_negative_url:string,design_layout:bool,mobile_navigation:bool,labels:array<string,string>,
  *   languages:list<array{code:string,label:string,url:string,class:string,title:string,current:bool}>,
  *   layouts:list<array{label:string,url:string,icon:string,title:string,current:bool}>,
  *   styles:list<array{label:string,url:string,icon:string,title:string,current:bool}>,logout:array{url:string,label:string}|null,
@@ -198,7 +198,7 @@ function reskin_header_model(array $context): array
         }
     }
     $labels = [];
-    foreach (['close', 'skip_to_content', 'language_switcher', 'close_search', 'open_search', 'toggle_theme', 'layout_switcher', 'preferences', 'menu', 'appearance', 'dark_theme', 'preference_language', 'preference_layout', 'preference_style'] as $key) {
+    foreach (['close', 'skip_to_content', 'language_switcher', 'close_search', 'open_search', 'toggle_theme', 'layout_switcher', 'preferences', 'menu', 'preference_layout', 'preference_style'] as $key) {
         $labels[$key] = reskin_i18n_t($key);
     }
     $logout = null;
@@ -225,7 +225,6 @@ function reskin_header_model(array $context): array
             ? 'reference-metacentrum-logo.svg' : 'metacentrum_RGB.svg'),
         // CESNET manual 3.2: two-colour negative (white name, orange tag and squares) for black/dark grounds.
         'logo_negative_url' => tpl_basedir() . 'img/metacentrum_negative.svg',
-        'navigation_header' => true,
         'design_layout' => $context['variant']['style'] === 'metacentrum',
         'mobile_navigation' => $context['show']['sidebar_offcanvas'],
         'labels' => $labels,

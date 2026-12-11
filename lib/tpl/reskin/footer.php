@@ -3,7 +3,7 @@ if (!defined('DOKU_INC')) die();
 
 // Editors own contact/support details through the localized `footer` wiki page;
 // the template keeps the brand, quick links and copyright around that content.
-$footerContent = (string) reskin_i18n_include_page('footer', false, true);
+$footerContent = (string) reskin_i18n_include_page('footer');
 if (reskin_variant_context()['style'] === 'metacentrum') {
     reskin_render_partial('design-footer', [
         'content_html' => $footerContent,

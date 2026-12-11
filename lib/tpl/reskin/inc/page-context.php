@@ -111,7 +111,7 @@ function reskin_fallback_notice(array $page, string $from): ?array
  * Which page regions show, from page/request inputs and the rendered frame (top|left|metacentrum, see
  * reskin_variant_frame()); sidebar authorization stays with the caller.
  * @return array{
- *   sidebar_aside:bool,top_navigation:bool,sidebar_mobile_trigger:bool,sidebar_offcanvas:bool,
+ *   sidebar_aside:bool,top_navigation:bool,sidebar_offcanvas:bool,
  *   hero:bool,updates_section:bool,updates_inline:bool,metrics_section:bool,stories_section:bool,
  *   metrics_inline:bool,stories_inline:bool,start:bool
  * }
@@ -126,7 +126,6 @@ function reskin_page_visibility(string $base, string $startPage, string $layout,
     return [
         'sidebar_aside' => $hasSidebar && $layout === 'left',
         'top_navigation' => $hasSidebar && in_array($layout, ['metacentrum', 'top'], true),
-        'sidebar_mobile_trigger' => $hasSidebar && $cesnet,
         'sidebar_offcanvas' => $hasSidebar && $cesnet,
         'hero' => $start && $show,
         'updates_section' => $show && $start && !$leftInline,
@@ -146,7 +145,7 @@ function reskin_page_visibility(string $base, string $startPage, string $layout,
  *   request:array{id:string,action:mixed,historical?:bool,anonymous?:bool,variant:array{layout:string,style:string},fallback_from:string,start:string,sidebar:string},
  *   page:array{lang:string,base:string,localized:bool,id:string},variant:array{layout:string,style:string},
  *   show:array{
- *     sidebar_aside:bool,top_navigation:bool,sidebar_mobile_trigger:bool,sidebar_offcanvas:bool,
+ *     sidebar_aside:bool,top_navigation:bool,sidebar_offcanvas:bool,
  *     hero:bool,updates_section:bool,updates_inline:bool,metrics_section:bool,stories_section:bool,
  *     metrics_inline:bool,stories_inline:bool,start:bool
  *   },

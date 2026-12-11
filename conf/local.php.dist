@@ -25,8 +25,35 @@
 //$conf['plugin']['translation']['translateui'] = 1;
 //$conf['plugin']['translation']['checkage'] = 1;
 //$conf['plugin']['translation']['copytrans'] = 1;
-//$conf['plugin']['translation']['redirectstart'] = 0;
+// On: the root `start` follows the browser's Accept-Language (cs|en); other addresses without a language go to cs.
+//$conf['plugin']['translation']['redirectstart'] = 1;
 //$conf['plugin']['translation']['skiptrans'] = '^:(wiki|playground)(:|$)';
 // vshare video embeds ({{youtube>ID}}): the template's no-referrer policy makes YouTube refuse plain embeds
 // ("Error 153"); extrahard sends only the wiki's origin from the embed and sandboxes it.
 //$conf['plugin']['vshare']['extrahard'] = 1;
+
+// ComboStrap (lib/plugins/combo, v1.25.5) runs only on demo pages and the Bootstrap 5 style
+// (lib/tpl/reskin/inc/plugin-controller.php). These settings are required whenever combo is installed.
+// The config plugin rewrites local.php on save, so keep this block by hand.
+//$conf['plugin']['combo']['combo-conf-001'] = 0;                  // theme system replaces the reskin page: must stay off
+//$conf['plugin']['combo']['enableRouter'] = 0;                    // missing pages and request bans stay native
+//$conf['plugin']['combo']['enableLoginForm'] = 0;                 // native auth forms stay native
+//$conf['plugin']['combo']['enableRegistrationForm'] = 0;
+//$conf['plugin']['combo']['enableResendPwdForm'] = 0;
+//$conf['plugin']['combo']['enableProfileUpdateForm'] = 0;
+//$conf['plugin']['combo']['enableProfileDeleteForm'] = 0;
+//$conf['plugin']['combo']['latePublicationProtectionEnable'] = 0; // ACL and robots stay native
+//$conf['plugin']['combo']['lowQualityPageProtectionEnable'] = 0;
+//$conf['plugin']['combo']['outlineNumberingEnable'] = 0;          // would number every heading
+//$conf['plugin']['combo']['enableFrontMatterOnSubmit'] = 0;       // no frontmatter written on save
+//$conf['plugin']['combo']['disableDynamicQualityMonitoring'] = 1;
+//$conf['plugin']['combo']['disableLink'] = 1;                     // its [[...]] mode re-resolves links wrongly
+//$conf['plugin']['combo']['headingWikiEnable'] = 1;
+//$conf['plugin']['combo']['highlightWikiEnable'] = 0;
+//$conf['plugin']['combo']['preformattedEnable'] = 0;
+//$conf['plugin']['combo']['imageEnable'] = 0;
+//$conf['plugin']['combo']['privateRailbar'] = 1;                  // no admin railbar for anonymous visitors
+
+// Git-only demo server: refuse browser writes. Put this in conf/local.protected.php, and pin the plugin in
+// conf/plugins.protected.php, so that the config manager cannot turn it off (lib/plugins/gitonly/README.md).
+//$conf['plugin']['gitonly']['enforce'] = 1;

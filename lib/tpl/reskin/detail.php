@@ -16,4 +16,6 @@ if (str_contains((string) $ID, ':') && isset(RESKIN_I18N_LANGS[$reskinDetailLang
     init_lang($reskinDetailLang); // core strings; plugins load theirs on first use from $conf['lang']
 }
 
+// Its CSS (css.php?t=), language strings, images and includes are resolved through $conf['template'].
+$conf['template'] = 'dokuwiki';
 include DOKU_INC . 'lib/tpl/dokuwiki/detail.php';

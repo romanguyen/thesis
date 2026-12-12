@@ -495,7 +495,7 @@ th.reskin-update-date {
 
 @media (max-width: 1199.98px) {
   /* These pages open with their own section links. */
-  :is(.reskin-pageid-cs-faq-start, .reskin-pageid-en-faq-start, .reskin-pageid-cs-sluzby-start, .reskin-pageid-en-sluzby-start, .reskin-pageid-cs-sluzby-grid-start, .reskin-pageid-en-sluzby-grid-start) .reskin-page-toc {
+  :is(.reskin-pagebase-faq-start, .reskin-pagebase-sluzby-start, .reskin-pagebase-sluzby-grid-start) .reskin-page-toc {
     display: none;
   }
 }
@@ -728,7 +728,7 @@ th.reskin-update-date {
 }
 
 /* Wide inventories keep their columns readable and scroll. */
-:is(.reskin-pageid-cs-resources-hardware-start, .reskin-pageid-en-resources-hardware-start) .reskin-page div.table:nth-of-type(n+1) table.inline:has(tr > :nth-child(5)) {
+.reskin-pagebase-resources-hardware-start .reskin-page div.table:nth-of-type(n+1) table.inline:has(tr > :nth-child(5)) {
   min-inline-size: 50rem;
 }
 

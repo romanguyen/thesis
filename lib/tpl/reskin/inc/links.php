@@ -24,12 +24,6 @@ function reskin_i18n_link(string $base, array $params = [], bool $abs = false, ?
     return reskin_page_link($base, $lang ?: reskin_i18n_current_lang(), reskin_variant_context(), $params, $abs);
 }
 
-/** Update feeds built from page sections retain their original archive anchors. */
-function reskin_update_link(string $pageId, string $anchor, array $variant): string
-{
-    return wl($pageId, reskin_url_variant_params($variant), false, '&') . '#' . $anchor;
-}
-
 /**
  * Chooser targets for the current page: layout links keep the style, style links keep the layout.
  * @return array{layouts:array{left:string,top:string},styles:array{cesnet:string,metacentrum:string,bootstrap5:string}}

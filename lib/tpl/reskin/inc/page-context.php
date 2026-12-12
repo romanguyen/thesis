@@ -38,6 +38,13 @@ function reskin_variant_context(): array
     return $variant;
 }
 
+/** An anonymous visitor viewing a missing page: the body shows the not-found text (main.php) and the tab title says so. */
+function reskin_shows_missing_page(): bool
+{
+    global $ACT, $INFO, $INPUT;
+    return $ACT === 'show' && empty($INFO['exists']) && $INPUT->server->str('REMOTE_USER') === '';
+}
+
 /**
  * The only reader of DokuWiki's request globals, so the rest of request preparation takes plain inputs and is testable.
  * @return array{id:string,action:mixed,historical:bool,anonymous:bool,variant:array{layout:string,style:string},fallback_from:string,news_page:int,start:string,sidebar:string}
@@ -168,9 +175,9 @@ function reskin_page_context(array $request): array
     $paging = [];
     if ($show && empty($request['historical']) && $page['base'] === RESKIN_PAGE_NEWS && page_exists($request['id']) && auth_quickaclcheck($request['id']) >= AUTH_READ) {
         // One page of cards, each with its article's opening text; the list already checked read access.
-        $articles = reskin_news_articles($page['lang'], $variant);
-        $paging = reskin_news_paging($request['id'], count($articles), (int) ($request['news_page'] ?? 1), $variant);
-        $slice = array_slice($articles, ($paging['current'] - 1) * RESKIN_NEWS_PAGE_SIZE, RESKIN_NEWS_PAGE_SIZE);
+        $list = reskin_news_article_list($page['lang']);
+        $paging = reskin_news_paging($request['id'], count($list), (int) ($request['news_page'] ?? 1), $variant);
+        $slice = reskin_news_article_rows(array_slice($list, ($paging['current'] - 1) * RESKIN_NEWS_PAGE_SIZE, RESKIN_NEWS_PAGE_SIZE), $page['lang'], $variant);
         $entries = array_map(static fn(array $article): array => $article + reskin_news_article_card($article['id']), $slice);
     }
     $hardware = $page['localized'] && in_array($page['base'], [RESKIN_PAGE_HARDWARE, preg_replace('/:start$/', '', RESKIN_PAGE_HARDWARE)], true);
@@ -186,7 +193,9 @@ function reskin_page_context(array $request): array
         'outdated_notice' => reskin_translation_outdated_notice($request),
         'hardware' => $hardware,
         'hardware_catalog_url' => $hardware ? (DOKU_BASE . 'lib/exe/fetch.php?media=' . rawurlencode(RESKIN_MEDIA_HARDWARE_CATALOG)) : '',
-        'page_class' => 'reskin-pageid-' . ($pageClass !== '' ? $pageClass : 'start'),
+        // reskin-pageid-* stays for scripts that read the language (hardware-drawer.js); CSS uses the language-neutral reskin-pagebase-*.
+        'page_class' => 'reskin-pageid-' . ($pageClass !== '' ? $pageClass : 'start')
+            . ($page['localized'] ? ' reskin-pagebase-' . trim((string) preg_replace('/[^a-z0-9_-]+/i', '-', strtolower($page['base'])), '-') : ''),
         // Tracker, consent prompt and its footer control: anonymous page views only (js/analytics.js).
         'analytics' => $show && !empty($request['anonymous']),
     ];

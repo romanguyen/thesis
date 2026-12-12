@@ -364,4 +364,9 @@
   --mc-card-hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
   --mc-field-background: #2d2d2d;
   --mc-field-border: #444444;
+  /* Component dark colours (CESNET): borders and table/drawer surfaces, and the light text whose alpha each rule sets. */
+  --reskin-dark-border: #474747;
+  --reskin-dark-surface: #1c1c1c;
+  --reskin-dark-surface-raised: #2a2a2a;
+  --reskin-dark-text-rgb: 236, 236, 236;
 }

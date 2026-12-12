@@ -48,4 +48,4 @@ else
 fi
 
 as_user "$web_user" php "$wiki/bin/indexer.php" --loglevel warning
-echo "content-pull: indexer finished"
+echo "content-pull: indexer run done (per-page indexing errors, if any, are in the warnings above)"

@@ -137,7 +137,7 @@ $reskinPageIdClass = $reskinContext['page_class'];
                         ob_start();
                         tpl_content($ACT !== 'show');
                         $reskinContentHtml = (string) ob_get_clean();
-                        if ($ACT === 'show' && empty($INFO['exists']) && $INPUT->server->str('REMOTE_USER') === '') {
+                        if (reskin_shows_missing_page()) {
                             $reskinContentHtml = reskin_missing_page_html(); // native text asks visitors to create the page
                         }
                         $reskinTocHtml = '';

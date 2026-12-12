@@ -21,7 +21,7 @@
 }
 
 [data-bs-theme="dark"] .reskin-hero-content p {
-  color: rgba(236, 236, 236, 0.75);
+  color: rgba(var(--reskin-dark-text-rgb), 0.75);
 }
 
 .reskin-hero-card {
@@ -99,7 +99,7 @@
 }
 
 [data-bs-theme="dark"] .reskin-update-list {
-  --bs-list-group-border-color: #474747;
+  --bs-list-group-border-color: var(--reskin-dark-border);
 }
 
 .reskin-update-list .reskin-update-row {
@@ -194,7 +194,7 @@
 }
 
 [data-bs-theme="dark"] .reskin-update-empty {
-  color: rgba(236, 236, 236, 0.72);
+  color: rgba(var(--reskin-dark-text-rgb), 0.72);
 }
 
 [data-bs-theme="dark"] .reskin-update-date {
@@ -538,7 +538,7 @@
 }
 
 [data-bs-theme="dark"] .reskin-section-head p {
-  color: rgba(236, 236, 236, 0.74);
+  color: rgba(var(--reskin-dark-text-rgb), 0.74);
 }
 
 [data-bs-theme="dark"] .reskin-metric-link,

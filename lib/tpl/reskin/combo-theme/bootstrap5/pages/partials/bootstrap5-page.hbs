@@ -7,7 +7,7 @@ matching <html lang> (.b5-l). URLs are relative to doku.php (userewrite 0).
 <html lang="{{lang}}" dir="{{dir}}">
 <head>
     <title>{{title}}</title>
-    {{!-- Bootstrap colour mode before first paint; the key is shared with the reskin styles. --}}
+    {{!-- Bootstrap colour mode before first paint; the key "reskin-theme" is shared with head.php and js/theme.js. --}}
     <script>try{if(localStorage.getItem("reskin-theme")==="dark")document.documentElement.setAttribute("data-bs-theme","dark")}catch(e){}</script>
     {{> head-partial }}
     <link rel="stylesheet" href="lib/tpl/reskin/combo-theme/bootstrap5/theme.css">
@@ -29,7 +29,7 @@ matching <html lang> (.b5-l). URLs are relative to doku.php (userewrite 0).
                 <li><a class="dropdown-item active" href="doku.php?id={{id}}&amp;style=bootstrap5" aria-current="page">Bootstrap 5 (ComboStrap)</a></li>
             </ul>
         </div>
-        <button class="btn btn-sm btn-outline-secondary" type="button" aria-pressed="false" data-b5-theme-toggle>
+        <button class="btn btn-sm btn-outline-secondary" type="button" aria-pressed="false" data-theme-toggle>
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/></svg>
             <span class="visually-hidden"><span class="b5-l" lang="en">Dark mode</span><span class="b5-l" lang="cs">Tmavý motiv</span></span>
         </button>
@@ -83,6 +83,7 @@ matching <html lang> (.b5-l). URLs are relative to doku.php (userewrite 0).
     </div>
 </footer>
 <script src="lib/tpl/reskin/js/variant-links.js" defer></script>
+<script src="lib/tpl/reskin/js/theme.js" defer></script>
 <script src="lib/tpl/reskin/combo-theme/bootstrap5/theme.js" defer></script>
 {{> body-beforeend-partial }}
 </body>

@@ -23,19 +23,29 @@ function reskin_i18n_current_lang(): string
     return reskin_parse_page_id((string) ($ID ?? ''))['lang'];
 }
 
-function reskin_i18n_build_id(string $base, string $lang): string
+/** A base ID without language prefix, cleaned; empty means the start page. */
+function reskin_i18n_clean_base(string $base): string
 {
     $base = trim(cleanID($base), ':');
-    if ($base === '') $base = 'start';
-    return cleanID($lang . ':' . $base);
+    return $base === '' ? 'start' : $base;
+}
+
+/** Languages to try, in order: the preferred one, then the fallback, then the primary language. @return string[] */
+function reskin_i18n_lang_order(string $preferred): array
+{
+    return array_values(array_unique([$preferred, RESKIN_I18N_FALLBACK_LANG, RESKIN_I18N_PRIMARY_LANG]));
+}
+
+function reskin_i18n_build_id(string $base, string $lang): string
+{
+    return cleanID($lang . ':' . reskin_i18n_clean_base($base));
 }
 
 /** DokuWiki integration: use its configured namespace-start resolver. @return string[] */
 function reskin_i18n_id_variants(string $base, string $lang): array
 {
     global $conf;
-    $base = trim(cleanID($base), ':');
-    if ($base === '') $base = 'start';
+    $base = reskin_i18n_clean_base($base);
     $variants = [reskin_i18n_build_id($base, $lang)];
     $start = trim((string) ($conf['start'] ?? 'start'), ':');
     if ($start === '') $start = 'start';
@@ -62,10 +72,8 @@ function reskin_i18n_is_excluded_base(string $base): bool
 function reskin_resolve_page(string $base, string $preferred, bool $useacl = true): array
 {
     if (!isset(RESKIN_I18N_LANGS[$preferred])) $preferred = RESKIN_I18N_PRIMARY_LANG;
-    $base = trim(cleanID($base), ':');
-    if ($base === '') $base = 'start';
-    $langs = array_values(array_unique([$preferred, RESKIN_I18N_FALLBACK_LANG, RESKIN_I18N_PRIMARY_LANG]));
-    foreach ($langs as $lang) {
+    $base = reskin_i18n_clean_base($base);
+    foreach (reskin_i18n_lang_order($preferred) as $lang) {
         foreach (reskin_i18n_id_variants($base, $lang) as $candidate) {
             if (page_exists($candidate) && (!$useacl || auth_quickaclcheck($candidate) >= AUTH_READ)) {
                 return ['id' => $candidate, 'lang' => $lang, 'base' => $base, 'found' => true, 'fallback' => $lang !== $preferred];
@@ -108,8 +116,7 @@ function reskin_resolve_fragment(string $fragment, string $preferred, string $pa
     if (!isset(RESKIN_I18N_LANGS[$preferred])) $preferred = RESKIN_I18N_PRIMARY_LANG;
     $fragment = trim(cleanID($fragment), ':');
     if ($fragment === '') $fragment = 'start';
-    $langs = array_values(array_unique([$preferred, RESKIN_I18N_FALLBACK_LANG, RESKIN_I18N_PRIMARY_LANG]));
-    foreach ($langs as $lang) {
+    foreach (reskin_i18n_lang_order($preferred) as $lang) {
         $candidate = reskin_find_fragment_in_lang($fragment, $lang, $pageId, $useacl);
         if ($candidate) {
             return ['id' => $candidate, 'lang' => $lang, 'base' => $fragment, 'found' => true, 'fallback' => $lang !== $preferred, 'legacy' => false];

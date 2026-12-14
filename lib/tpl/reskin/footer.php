@@ -18,7 +18,7 @@ if (reskin_variant_context()['style'] === 'metacentrum') {
 $footerLogo = tpl_basedir() . 'img/metacentrum_negative.svg';
 ?>
 <footer class="reskin-footer mt-auto">
-    <div class="container-xl py-5">
+    <div class="container-xl">
         <div class="row g-4 reskin-footer-grid">
             <div class="col-12 col-lg-3">
                 <a class="reskin-brand d-flex align-items-center text-decoration-none" href="<?php echo hsc(reskin_i18n_link('start')); ?>">

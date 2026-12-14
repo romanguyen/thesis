@@ -15,14 +15,14 @@ $reskinHeader = reskin_header_model($reskinContext);
 
     <div class="reskin-header-bar position-relative">
         <div class="container-xl">
-            <div class="d-flex align-items-center justify-content-between gap-3 py-3 reskin-header-row">
+            <div class="d-flex align-items-center justify-content-between py-3 reskin-header-row">
                 <a class="reskin-brand d-flex align-items-center text-decoration-none" href="<?php echo hsc($reskinHeader['brand_url']); ?>">
                     <img class="reskin-brand-logo reskin-brand-logo--header reskin-brand-logo--positive" src="<?php echo hsc($reskinHeader['logo_url']); ?>" alt="MetaCentrum">
                     <?php // Dark mode shows the manual's two-colour negative instead (CSS swaps them; the hidden one leaves the accessibility tree). ?>
                     <img class="reskin-brand-logo reskin-brand-logo--header reskin-brand-logo--negative" src="<?php echo hsc($reskinHeader['logo_negative_url']); ?>" alt="MetaCentrum">
                 </a>
 
-                <div class="d-flex align-items-center gap-2 reskin-header-actions">
+                <div class="d-flex align-items-center reskin-header-actions">
                     <div class="reskin-header-meta d-flex align-items-center gap-2">
                         <div class="reskin-lang-switcher overflow-hidden" role="group" aria-label="<?php echo hsc($reskinHeader['labels']['language_switcher']); ?>">
                             <?php foreach ($reskinHeader['languages'] as $target) : ?>

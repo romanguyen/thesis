@@ -52,7 +52,7 @@ Pages live under a language prefix: `cs:` (primary) and `en:`. The list is in `i
 
 - An address without a prefix (`doku.php?id=about:start`) redirects to the Czech page.
 - A page missing in the requested language redirects to the other language with a notice in the requested one. The
-  missing translation is logged.
+  missing translation is written to DokuWiki's debug log when debug logging is on (`dontlog`).
 - The same page name in both languages is the same page (`cs:about:contacts`, `en:about:contacts`); the language
   switcher and the `hreflang` links are built from that.
 - The `wiki` and `playground` namespaces are DokuWiki's own and are not localized.

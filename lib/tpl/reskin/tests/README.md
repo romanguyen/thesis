@@ -8,6 +8,8 @@
 `users.auth.php`, ACL and `data/`), loads the real DokuWiki core with the `reskin` template and the `projectcard`
 plugin, and deletes everything at exit. The site's `conf/local.php`, accounts and content are never read, and no
 DokuWiki API is mocked.
+Every other plugin is switched off there (ComboStrap, Translation, vshare, gitonly), so the `style=bootstrap5` run
+covers the style chooser and the CESNET fallback, not ComboStrap's own rendering; that was checked by hand.
 
 `run.php` renders each variant in its own PHP process (default, `layout=top`, `layout=left`, `style=metacentrum`,
 `style=bootstrap5` and an invalid value) for about 30 request types (home, news archive and articles, edit and

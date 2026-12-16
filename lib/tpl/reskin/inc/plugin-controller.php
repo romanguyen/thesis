@@ -61,9 +61,10 @@ function reskin_combo_style_settings(string $id): array
             'combo-conf-005' => RESKIN_COMBO_THEME,
             'bootstrapVersionStylesheet' => '5.3.8 - bootstrap',
             'defaultLayoutContainer' => 'xl',
-            // Combo owns this page, so its link, heading, code and image rendering apply as designed. Its highlight
-            // stays off (conf/local.php): it turns DokuWiki ''monospace'' into a light <mark> that is unreadable in dark mode.
-            'disableLink' => 0,
+            // Combo owns this page, so its heading, code and image rendering apply as designed. Its link mode stays off
+            // as everywhere else: it drops query parameters (?layout=, ?style=) and writes obfuscated mailto: addresses.
+            // Its highlight stays off (conf/local.php): it turns ''monospace'' into a light <mark>, unreadable in dark mode.
+            'disableLink' => 1,
             'headingWikiEnable' => 1,
             'preformattedEnable' => 1,
             'imageEnable' => 1,
@@ -132,6 +133,30 @@ function reskin_separate_combo_parser_cache($event): void
 }
 
 /**
+ * ACTION_ACT_PREPROCESS, before combo (sequence 0): combo's theme and its `do=combo_*` actions render the page
+ * before core checks read permission. Skip combo when the page is not readable; core then shows its denied page.
+ */
+function reskin_combo_require_read($event): void
+{
+    global $ID;
+    if (auth_quickaclcheck($ID) < AUTH_READ) {
+        $event->stopPropagation();
+    }
+}
+
+/**
+ * AJAX_CALL_UNKNOWN, before combo: combo's ajax fetchers (`call=combo&fetcher=page`) render any page without an ACL
+ * check, and its search box is not part of the Bootstrap 5 frame, so refuse them all.
+ */
+function reskin_combo_refuse_ajax_fetchers($event): void
+{
+    global $INPUT;
+    if ($INPUT->has('fetcher')) {
+        $event->stopPropagation();
+    }
+}
+
+/**
  * In-memory action component that the controller below adds to combo requests: plugin-load time is the first point
  * where a hook can be registered, and doku.php's pageinfo() may already parse before any template code runs.
  */
@@ -149,6 +174,22 @@ class action_plugin_reskincombo extends \dokuwiki\Extension\ActionPlugin
 
     public function register(\dokuwiki\Extension\EventHandler $controller)
     {
+        $controller->register_hook(
+            'ACTION_ACT_PREPROCESS',
+            'BEFORE',
+            null,
+            'reskin_combo_require_read',
+            null,
+            -RESKIN_COMBO_HOOK_SEQUENCE
+        );
+        $controller->register_hook(
+            'AJAX_CALL_UNKNOWN',
+            'BEFORE',
+            null,
+            'reskin_combo_refuse_ajax_fetchers',
+            null,
+            -RESKIN_COMBO_HOOK_SEQUENCE
+        );
         $controller->register_hook(
             'PARSER_CACHE_USE',
             'BEFORE',
@@ -229,6 +270,10 @@ class ReskinPluginController extends \dokuwiki\Extension\PluginController
     public function getList($type = '', $all = false)
     {
         $list = parent::getList($type, $all);
+        if ($this->comboActive && $type === 'syntax') {
+            // Combo's $variable templates would eat shell variables such as $USER in page text and code.
+            $list = array_values(array_diff($list, ['combo_variable']));
+        }
         if ($this->comboActive && $type === 'action') {
             $list[] = 'reskincombo';
         }

@@ -534,6 +534,35 @@ assertSame(
     ],
     'Bootstrap 5 style renders only shown current localized pages through combo'
 );
+// Read guard that runs before combo (inc/plugin-controller.php): an unreadable page never reaches combo's theme, and
+// combo's ajax fetchers, which check no permissions, are refused.
+global $ID, $INPUT;
+$savedId = $ID;
+$guardStops = [];
+foreach (['en:secret:page', 'en:start'] as $ID) {
+    $act = 'show';
+    $guardEvent = new \dokuwiki\Extension\Event('ACTION_ACT_PREPROCESS', $act);
+    reskin_combo_require_read($guardEvent);
+    $guardStops[] = !$guardEvent->mayPropagate();
+}
+$ID = $savedId;
+foreach ([['fetcher' => 'page', 'id' => 'en:secret:page'], ['call' => 'combo-meta-manager']] as $params) {
+    foreach ($params as $key => $value) {
+        $INPUT->set($key, $value);
+    }
+    $call = 'combo';
+    $guardEvent = new \dokuwiki\Extension\Event('AJAX_CALL_UNKNOWN', $call);
+    reskin_combo_refuse_ajax_fetchers($guardEvent);
+    $guardStops[] = !$guardEvent->mayPropagate();
+    foreach ($params as $key => $value) {
+        $INPUT->remove($key);
+    }
+}
+assertSame(
+    [true, false, true, false],
+    $guardStops,
+    'Combo is skipped for unreadable pages and its ajax fetchers are refused'
+);
 $styleSettings = reskin_combo_style_settings('cs:faq:start');
 assertSame(
     ['cs', 1, RESKIN_COMBO_THEME, '5.3.8 - bootstrap', 1],

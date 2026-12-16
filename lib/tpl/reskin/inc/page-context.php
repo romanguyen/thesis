@@ -116,7 +116,7 @@ function reskin_request_redirect(array $request): ?array
     ];
 }
 
-/** Sends a redirect or a 404 status when needed; main.php calls it before any output. */
+/** Sends the language redirect when needed; main.php calls it before any output. */
 function reskin_handle_request(array $request): void
 {
     $redirect = reskin_request_redirect($request);

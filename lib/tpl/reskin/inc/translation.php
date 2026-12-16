@@ -65,6 +65,7 @@ function reskin_translation_outdated_notice(array $request): string
     if ($INPUT->server->str('REMOTE_USER') === '' || auth_quickaclcheck($request['id']) < AUTH_EDIT) {
         return '';
     }
+    /** @var helper_plugin_translation|null $helper */
     $helper = plugin_load('helper', 'translation');
     if (!$helper) {
         return '';

@@ -203,7 +203,10 @@ function reskin_page_header_html(string $headingHtml, array $breadcrumbs): strin
  * Prepare header presentation at its native include stage, reusing context language/layout targets.
  * DokuWiki auth, labels and links are read here; header.php calls tpl_searchform() itself.
  * MetaCentrum brings its own frame, so its chooser offers styles only; the other styles also offer the layout.
- * @param array{language_targets:array,variant_links:array{layouts:array<string,string>,styles:array<string,string>},variant:array{layout:string,style:string}} $context
+ * @param array{
+ *   language_targets:array,show:array<string,bool>,
+ *   variant_links:array{layouts:array<string,string>,styles:array<string,string>},variant:array{layout:string,style:string}
+ * } $context
  * @return array{
  *   brand_url:string,logo_url:string,logo_negative_url:string,design_layout:bool,mobile_navigation:bool,labels:array<string,string>,
  *   languages:list<array{code:string,label:string,url:string,class:string,title:string,current:bool}>,

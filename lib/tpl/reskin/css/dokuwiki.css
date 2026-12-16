@@ -605,7 +605,6 @@
 .reskin-page li,
 .reskin-page a {
   overflow-wrap: anywhere;
-  word-break: break-word;
 }
 
 .reskin-page td,

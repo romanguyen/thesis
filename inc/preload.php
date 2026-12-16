@@ -4,6 +4,7 @@
  * Project preload (native DokuWiki hook, see inc/preload.php.dist).
  * Confines the ComboStrap plugin to the requests that use it: lib/tpl/reskin/inc/plugin-controller.php.
  */
+
 if (!defined('DOKU_INC')) {
     die();
 }

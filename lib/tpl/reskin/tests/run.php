@@ -38,9 +38,6 @@ if ($requestedLayout === null) {
             exit(1);
         }
         fwrite(STDOUT, $stdout);
-        if ($stderr !== '') {
-            fwrite(STDERR, $stderr);
-        }
 
         foreach (
             [

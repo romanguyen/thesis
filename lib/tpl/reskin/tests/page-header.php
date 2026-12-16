@@ -1,6 +1,7 @@
 <?php
 
 /** MetaCentrum page header and breadcrumbs. */
+
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;

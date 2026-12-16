@@ -1,6 +1,7 @@
 <?php
 
 /** Layout and style variants, URL parameters and page IDs. */
+
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;

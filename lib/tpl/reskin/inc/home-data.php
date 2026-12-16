@@ -89,7 +89,7 @@ function reskin_parse_home_fragment_rows(string $source, int $columns): array
             continue;
         }
 
-        $line = trim((string) ($match[1] ?? ''));
+        $line = trim($match[1]);
         if ($line === '' || !str_contains($line, '|')) {
             continue;
         }

@@ -5,6 +5,7 @@
  * wiki page it was opened from (`id`), as doku.php shows pages. The Translation plugin sets the interface language from
  * the page ID only for page actions; detail.php has none, so it used the session's last language or the default (cs).
  */
+
 if (!defined('DOKU_INC')) {
     die();
 }

@@ -1,6 +1,7 @@
 <?php
 
 /** CSS/JS selection and ComboStrap output filtering. */
+
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;

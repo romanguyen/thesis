@@ -127,7 +127,7 @@ function reskin_handle_request(array $request): void
         $missing = $redirect['missing'];
         reskin_i18n_log_missing($missing['base'], $missing['wanted'], $missing['served'], 'route');
     }
-    send_redirect($redirect['url'], 302);
+    send_redirect($redirect['url']);
 }
 
 /**

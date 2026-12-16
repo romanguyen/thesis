@@ -1,6 +1,7 @@
 <?php
 
 /** Navigation, sections and page model. */
+
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;

@@ -13,7 +13,7 @@ the separate `dokuwiki-content` repository and reach the server only through Git
 
 | Path | Purpose |
 | --- | --- |
-| `lib/tpl/reskin/` | The `reskin` template: CESNET, MetaCentrum and Bootstrap 5 styles, Top and Left layouts, homepage, news, outages, hardware drawer, language switching, dark mode, analytics consent |
+| `lib/tpl/reskin/` | The `reskin` template: CESNET, MetaCentrum and Bootstrap 5 styles, Top and Left layouts, homepage, news, outages, hardware drawer, language switching, dark mode, analytics consent ([README](lib/tpl/reskin/README.md)) |
 | `lib/tpl/reskin/tests/` | Template tests (PHP, against the real DokuWiki APIs) |
 | `lib/tpl/reskin/combo-theme/bootstrap5/` | ComboStrap theme used by the Bootstrap 5 style |
 | `lib/plugins/projectcard/` | `~~PROJECT~~` syntax for project cards ([README](lib/plugins/projectcard/README.md)) |

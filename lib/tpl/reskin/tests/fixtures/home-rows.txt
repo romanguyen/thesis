@@ -1,0 +1,8 @@
+# Ignored comment
+// Another ignored comment
+Ordinary prose does not define a row.
+  * Valid title | resources:hardware:start | bi-diagram-3
+  - Second title | https://example.test/ | bi-search
+  * Missing columns | only two
+  * Empty title | | bi-search
+  * No separators

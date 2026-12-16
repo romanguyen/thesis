@@ -46,7 +46,7 @@ function reskin_shows_missing_page(): bool
 }
 
 /**
- * The only reader of DokuWiki's request globals, so the rest of request preparation takes plain inputs and is testable.
+ * Reads DokuWiki's request globals once, so the rest of request preparation takes plain inputs and is testable.
  * @return array{id:string,action:mixed,historical:bool,anonymous:bool,variant:array{layout:string,style:string},fallback_from:string,news_page:int,start:string,sidebar:string}
  */
 function reskin_request_state(): array

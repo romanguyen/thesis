@@ -6,8 +6,8 @@ require_once __DIR__ . '/video-frames.php';
 require_once __DIR__ . '/combo.php';
 
 /**
- * Confines the ComboStrap plugin (`combo`) to the requests that use it (see inc/combo.php and
- * thesis/PLAN_BOOTSTRAP5_EXTENSION.md). Combo overrides native syntax (bold, headings, paragraphs, tables, edit
+ * Confines the ComboStrap plugin (`combo`) to the requests that use it (see inc/combo.php).
+ * Combo overrides native syntax (bold, headings, paragraphs, tables, edit
  * markers) and has no setting to stop that, so on every other request the plugin is treated as disabled: native
  * pages parse and render exactly as without combo.
  *
@@ -155,7 +155,7 @@ class ReskinPluginController extends \dokuwiki\Extension\PluginController
         // Combo turns every request parameter into a fetcher attribute and parses `style` as inline CSS; the
         // decision is made, so hide it (reskin_variant_context() asks reskin_combo_request_mode() instead).
         unset($_GET['style'], $_POST['style'], $_REQUEST['style']);
-        // Combo reads the theme from <savedir>/combo/theme/bootstrap5; deployment links it there (make serve, rebuild/bootstrap.sh).
+        // Combo reads the theme from <savedir>/combo/theme/bootstrap5; deployment links it there (`make serve` does it locally).
     }
 
     public function getList($type = '', $all = false)

@@ -3,7 +3,7 @@ if (!defined('DOKU_INC')) die();
 
 /**
  * ComboStrap (plugin `combo`) is used for its wiki-syntax components only; reskin owns the page shell and
- * Bootstrap (see thesis/PLAN_BOOTSTRAP5_EXTENSION.md). Combo has no setting for the output removed here.
+ * Bootstrap. Combo has no setting for the output removed here.
  * Combo itself only runs on the requests selected in inc/plugin-controller.php (demo pages; the Bootstrap 5 style is
  * rendered by combo's own theme and never reaches this shell unless combo declines the page); everywhere else it is
  * disabled, so native pages are untouched. Everything below does nothing when combo is disabled. The separate

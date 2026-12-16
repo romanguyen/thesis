@@ -1,7 +1,7 @@
 <?php
 if (!defined('DOKU_INC')) die();
 /** @var array{title:string,description:string,archive_url:string,archive_label:string,cta_label:string,prev_label:string,next_label:string,cards:array<int,array{date:string,date_iso:string,title:string,url:string,image:string,image_whole:bool}>} $model */
-/** @var array{inline?:bool,track_id:string} $options Track/control IDs are explicit to preserve existing instances. */
+/** @var array{inline?:bool,track_id:string} $options Track/control IDs are passed in so that several sliders on one page get unique IDs. */
 if ($model['cards'] === []) return;
 $inline = $options['inline'] ?? false;
 $trackId = $options['track_id'];

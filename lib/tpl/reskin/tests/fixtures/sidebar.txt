@@ -1,0 +1,7 @@
+====== Navigation ======
+
+  * [[cs:start|Home]]
+  * [[cs:about:start|About]]
+    * [[cs:about:details:start|Details]]
+      * [[cs:about:details:deep|Deep child]]
+  * [[https://example.test/external|External destination]]

@@ -109,7 +109,7 @@
   }
 }
 
-/* Visual parity: the dark theme predates Bootstrap's colour modes, so native controls and <mark> kept light values. */
+/* The dark theme predates Bootstrap's colour modes, so native controls and <mark> kept light values. */
 [data-bs-theme="dark"] {
   color-scheme: normal;
   --bs-highlight-color: #212529;

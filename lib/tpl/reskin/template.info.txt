@@ -1,4 +1,4 @@
-base     dokuwiki
+base     reskin
 author   Duong Nguyen Hoang
 email    romanguyen110@gmail.com
 date     2026-12-08

@@ -24,13 +24,7 @@
 }
 
 .reskin-header-bar {
-  backdrop-filter: blur(14px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
   z-index: 1300;
-}
-
-.reskin-header-bar.sticky-top {
-  top: 0;
 }
 
 .reskin-brand-mark {
@@ -1314,11 +1308,6 @@
 
   .reskin-search-toggle {
     display: inline-flex;
-  }
-
-  /* A blurred ancestor makes fixed descendants use the header as their viewport. */
-  .reskin-search-open .reskin-header-bar {
-    backdrop-filter: none;
   }
 
   .reskin-search.is-open {

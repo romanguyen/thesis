@@ -1,7 +1,7 @@
 /* MetaCentrum style: layout and native adapters only.
    Component looks come from vendor/metacentrum/components.css; its .scss maps native DokuWiki markup onto
    them. Loaded by this style alone, with none of the shared CESNET stylesheets. Colours are always tokens
-   (--mc-* design, --cds-* Carbon); tests/m4.php rejects literals. Light only.
+   (--mc-* design, --cds-* Carbon); tests/assets.php rejects literals. Light only.
    Order: frame → shell → page sections → article → native content → forms and native tools → print. */
 
 /* --- Frame --- */

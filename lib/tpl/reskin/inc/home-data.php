@@ -46,16 +46,11 @@ function reskin_i18n_home_fragment_rows(string $base, int $columns, ?string $pre
 
     if (!$resolved['found'] || $resolved['id'] === '') return [];
 
-    static $cache = [];
-    $cacheKey = $resolved['id'] . '|' . $columns;
-    if (isset($cache[$cacheKey])) return $cache[$cacheKey];
-
-    $cache[$cacheKey] = reskin_parse_home_fragment_rows((string) rawWiki($resolved['id']), $columns);
-    return $cache[$cacheKey];
+    return reskin_parse_home_fragment_rows((string) rawWiki($resolved['id']), $columns);
 }
 
 /**
- * Parse explicit fragment source; page resolution, ACL and request-local reuse stay in the reader.
+ * Parse explicit fragment source; page resolution and ACL stay in the reader.
  * The final column retains additional pipes, and every required column must be non-empty.
  * @return list<list<string>>
  */

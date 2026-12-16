@@ -30,8 +30,7 @@ function reskin_wiki_sections(string $source, bool $skipEmptyTitles = false): ar
 }
 
 /**
- * File/ACL boundary with request-local reuse of parsed data, never persistent content caching.
- * Recheck permissions before lookup. Source hashes prevent stale data if a page changes in-process.
+ * Sections of a page that the current user may read.
  *
  * @return array<int,array{index:int,level:int,title:string,anchor:string,body:string}>
  */
@@ -40,8 +39,5 @@ function reskin_read_wiki_sections(string $pageId, bool $trimSource = false, boo
     if ((!page_exists($pageId) || auth_quickaclcheck($pageId) < AUTH_READ)) return [];
     $source = (string) rawWiki($pageId);
     if ($trimSource) $source = trim($source);
-    static $cache = [];
-    $key = $pageId . '|' . (int) $trimSource . '|' . (int) $skipEmptyTitles . '|' . sha1($source);
-    if (!isset($cache[$key])) $cache[$key] = reskin_wiki_sections($source, $skipEmptyTitles);
-    return $cache[$key];
+    return reskin_wiki_sections($source, $skipEmptyTitles);
 }

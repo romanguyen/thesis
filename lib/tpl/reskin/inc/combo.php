@@ -22,7 +22,7 @@ if (!defined('DOKU_INC')) die();
  * - combo's TPL_TOC_RENDER handler, which replaces the TOC with ids that do not match the native headings;
  * - the CDN URLs in RESKIN_COMBO_LOCAL_LIBRARIES, combo's inline `snippet-combo-loader-cs` script defining
  *   `combos.loader.loadExternalScript|loadExternalStylesheet(url, integrity, class, callback)`, used by carrousel.js.
- * tests/m4.php pins these; re-check them on every combo update.
+ * tests/assets.php pins these; re-check them on every combo update.
  */
 
 const RESKIN_COMBO_BOOTSTRAP_CLASS = 'snippet-bootstrap-cs';

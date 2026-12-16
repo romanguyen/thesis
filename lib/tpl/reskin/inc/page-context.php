@@ -88,7 +88,7 @@ function reskin_request_redirect(array $request): ?array
     return ['url' => wl($target['id'], reskin_url_variant_params($request['variant'], $params), true, '&'), 'missing' => $missing];
 }
 
-/** The only routing side-effect boundary; main invokes this before HTML. */
+/** Sends a redirect or a 404 status when needed; main.php calls it before any output. */
 function reskin_handle_request(array $request): void
 {
     $redirect = reskin_request_redirect($request);

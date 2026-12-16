@@ -1,7 +1,6 @@
 base     reskin
 author   Duong Nguyen Hoang
-email    romanguyen110@gmail.com
+email    550550@mail.muni.cz
 date     2026-12-08
 name     Reskin Template
-desc     Bootstrap-based reskin of the MetaCentrum NGI layout
-url      https://github.com/romanguyen/thesis
+desc     Template for the MetaCentrum websites: CESNET, MetaCentrum and Bootstrap 5 styles

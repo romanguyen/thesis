@@ -151,7 +151,7 @@ function reskin_i18n_log_missing(string $base, string $wantedLang, string $serve
 }
 
 /**
- * Native fragment rendering boundary (ACL-checked, nearest namespace first); returns the HTML, false when missing.
+ * Renders a page fragment (ACL-checked, nearest namespace first); returns the HTML, or false when it is missing.
  * @return string|false
  */
 function reskin_include_page(string $page, string $preferred, string $pageId)

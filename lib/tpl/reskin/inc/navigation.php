@@ -88,9 +88,8 @@ function reskin_parse_navigation(string $html): array
 }
 
 /**
- * Native include boundary with request-local reuse of parsed output, not rendered HTML.
- * Each consumer goes through native ACL/fallback/cache/plugin hooks, including NOCACHE.
- * Core owns XHTML caching; changed rendered output gets a different parsed-data key.
+ * Navigation model of a sidebar fragment. The fragment is rendered through DokuWiki's include, so ACL, language
+ * fallback, the XHTML cache and plugin hooks apply; the parsed result is reused within the request.
  */
 function reskin_navigation_source(string $fragment, string $pageId, string $preferred): array
 {

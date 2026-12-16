@@ -2,7 +2,7 @@
 
 | File | Origin |
 | --- | --- |
-| `mc-elements.js`, `.map` | Unmodified `dist/` output: `mc-header`/`mc-footer`, Lit runtime, shadow-scoped Carbon header styles, embedded artwork |
+| `mc-elements.js` | Unmodified `dist/` output: `mc-header`/`mc-footer`, Lit runtime, shadow-scoped Carbon header styles, embedded artwork |
 | `tokens.css` | Unmodified `dist/tokens/variables.css` (`--mc-*`) |
 | `foundation.css` | Unmodified `dist/foundation.css` (Carbon reset and theme) |
 | `components.css` | Compiled from `components.scss`: the design's `dist/index.css`, the Carbon list/link/type styles it does not compile, and native DokuWiki markup mapped onto those classes with `@extend` |
@@ -11,7 +11,9 @@ Licence: Apache License 2.0, copyright 2026 Kateřina Čepelková. `metacentrum-
 repository's `LICENSE` (copied at commit `e39897d`); the repository has no `NOTICE` file. The build is from commit
 `30de28a`. The `*-LICENSE.txt` files of Lit and Carbon cover the parts bundled from them.
 
-Only the MetaCentrum style loads these files. React is not installed.
+Only the MetaCentrum style loads these files. The source map of `mc-elements.js` is not shipped, so its
+`sourceMappingURL` gives a 404 in browser developer tools only. The design's React components are not used, only
+its Lit web components.
 
 ## Updating
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Update the server's clone of romanguyen/thesis-content and DokuWiki's search index.
+# Update the server's clone of the content repository and DokuWiki's search index.
 # thesis-content-pull.service runs this as root every 5 minutes.
 #
 #   content-pull.sh CONTENT_DIR DOKUWIKI_DIR GIT_USER [REMOTE] [BRANCH]

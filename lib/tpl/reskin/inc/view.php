@@ -2,7 +2,7 @@
 if (!defined('DOKU_INC')) die();
 
 /**
- * Render a project-owned partial in a scope containing only its explicit inputs.
+ * Renders a template partial; the partial sees only the variables passed to it.
  *
  * @param string $name Literal partial name, never request input
  * @param array<string,mixed> $model Shape documented in the selected partial
@@ -66,7 +66,7 @@ function reskin_page_content_model(string $pageId, string $contentHtml, array $e
 }
 
 /**
- * Native XHTML of a news card's wiki body, called by the card partials at their body slot. The archive's own TOC and
+ * Native XHTML of a news card's wiki body; reskin_news_excerpt_html() keeps its first paragraph. The archive's own TOC and
  * section-edit buttons belong to `news:start`, so the article's TOC never replaces it and its edit markers are dropped.
  */
 function reskin_news_body_html(string $source): string
@@ -158,8 +158,8 @@ function reskin_page_header_html(string $headingHtml, array $breadcrumbs): strin
  * @return array{
  *   brand_url:string,logo_url:string,logo_negative_url:string,design_layout:bool,mobile_navigation:bool,labels:array<string,string>,
  *   languages:list<array{code:string,label:string,url:string,class:string,title:string,current:bool}>,
- *   layouts:list<array{label:string,url:string,icon:string,title:string,current:bool}>,
- *   styles:list<array{label:string,url:string,icon:string,title:string,current:bool}>,logout:array{url:string,label:string}|null,
+ *   layouts:list<array{url:string,icon:string,title:string,current:bool}>,
+ *   styles:list<array{url:string,icon:string,title:string,current:bool}>,logout:array{url:string,label:string}|null,
  *   user:array{firstName:string,lastName:string,href:string}|null,elements_url:string
  * }
  */
@@ -189,7 +189,6 @@ function reskin_header_model(array $context): array
         $key = $group === 'layouts' ? 'layout' : 'style';
         foreach ($icons as $value => $icon) {
             $choices[$group][] = [
-                'label' => reskin_i18n_t($key . '_' . $value),
                 'url' => $context['variant_links'][$group][$value],
                 'icon' => $icon,
                 'title' => reskin_i18n_t($key . '_' . $value . '_hint'),

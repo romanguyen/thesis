@@ -1,4 +1,4 @@
-.PHONY: serve test test-js
+.PHONY: serve test
 
 # Local wiki at http://localhost:8000; creates the ComboStrap theme link first.
 serve:
@@ -8,8 +8,3 @@ serve:
 # Template behaviour tests against the real DokuWiki APIs, in disposable storage.
 test:
 	@php lib/tpl/reskin/tests/run.php
-
-# Tests of the browser-check helpers (Node.js, no browser needed).
-test-js:
-	@node lib/tpl/reskin/tests/browser-support.test.mjs
-	@node lib/tpl/reskin/tests/browser-transport.test.mjs

@@ -16,7 +16,7 @@ function reskin_css_paths(string $frame): array
     return $frame === 'left' ? array_merge($paths, ['css/frames/left.css']) : $paths;
 }
 
-/** Named file/URL boundary; root and URL base may be supplied for portable checks. */
+/** File path and URL of a template asset; tests can pass their own root and URL base. */
 function reskin_local_asset(string $path, ?string $base = null, ?string $root = null): array
 {
     $root = $root ?? dirname(__DIR__) . '/';

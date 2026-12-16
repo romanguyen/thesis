@@ -1,12 +1,12 @@
 <?php
-/** Disposable DokuWiki environment; never loads the site's local configuration. */
+/** Temporary DokuWiki environment for the tests; the site's own configuration is never loaded. */
 
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;
 }
 
-$sandbox = sys_get_temp_dir() . '/reskin-baseline-' . bin2hex(random_bytes(8));
+$sandbox = sys_get_temp_dir() . '/reskin-tests-' . bin2hex(random_bytes(8));
 mkdir($sandbox, 0700);
 register_shutdown_function(static function () use ($sandbox): void {
     $files = new RecursiveIteratorIterator(
@@ -70,7 +70,7 @@ auth_setup();
 require DOKU_INC . 'lib/tpl/reskin/inc/bootstrap.php';
 
 /** What the translation plugin's translateui does in production: the UI language follows the page. */
-function baselineUiLanguage(string $language): void
+function setUiLanguage(string $language): void
 {
     global $conf;
     $conf['lang'] = $language;
@@ -79,7 +79,7 @@ function baselineUiLanguage(string $language): void
 }
 
 /** Write only to this process's disposable page store. */
-function baselinePage(string $id, string $source): void
+function fixturePage(string $id, string $source): void
 {
     global $conf;
     $path = $conf['datadir'] . '/' . str_replace(':', '/', $id) . '.txt';
@@ -87,7 +87,7 @@ function baselinePage(string $id, string $source): void
     file_put_contents($path, $source);
 }
 
-function baselineRequest(string $id, array $params = []): void
+function fixtureRequest(string $id, array $params = []): void
 {
     global $ID, $ACT, $INPUT, $INFO, $REV, $DATE_AT;
     $ID = $id;
@@ -101,7 +101,7 @@ function baselineRequest(string $id, array $params = []): void
 }
 
 /** Include actual presentation with its documented DokuWiki integration globals. */
-function baselineRender(string $file, string $instance = 'desktop'): string
+function renderTemplate(string $file, string $instance = 'desktop'): string
 {
     global $ID, $ACT, $conf, $lang, $INPUT, $INFO;
     $reskinSidebarInstance = $instance;
@@ -114,7 +114,7 @@ function baselineRender(string $file, string $instance = 'desktop'): string
     }
 }
 
-function baselineXpath(string $html): DOMXPath
+function xpathFor(string $html): DOMXPath
 {
     $previous = libxml_use_internal_errors(true);
     try {

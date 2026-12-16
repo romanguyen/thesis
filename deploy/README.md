@@ -1,7 +1,7 @@
 # Server scripts
 
 `content-pull.sh` keeps the demo server's clone of the content repository
-(`romanguyen/thesis-content`) up to date. `thesis-content-pull.service` runs it as root every 5 minutes:
+(`dokuwiki-content`) up to date. `thesis-content-pull.service` runs it as root every 5 minutes:
 
 ```bash
 deploy/content-pull.sh /srv/metacentrum-wiki-content /var/www/dokuwiki ubuntu
@@ -23,7 +23,7 @@ arguments; a failed Git or indexer step exits with that command's status.
 
 ## How the demo server runs it
 
-The units are written by the server setup script (`rebuild/bootstrap.sh`), which is not in either repository:
+On the demonstration server the script runs from two systemd units:
 
 - `thesis-content-pull.service`: `Type=oneshot`, `TimeoutStartSec=300`, runs
   `/bin/bash /var/www/dokuwiki/deploy/content-pull.sh /srv/metacentrum-wiki-content /var/www/dokuwiki ubuntu origin main`.

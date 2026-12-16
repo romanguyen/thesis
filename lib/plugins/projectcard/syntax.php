@@ -75,14 +75,10 @@ class syntax_plugin_projectcard extends SyntaxPlugin
                 $renderer->doc .= '<div class="reskin-project-period"><span>' . hsc($this->getLang('period')) . '</span><span>' . hsc(trim($data[1])) . '</span></div>';
                 break;
             case 'GOAL':
-                $renderer->doc .= $this->renderSection($this->getLang('goal'), $data[2] ?? 4);
+            case 'TASKS':
+                $renderer->doc .= $this->renderSection($this->getLang(strtolower($data[0])), $data[2] ?? 4);
                 break;
             case 'ENDGOAL':
-                $renderer->doc .= '</section>';
-                break;
-            case 'TASKS':
-                $renderer->doc .= $this->renderSection($this->getLang('tasks'), $data[2] ?? 4);
-                break;
             case 'ENDTASKS':
                 $renderer->doc .= '</section>';
                 break;

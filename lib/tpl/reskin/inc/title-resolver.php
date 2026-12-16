@@ -1,5 +1,8 @@
 <?php
-if (!defined('DOKU_INC')) die();
+
+if (!defined('DOKU_INC')) {
+    die();
+}
 
 /**
  * Try to get the current page label directly from localized sidebar links.
@@ -20,7 +23,9 @@ function reskin_document_title(): string
     $site = trim(strip_tags((string) ($conf['title'] ?? '')));
     $title = reskin_shows_missing_page() ? reskin_i18n_t('missing_title') : reskin_page_title();
     // Native action titles ("Page - Old revisions") join with a hyphen; use the same dash as the site suffix.
-    if ($ACT !== 'show') $title = str_replace(' - ', ' – ', $title);
+    if ($ACT !== 'show') {
+        $title = str_replace(' - ', ' – ', $title);
+    }
     return $title . ($site !== '' ? ' – ' . $site : '');
 }
 
@@ -56,7 +61,9 @@ function reskin_page_title(?string $id = null): string
 
     $fallback = trim((string) noNS($id));
     if ($fallback === '') {
-        $fallback = trim((string) html_entity_decode((string) tpl_pagetitle($id, true), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        $fallback = trim(
+            (string) html_entity_decode((string) tpl_pagetitle($id, true), ENT_QUOTES | ENT_HTML5, 'UTF-8')
+        );
     }
 
     if ($fallback === '' || $fallback === 'start') {

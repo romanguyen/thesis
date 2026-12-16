@@ -17,7 +17,9 @@ class action_plugin_gitonly extends ActionPlugin
     /** @inheritdoc */
     public function register(EventHandler $controller)
     {
-        if (!$this->getConf('enforce')) return;
+        if (!$this->getConf('enforce')) {
+            return;
+        }
         foreach (['COMMON_WIKIPAGE_SAVE', 'MEDIA_UPLOAD_FINISH', 'MEDIA_DELETE_FILE'] as $event) {
             $controller->register_hook($event, 'BEFORE', $this, 'refuse');
         }

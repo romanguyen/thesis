@@ -46,7 +46,10 @@ $reskinPageIdClass = $reskinContext['page_class'];
 <html lang="<?php echo hsc($reskinCurrentLang); ?>" dir="<?php echo hsc($lang['direction']); ?>" class="no-js">
 <?php require __DIR__ . '/head.php'; ?>
 
-<body class="reskin-body<?php if ($reskinDesign) echo ' cds--white'; ?>" data-reskin-layout="<?php echo hsc($reskinLayout); ?>" data-reskin-style="<?php echo hsc($reskinStyle); ?>">
+<body
+    class="reskin-body<?php if ($reskinDesign) echo ' cds--white'; ?>"
+    data-reskin-layout="<?php echo hsc($reskinLayout); ?>"
+    data-reskin-style="<?php echo hsc($reskinStyle); ?>">
     <div
         id="dokuwiki__site"
         class="reskin-site <?php echo tpl_classes(); ?> <?php echo hsc($reskinPageIdClass); ?> <?php echo hsc('reskin-layout-' . $reskinLayout); ?> <?php echo hsc('reskin-style-' . $reskinStyle); ?>"
@@ -59,7 +62,10 @@ $reskinPageIdClass = $reskinContext['page_class'];
             <?php require __DIR__ . '/topnav.php'; ?>
         <?php endif; ?>
 
-        <main id="reskin-main" class="reskin-main" tabindex="-1"><?php if ($reskinDesign) echo '<div class="mc-page-container">'; ?>
+        <main
+            id="reskin-main"
+            class="reskin-main"
+            tabindex="-1"><?php if ($reskinDesign) echo '<div class="mc-page-container">'; ?>
 
             <?php if ($showHeroSection) : ?>
                 <?php
@@ -130,7 +136,10 @@ $reskinPageIdClass = $reskinContext['page_class'];
                         <?php if ($reskinFallbackNotice && $reskinDesign) : ?>
                             <?php reskin_render_partial('design-alert', ['title' => $reskinFallbackNotice['text'], 'lang' => $reskinFallbackNotice['lang']]); ?>
                         <?php elseif ($reskinFallbackNotice) : ?>
-                            <div class="alert alert-warning reskin-i18n-fallback" role="status" lang="<?php echo hsc($reskinFallbackNotice['lang']); ?>">
+                            <div
+                                class="alert alert-warning reskin-i18n-fallback"
+                                role="status"
+                                lang="<?php echo hsc($reskinFallbackNotice['lang']); ?>">
                                 <?php echo hsc($reskinFallbackNotice['text']); ?>
                             </div>
                         <?php endif; ?>
@@ -163,7 +172,9 @@ $reskinPageIdClass = $reskinContext['page_class'];
                         ?>
                         <div class="reskin-article-layout<?php echo $reskinTocHtml !== '' ? ' has-toc' : ''; ?>">
                             <?php if ($reskinTocHtml !== '') : ?>
-                                <aside class="reskin-page-toc" aria-label="<?php echo hsc(reskin_i18n_t('page_toc')); ?>">
+                                <aside
+                                    class="reskin-page-toc"
+                                    aria-label="<?php echo hsc(reskin_i18n_t('page_toc')); ?>">
                                     <?php echo $reskinTocHtml; ?>
                                 </aside>
                             <?php endif; ?>
@@ -185,7 +196,9 @@ $reskinPageIdClass = $reskinContext['page_class'];
                                     <?php echo reskin_page_info_html($reskinCurrentLang); ?>
                                 </div>
 
-                                <nav class="reskin-pagetools" aria-label="<?php echo hsc(reskin_i18n_t('page_tools')); ?>">
+                                <nav
+                                    class="reskin-pagetools"
+                                    aria-label="<?php echo hsc(reskin_i18n_t('page_tools')); ?>">
                                     <ul class="list-inline mb-0">
                                         <?php echo reskin_page_tools_html(); ?>
                                     </ul>
@@ -205,10 +218,18 @@ $reskinPageIdClass = $reskinContext['page_class'];
     <div id="screen__mode" class="no"></div>
 
     <?php if ($showSidebarOffcanvas) : ?>
-        <div class="offcanvas offcanvas-start reskin-offcanvas reskin-offcanvas--top-cesnet" tabindex="-1" id="reskinSidebar" aria-labelledby="reskinSidebarLabel">
+        <div
+            class="offcanvas offcanvas-start reskin-offcanvas reskin-offcanvas--top-cesnet"
+            tabindex="-1"
+            id="reskinSidebar"
+            aria-labelledby="reskinSidebarLabel">
             <div class="offcanvas-header">
                 <h5 class="offcanvas-title" id="reskinSidebarLabel"><?php echo hsc(reskin_i18n_t('navigation')); ?></h5>
-                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="<?php echo hsc(reskin_i18n_t('close')); ?>"></button>
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="offcanvas"
+                    aria-label="<?php echo hsc(reskin_i18n_t('close')); ?>"></button>
             </div>
             <div class="offcanvas-body">
                 <?php // Language, theme and preferences first, so the language switch is reachable without scrolling. ?>

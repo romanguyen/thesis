@@ -1,4 +1,5 @@
 <?php
+
 /** Temporary DokuWiki environment for the tests; the site's own configuration is never loaded. */
 
 if (PHP_SAPI !== 'cli') {
@@ -28,10 +29,23 @@ define('DOKU_INC', dirname(__DIR__, 4) . '/');
 define('DOKU_CONF', $sandbox . '/conf/');
 mkdir(DOKU_CONF, 0700);
 // Parser defaults are upstream files, not site-local overrides or credentials.
-foreach (['acronyms.conf', 'entities.conf', 'interwiki.conf', 'mime.conf', 'scheme.conf', 'smileys.conf', 'license.php', 'mediameta.php'] as $file) {
+foreach (
+    [
+        'acronyms.conf',
+        'entities.conf',
+        'interwiki.conf',
+        'mime.conf',
+        'scheme.conf',
+        'smileys.conf',
+        'license.php',
+        'mediameta.php'
+    ] as $file
+) {
     copy(DOKU_INC . 'conf/' . $file, DOKU_CONF . $file);
 }
-foreach (['pages', 'attic', 'media', 'media_attic', 'meta', 'media_meta', 'cache', 'index', 'locks', 'tmp', 'log'] as $dir) {
+foreach (
+    ['pages', 'attic', 'media', 'media_attic', 'meta', 'media_meta', 'cache', 'index', 'locks', 'tmp', 'log'] as $dir
+) {
     mkdir($sandbox . '/data/' . $dir, 0700, true);
 }
 
@@ -45,17 +59,26 @@ $settings = [
     'authtype' => 'authplain',
     'updatecheck' => 0,
     'dnslookups' => 0,
-    'breadcrumbs' => 0,
+    'breadcrumbs' => 0
 ];
 file_put_contents(DOKU_CONF . 'local.php', '<?php $conf = array_replace($conf, ' . var_export($settings, true) . ');');
 file_put_contents(DOKU_CONF . 'users.auth.php', "# Empty fixture user database\n");
-file_put_contents(DOKU_CONF . 'acl.auth.php', "* @ALL 8\ncs:restricted @ALL 0\ncs:secret:* @ALL 0\nen:secret:* @ALL 0\n");
+file_put_contents(
+    DOKU_CONF . 'acl.auth.php',
+    "* @ALL 8\ncs:restricted @ALL 0\ncs:secret:* @ALL 0\nen:secret:* @ALL 0\n"
+);
 $pluginConfig = '<?php ';
 foreach (new DirectoryIterator(DOKU_INC . 'lib/plugins') as $plugin) {
-    if ($plugin->isDot() || !$plugin->isDir()) continue;
+    if ($plugin->isDot() || !$plugin->isDir()) {
+        continue;
+    }
     $name = $plugin->getFilename();
-    $pluginConfig .= '$plugins[' . var_export($name, true) . '] = '
-        . (in_array($name, ['authplain', 'projectcard'], true) ? '1' : '0') . ';';
+    $pluginConfig .=
+        '$plugins[' .
+        var_export($name, true) .
+        '] = ' .
+        (in_array($name, ['authplain', 'projectcard'], true) ? '1' : '0') .
+        ';';
 }
 file_put_contents(DOKU_CONF . 'plugins.local.php', $pluginConfig);
 
@@ -75,7 +98,9 @@ function setUiLanguage(string $language): void
     global $conf;
     $conf['lang'] = $language;
     $plugin = plugin_load('syntax', 'projectcard');
-    if ($plugin) (fn() => [$this->localised, $this->lang] = [false, []])->call($plugin);
+    if ($plugin) {
+        (fn () => ([$this->localised, $this->lang] = [false, []]))->call($plugin);
+    }
 }
 
 /** Write only to this process's disposable page store. */
@@ -83,7 +108,9 @@ function fixturePage(string $id, string $source): void
 {
     global $conf;
     $path = $conf['datadir'] . '/' . str_replace(':', '/', $id) . '.txt';
-    if (!is_dir(dirname($path))) mkdir(dirname($path), 0700, true);
+    if (!is_dir(dirname($path))) {
+        mkdir(dirname($path), 0700, true);
+    }
     file_put_contents($path, $source);
 }
 

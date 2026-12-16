@@ -1,17 +1,24 @@
 <?php
-if (!defined('DOKU_INC')) die();
+
+if (!defined('DOKU_INC')) {
+    die();
+}
 
 /** @return array{lang:string,base:string,localized:bool,id:string} */
 function reskin_parse_page_id(string $id): array
 {
     $raw = trim($id, ':');
-    if ($raw === '') $raw = 'start';
+    if ($raw === '') {
+        $raw = 'start';
+    }
     $parts = explode(':', $raw);
     $first = $parts[0] ?? '';
     if (isset(RESKIN_I18N_LANGS[$first])) {
         array_shift($parts);
         $base = trim(implode(':', $parts), ':');
-        if ($base === '') $base = 'start';
+        if ($base === '') {
+            $base = 'start';
+        }
         return ['lang' => $first, 'base' => cleanID($base), 'localized' => true, 'id' => cleanID($raw)];
     }
     return ['lang' => RESKIN_I18N_PRIMARY_LANG, 'base' => cleanID($raw), 'localized' => false, 'id' => cleanID($raw)];
@@ -48,12 +55,16 @@ function reskin_i18n_id_variants(string $base, string $lang): array
     $base = reskin_i18n_clean_base($base);
     $variants = [reskin_i18n_build_id($base, $lang)];
     $start = trim((string) ($conf['start'] ?? 'start'), ':');
-    if ($start === '') $start = 'start';
+    if ($start === '') {
+        $start = 'start';
+    }
     $isExplicitStart = $base === $start || preg_match('/(^|:)' . preg_quote($start, '/') . '$/', $base);
     if (!$isExplicitStart) {
         $resolver = new \dokuwiki\File\PageResolver('');
         $resolvedNamespace = cleanID($resolver->resolveId($variants[0] . ':'));
-        if ($resolvedNamespace !== '') $variants[] = $resolvedNamespace;
+        if ($resolvedNamespace !== '') {
+            $variants[] = $resolvedNamespace;
+        }
     }
     return array_values(array_unique($variants));
 }
@@ -61,7 +72,9 @@ function reskin_i18n_id_variants(string $base, string $lang): array
 function reskin_i18n_is_excluded_base(string $base): bool
 {
     $base = trim($base, ':');
-    if ($base === '') return false;
+    if ($base === '') {
+        return false;
+    }
     return in_array(strtok($base, ':'), RESKIN_I18N_EXCLUDED_ROOTS, true);
 }
 
@@ -71,16 +84,30 @@ function reskin_i18n_is_excluded_base(string $base): bool
  */
 function reskin_resolve_page(string $base, string $preferred, bool $useacl = true): array
 {
-    if (!isset(RESKIN_I18N_LANGS[$preferred])) $preferred = RESKIN_I18N_PRIMARY_LANG;
+    if (!isset(RESKIN_I18N_LANGS[$preferred])) {
+        $preferred = RESKIN_I18N_PRIMARY_LANG;
+    }
     $base = reskin_i18n_clean_base($base);
     foreach (reskin_i18n_lang_order($preferred) as $lang) {
         foreach (reskin_i18n_id_variants($base, $lang) as $candidate) {
             if (page_exists($candidate) && (!$useacl || auth_quickaclcheck($candidate) >= AUTH_READ)) {
-                return ['id' => $candidate, 'lang' => $lang, 'base' => $base, 'found' => true, 'fallback' => $lang !== $preferred];
+                return [
+                    'id' => $candidate,
+                    'lang' => $lang,
+                    'base' => $base,
+                    'found' => true,
+                    'fallback' => $lang !== $preferred
+                ];
             }
         }
     }
-    return ['id' => reskin_i18n_build_id($base, $preferred), 'lang' => $preferred, 'base' => $base, 'found' => false, 'fallback' => true];
+    return [
+        'id' => reskin_i18n_build_id($base, $preferred),
+        'lang' => $preferred,
+        'base' => $base,
+        'found' => false,
+        'fallback' => true
+    ];
 }
 
 /** @return string[] */
@@ -91,7 +118,9 @@ function reskin_parent_namespaces(string $pageId): array
     $namespaces = [];
     while (true) {
         $namespaces[] = implode(':', $parts);
-        if (count($parts) === 0) break;
+        if (count($parts) === 0) {
+            break;
+        }
         array_pop($parts);
     }
     return $namespaces;
@@ -100,11 +129,15 @@ function reskin_parent_namespaces(string $pageId): array
 function reskin_find_fragment_in_lang(string $fragment, string $lang, string $pageId, bool $useacl = true): ?string
 {
     $fragment = trim(cleanID($fragment), ':');
-    if ($fragment === '') return null;
+    if ($fragment === '') {
+        return null;
+    }
     foreach (reskin_parent_namespaces($pageId) as $ns) {
-        $base = $ns !== '' ? ($ns . ':' . $fragment) : $fragment;
+        $base = $ns !== '' ? $ns . ':' . $fragment : $fragment;
         foreach (reskin_i18n_id_variants($base, $lang) as $candidate) {
-            if (page_exists($candidate) && (!$useacl || auth_quickaclcheck($candidate) >= AUTH_READ)) return $candidate;
+            if (page_exists($candidate) && (!$useacl || auth_quickaclcheck($candidate) >= AUTH_READ)) {
+                return $candidate;
+            }
         }
     }
     return null;
@@ -113,13 +146,24 @@ function reskin_find_fragment_in_lang(string $fragment, string $lang, string $pa
 /** @return array{id:string,lang:string,base:string,found:bool,fallback:bool,legacy:bool} */
 function reskin_resolve_fragment(string $fragment, string $preferred, string $pageId, bool $useacl = true): array
 {
-    if (!isset(RESKIN_I18N_LANGS[$preferred])) $preferred = RESKIN_I18N_PRIMARY_LANG;
+    if (!isset(RESKIN_I18N_LANGS[$preferred])) {
+        $preferred = RESKIN_I18N_PRIMARY_LANG;
+    }
     $fragment = trim(cleanID($fragment), ':');
-    if ($fragment === '') $fragment = 'start';
+    if ($fragment === '') {
+        $fragment = 'start';
+    }
     foreach (reskin_i18n_lang_order($preferred) as $lang) {
         $candidate = reskin_find_fragment_in_lang($fragment, $lang, $pageId, $useacl);
         if ($candidate) {
-            return ['id' => $candidate, 'lang' => $lang, 'base' => $fragment, 'found' => true, 'fallback' => $lang !== $preferred, 'legacy' => false];
+            return [
+                'id' => $candidate,
+                'lang' => $lang,
+                'base' => $fragment,
+                'found' => true,
+                'fallback' => $lang !== $preferred,
+                'legacy' => false
+            ];
         }
     }
 
@@ -133,20 +177,43 @@ function reskin_resolve_fragment(string $fragment, string $preferred, string $pa
         $ID = $originalId;
     }
     if ($legacy) {
-        return ['id' => $legacy, 'lang' => RESKIN_I18N_FALLBACK_LANG, 'base' => $fragment, 'found' => true, 'fallback' => true, 'legacy' => true];
+        return [
+            'id' => $legacy,
+            'lang' => RESKIN_I18N_FALLBACK_LANG,
+            'base' => $fragment,
+            'found' => true,
+            'fallback' => true,
+            'legacy' => true
+        ];
     }
-    return ['id' => '', 'lang' => $preferred, 'base' => $fragment, 'found' => false, 'fallback' => true, 'legacy' => false];
+    return [
+        'id' => '',
+        'lang' => $preferred,
+        'base' => $fragment,
+        'found' => false,
+        'fallback' => true,
+        'legacy' => false
+    ];
 }
 
 function reskin_i18n_log_missing(string $base, string $wantedLang, string $servedLang, string $context = 'page'): void
 {
-    if ($wantedLang === $servedLang) return;
+    if ($wantedLang === $servedLang) {
+        return;
+    }
     static $logged = [];
     $key = $context . '|' . $base . '|' . $wantedLang . '|' . $servedLang;
-    if (isset($logged[$key])) return;
+    if (isset($logged[$key])) {
+        return;
+    }
     $logged[$key] = true;
     if (class_exists('\\dokuwiki\\Logger')) {
-        \dokuwiki\Logger::debug('reskin i18n fallback', ['context' => $context, 'base' => $base, 'wanted_lang' => $wantedLang, 'served_lang' => $servedLang]);
+        \dokuwiki\Logger::debug('reskin i18n fallback', [
+            'context' => $context,
+            'base' => $base,
+            'wanted_lang' => $wantedLang,
+            'served_lang' => $servedLang
+        ]);
     }
 }
 
@@ -157,8 +224,12 @@ function reskin_i18n_log_missing(string $base, string $wantedLang, string $serve
 function reskin_include_page(string $page, string $preferred, string $pageId)
 {
     $resolved = reskin_resolve_fragment($page, $preferred, $pageId);
-    if (!$resolved['found'] || $resolved['id'] === '') return false;
-    if ($resolved['fallback']) reskin_i18n_log_missing($page, $preferred, $resolved['lang'], 'include');
+    if (!$resolved['found'] || $resolved['id'] === '') {
+        return false;
+    }
+    if ($resolved['fallback']) {
+        reskin_i18n_log_missing($page, $preferred, $resolved['lang'], 'include');
+    }
     return tpl_include_page($resolved['id'], false, false, true);
 }
 

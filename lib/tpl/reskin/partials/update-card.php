@@ -8,7 +8,9 @@ if (!defined('DOKU_INC')) die();
             <i class="bi <?php echo hsc($model['icon']); ?>" aria-hidden="true"></i>
             <?php echo hsc($model['title']); ?>
         </h2>
-        <a class="reskin-update-more d-inline-flex align-items-center text-decoration-none fw-medium text-nowrap" href="<?php echo hsc($model['archive_url']); ?>">
+        <a
+            class="reskin-update-more d-inline-flex align-items-center text-decoration-none fw-medium text-nowrap"
+            href="<?php echo hsc($model['archive_url']); ?>">
             <?php echo hsc($model['archive_label']); ?>
             <i class="bi bi-arrow-right" aria-hidden="true"></i>
         </a>
@@ -18,11 +20,15 @@ if (!defined('DOKU_INC')) die();
         <ul class="reskin-update-list list-group list-group-flush border-0 m-0">
             <?php foreach ($model['items'] as $item) : ?>
                 <li class="list-group-item">
-                    <a class="reskin-update-row<?php echo empty($item['date']) ? ' reskin-update-row--undated' : ''; ?>" href="<?php echo hsc($item['url']); ?>">
+                    <a
+                        class="reskin-update-row<?php echo empty($item['date']) ? ' reskin-update-row--undated' : ''; ?>"
+                        href="<?php echo hsc($item['url']); ?>">
                         <?php if (!empty($item['date']) && !empty($item['end_date'])) : ?>
                             <span class="reskin-update-date d-inline-flex reskin-update-date--range"><span class="reskin-update-date-range"><time datetime="<?php echo hsc($item['date_iso']); ?>"><?php echo hsc($item['date_range_start']); ?></time><?php echo hsc($item['date_range_separator']); ?><time datetime="<?php echo hsc($item['end_date_iso']); ?>"><?php echo hsc($item['end_date']); ?></time></span></span>
                         <?php elseif (!empty($item['date'])) : ?>
-                            <time class="reskin-update-date d-inline-flex" datetime="<?php echo hsc($item['date_iso']); ?>"><?php echo hsc($item['date']); ?></time>
+                            <time
+                                class="reskin-update-date d-inline-flex"
+                                datetime="<?php echo hsc($item['date_iso']); ?>"><?php echo hsc($item['date']); ?></time>
                         <?php endif; ?>
                         <span class="reskin-update-item-title fw-semibold"><?php echo hsc($item['title']); ?></span>
                         <i class="bi bi-chevron-right reskin-update-chevron" aria-hidden="true"></i>

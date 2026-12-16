@@ -23,7 +23,9 @@ $labels = $model['labels'];
             </li>
             <?php foreach ($model['pages'] as $page) : ?>
                 <li class="page-item<?php if ($page['current']) echo ' active'; ?>">
-                    <a class="page-link" href="<?php echo hsc($page['url']); ?>"<?php if ($page['current']) echo ' aria-current="page"'; ?>><?php echo (int) $page['number']; ?></a>
+                    <a
+                        class="page-link"
+                        href="<?php echo hsc($page['url']); ?>"<?php if ($page['current']) echo ' aria-current="page"'; ?>><?php echo (int) $page['number']; ?></a>
                 </li>
             <?php endforeach; ?>
             <li class="page-item<?php if ($model['next'] === '') echo ' disabled'; ?>">

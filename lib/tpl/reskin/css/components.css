@@ -425,7 +425,7 @@
   color: var(--bs-body-color);
 }
 
-:is( .reskin-header-menu, .reskin-preferences-toggle, .reskin-header-preferences a ):focus-visible {
+:is(.reskin-header-menu, .reskin-preferences-toggle, .reskin-header-preferences a):focus-visible {
   outline: 2px solid var(--mc-color-focus);
   outline-offset: 2px;
 }
@@ -654,7 +654,9 @@
   background: var(--bs-secondary-bg);
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .reskin-project-action i {
@@ -1041,16 +1043,50 @@
     color: var(--mc-color-base-black) !important;
   }
 
-  body[data-reskin-layout] :is(.reskin-site, .reskin-main, .reskin-page, .reskin-hero, .reskin-updates, .reskin-metrics, .reskin-stories, .reskin-update-card, .reskin-news-article, .reskin-project-card, .reskin-story-card, .reskin-metric-link, .reskin-metric-hex, .table, table, th, td) {
+  body[data-reskin-layout]
+    :is(
+      .reskin-site,
+      .reskin-main,
+      .reskin-page,
+      .reskin-hero,
+      .reskin-updates,
+      .reskin-metrics,
+      .reskin-stories,
+      .reskin-update-card,
+      .reskin-news-article,
+      .reskin-project-card,
+      .reskin-story-card,
+      .reskin-metric-link,
+      .reskin-metric-hex,
+      .table,
+      table,
+      th,
+      td
+    ) {
     background: var(--mc-color-base-white) !important;
     box-shadow: none !important;
   }
 
-  body[data-reskin-layout] :is(.reskin-header, .reskin-header-shell, .reskin-topnav, .reskin-footer, .reskin-pagetools, .reskin-page-info, .btn_secedit, .reskin-story-controls, .reskin-hw-detail-head, .reskin-hw-detail-cell, .offcanvas, .offcanvas-backdrop) {
+  body[data-reskin-layout]
+    :is(
+      .reskin-header,
+      .reskin-header-shell,
+      .reskin-topnav,
+      .reskin-footer,
+      .reskin-pagetools,
+      .reskin-page-info,
+      .btn_secedit,
+      .reskin-story-controls,
+      .reskin-hw-detail-head,
+      .reskin-hw-detail-cell,
+      .offcanvas,
+      .offcanvas-backdrop
+    ) {
     display: none !important;
   }
 
-  body[data-reskin-layout] :is(.reskin-update-card, .reskin-project-card, .reskin-story-card, .reskin-metric-link, .reskin-metric-hex) {
+  body[data-reskin-layout]
+    :is(.reskin-update-card, .reskin-project-card, .reskin-story-card, .reskin-metric-link, .reskin-metric-hex) {
     break-inside: avoid;
     transform: none;
   }
@@ -1673,7 +1709,11 @@
 
 .reskin-offcanvas--top-cesnet .reskin-nav-tree .reskin-nav-toggle:hover,
 .reskin-offcanvas--top-cesnet .reskin-nav-tree .reskin-nav-toggle:focus-visible,
-.reskin-offcanvas--top-cesnet .reskin-nav-tree .reskin-nav-toggle-input:focus-visible ~ .reskin-nav-item .reskin-nav-toggle {
+.reskin-offcanvas--top-cesnet
+  .reskin-nav-tree
+  .reskin-nav-toggle-input:focus-visible
+  ~ .reskin-nav-item
+  .reskin-nav-toggle {
   background: var(--bs-secondary-bg);
   color: var(--bs-link-color);
 }

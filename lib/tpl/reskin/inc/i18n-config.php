@@ -1,5 +1,8 @@
 <?php
-if (!defined('DOKU_INC')) die();
+
+if (!defined('DOKU_INC')) {
+    die();
+}
 
 const RESKIN_I18N_LANGS = ['cs' => 'Čeština', 'en' => 'English'];
 const RESKIN_I18N_PRIMARY_LANG = 'cs';
@@ -17,4 +20,15 @@ const RESKIN_FRAGMENT_METRIC_HIGHLIGHTS = 'fragments:home_metric_highlights';
 const RESKIN_FRAGMENT_STORIES = 'fragments:home_stories';
 const RESKIN_MEDIA_HARDWARE_CATALOG = 'hardware:catalog.json';
 // The only page names analytics may report (js/analytics.js reads them from JSINFO); every other page counts as "other".
-const RESKIN_ANALYTICS_PAGES = ['start', 'about:start', 'about:contacts', 'sluzby:start', 'faq:start', RESKIN_PAGE_NEWS, RESKIN_PAGE_OUTAGES, 'projekty:start', RESKIN_PAGE_HARDWARE, RESKIN_PAGE_VARIANT_ELEMENTS];
+const RESKIN_ANALYTICS_PAGES = [
+    'start',
+    'about:start',
+    'about:contacts',
+    'sluzby:start',
+    'faq:start',
+    RESKIN_PAGE_NEWS,
+    RESKIN_PAGE_OUTAGES,
+    'projekty:start',
+    RESKIN_PAGE_HARDWARE,
+    RESKIN_PAGE_VARIANT_ELEMENTS
+];

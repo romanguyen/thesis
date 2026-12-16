@@ -1,5 +1,8 @@
 <?php
-if (!defined('DOKU_INC')) die();
+
+if (!defined('DOKU_INC')) {
+    die();
+}
 
 // The template's date formatting, shared by news, outages, story cards and page info.
 
@@ -19,16 +22,20 @@ function reskin_update_item_dates(string $startIso, string $endIso, string $lang
         'end_date' => $range['end'],
         'end_date_iso' => $hasEnd ? $endIso : '',
         'date_range_start' => $hasEnd ? $range['start'] : '',
-        'date_range_separator' => $range['separator'],
+        'date_range_separator' => $range['separator']
     ];
 }
 
 /** The template's one date format: ISO `2026-04-14` in English, `14. 4. 2026` in Czech. */
 function reskin_i18n_format_card_date(string $iso, string $lang): string
 {
-    if ($iso === '') return '';
+    if ($iso === '') {
+        return '';
+    }
     $date = \DateTimeImmutable::createFromFormat('!Y-m-d', $iso);
-    if (!$date) return '';
+    if (!$date) {
+        return '';
+    }
     return $lang === 'cs' ? $date->format('j. n. Y') : $date->format('Y-m-d');
 }
 
@@ -44,11 +51,17 @@ function reskin_i18n_format_update_range(string $startIso, string $endIso, strin
     $full = reskin_i18n_format_card_date($startIso, $lang);
     $start = \DateTimeImmutable::createFromFormat('!Y-m-d', $startIso);
     $end = \DateTimeImmutable::createFromFormat('!Y-m-d', $endIso);
-    if ($full === '' || !$start || !$end || $end <= $start) return ['start' => $full, 'end' => '', 'separator' => ''];
+    if ($full === '' || !$start || !$end || $end <= $start) {
+        return ['start' => $full, 'end' => '', 'separator' => ''];
+    }
 
     $endLabel = reskin_i18n_format_card_date($endIso, $lang);
-    if ($lang !== 'cs') return ['start' => $full, 'end' => $endLabel, 'separator' => ' – '];
-    if ($start->format('Y-n') === $end->format('Y-n')) return ['start' => $start->format('j.'), 'end' => $endLabel, 'separator' => '–'];
+    if ($lang !== 'cs') {
+        return ['start' => $full, 'end' => $endLabel, 'separator' => ' – '];
+    }
+    if ($start->format('Y-n') === $end->format('Y-n')) {
+        return ['start' => $start->format('j.'), 'end' => $endLabel, 'separator' => '–'];
+    }
     $label = $start->format('Y') === $end->format('Y') ? $start->format('j. n.') : $full;
     return ['start' => $label, 'end' => $endLabel, 'separator' => ' – '];
 }

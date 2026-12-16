@@ -1,5 +1,8 @@
 <?php
-if (!defined('DOKU_INC')) die();
+
+if (!defined('DOKU_INC')) {
+    die();
+}
 
 require_once __DIR__ . '/i18n-config.php';
 require_once __DIR__ . '/video-frames.php';
@@ -29,15 +32,21 @@ const RESKIN_COMBO_HOOK_SEQUENCE = 1000; // combo registers at the default 0
 /** Whether combo may run for this page or route; plain inputs so tests need no request. */
 function reskin_combo_scope_matches(string $id, string $drive = '', string $call = '', bool $themeCss = false): bool
 {
-    return preg_match(RESKIN_COMBO_PAGE_PATTERN, $id) === 1 || str_starts_with($drive, 'combo') || str_starts_with($call, 'combo') || $themeCss;
+    return preg_match(RESKIN_COMBO_PAGE_PATTERN, $id) === 1 ||
+        str_starts_with($drive, 'combo') ||
+        str_starts_with($call, 'combo') ||
+        $themeCss;
 }
 
 /** Whether combo renders the Bootstrap 5 style: shown current revisions of localized pages only. */
 function reskin_combo_style_matches(string $id, string $style, mixed $do, bool $historical): bool
 {
     $lang = explode(':', $id, 2)[0];
-    return $style === 'bootstrap5' && in_array($do, ['', 'show'], true) && !$historical
-        && str_contains($id, ':') && isset(RESKIN_I18N_LANGS[$lang]);
+    return $style === 'bootstrap5' &&
+        in_array($do, ['', 'show'], true) &&
+        !$historical &&
+        str_contains($id, ':') &&
+        isset(RESKIN_I18N_LANGS[$lang]);
 }
 
 /**
@@ -61,10 +70,10 @@ function reskin_combo_style_settings(string $id): array
             'privateRailbar' => 1, // no combo admin railbar for anonymous visitors
             // Combo serves its bundled Bootstrap/Popper; anchor-js and Glide stay hard-coded CDN URLs in combo, which
             // inc/combo.php points at the reskin vendor/ copies.
-            'useCDN' => 0,
+            'useCDN' => 0
         ],
         // <html lang>, DokuWiki and combo strings follow the page language.
-        'lang' => explode(':', $id, 2)[0],
+        'lang' => explode(':', $id, 2)[0]
     ];
 }
 
@@ -72,15 +81,28 @@ function reskin_combo_style_settings(string $id): array
 function reskin_combo_request_mode(): string
 {
     static $mode = null;
-    if ($mode !== null) return $mode;
+    if ($mode !== null) {
+        return $mode;
+    }
     global $INPUT;
-    if (!$INPUT) return ''; // too early to know; not cached
+    if (!$INPUT) {
+        return '';
+    } // too early to know; not cached
     $id = getID('id', true);
-    if (reskin_combo_style_matches($id, $INPUT->str('style'), $INPUT->param('do', ''), $INPUT->has('rev') || $INPUT->has('at'))) {
+    if (
+        reskin_combo_style_matches(
+            $id,
+            $INPUT->str('style'),
+            $INPUT->param('do', ''),
+            $INPUT->has('rev') || $INPUT->has('at')
+        )
+    ) {
         return $mode = 'style';
     }
     $themeCss = str_ends_with($INPUT->server->str('SCRIPT_NAME'), '/css.php') && $INPUT->has('combo-theme-enabled');
-    return $mode = reskin_combo_scope_matches($id, $INPUT->str('drive'), $INPUT->str('call'), $themeCss) ? 'components' : '';
+    return $mode = reskin_combo_scope_matches($id, $INPUT->str('drive'), $INPUT->str('call'), $themeCss)
+        ? 'components'
+        : '';
 }
 
 /** True when the current request should run with combo enabled. */
@@ -102,7 +124,9 @@ function reskin_separate_combo_parser_cache($event): void
         $event->result = true;
         return;
     }
-    if (strpos($cache->key, '|combo') !== false) return;
+    if (strpos($cache->key, '|combo') !== false) {
+        return;
+    }
     $cache->key .= '|combo';
     $cache->cache = getCacheName($cache->key, $cache->ext);
 }
@@ -115,21 +139,61 @@ class action_plugin_reskincombo extends \dokuwiki\Extension\ActionPlugin
 {
     public function getInfo()
     {
-        return ['base' => 'reskincombo', 'name' => 'reskin combo guard', 'desc' => 'Separate parser cache, local libraries and video titles for combo requests (lib/tpl/reskin/inc/plugin-controller.php)'];
+        return [
+            'base' => 'reskincombo',
+            'name' => 'reskin combo guard',
+            'desc' =>
+                'Separate parser cache, local libraries and video titles for combo requests (lib/tpl/reskin/inc/plugin-controller.php)'
+        ];
     }
 
     public function register(\dokuwiki\Extension\EventHandler $controller)
     {
-        $controller->register_hook('PARSER_CACHE_USE', 'BEFORE', null, 'reskin_separate_combo_parser_cache', null, -RESKIN_COMBO_HOOK_SEQUENCE);
+        $controller->register_hook(
+            'PARSER_CACHE_USE',
+            'BEFORE',
+            null,
+            'reskin_separate_combo_parser_cache',
+            null,
+            -RESKIN_COMBO_HOOK_SEQUENCE
+        );
         // Combo renders the Bootstrap 5 style without main.php; name its video frames when the page is rendered.
         $controller->register_hook('RENDERER_CONTENT_POSTPROCESS', 'AFTER', null, 'reskin_title_video_frames_event');
         // Local anchor-js and Glide on every combo request; after combo's own handlers (sequence 0).
-        $controller->register_hook('TPL_METAHEADER_OUTPUT', 'BEFORE', null, 'reskin_combo_local_head_libraries', null, RESKIN_COMBO_HOOK_SEQUENCE);
+        $controller->register_hook(
+            'TPL_METAHEADER_OUTPUT',
+            'BEFORE',
+            null,
+            'reskin_combo_local_head_libraries',
+            null,
+            RESKIN_COMBO_HOOK_SEQUENCE
+        );
         // css.php of the Bootstrap 5 style: combo drops template styles; keep the style.ini palette.
-        $controller->register_hook('CSS_STYLES_INCLUDED', 'BEFORE', null, 'reskin_combo_keep_palette', null, RESKIN_COMBO_HOOK_SEQUENCE);
-        $controller->register_hook('RENDERER_CONTENT_POSTPROCESS', 'AFTER', null, 'reskin_combo_local_content_libraries', null, RESKIN_COMBO_HOOK_SEQUENCE);
+        $controller->register_hook(
+            'CSS_STYLES_INCLUDED',
+            'BEFORE',
+            null,
+            'reskin_combo_keep_palette',
+            null,
+            RESKIN_COMBO_HOOK_SEQUENCE
+        );
+        $controller->register_hook(
+            'RENDERER_CONTENT_POSTPROCESS',
+            'AFTER',
+            null,
+            'reskin_combo_local_content_libraries',
+            null,
+            RESKIN_COMBO_HOOK_SEQUENCE
+        );
         if (reskin_combo_request_mode() === 'style') {
-            $controller->register_hook('RENDERER_CONTENT_POSTPROCESS', 'AFTER', null, 'reskin_combo_style_home_heading', null, RESKIN_COMBO_HOOK_SEQUENCE);
+            $controller->register_hook(
+                'RENDERER_CONTENT_POSTPROCESS',
+                'AFTER',
+                null,
+                'reskin_combo_style_home_heading',
+                null,
+                RESKIN_COMBO_HOOK_SEQUENCE
+            );
         }
     }
 }
@@ -142,13 +206,17 @@ class ReskinPluginController extends \dokuwiki\Extension\PluginController
     {
         global $conf;
         parent::__construct();
-        if (empty($this->masterList['combo'])) return;
+        if (empty($this->masterList['combo'])) {
+            return;
+        }
         if (!reskin_combo_request_active()) {
             $this->masterList['combo'] = 0;
             return;
         }
         $this->comboActive = true;
-        if (reskin_combo_request_mode() !== 'style') return;
+        if (reskin_combo_request_mode() !== 'style') {
+            return;
+        }
         $settings = reskin_combo_style_settings(getID('id', true));
         $conf['plugin']['combo'] = array_replace($conf['plugin']['combo'] ?? [], $settings['plugin']);
         $conf['lang'] = $settings['lang'];
@@ -161,7 +229,9 @@ class ReskinPluginController extends \dokuwiki\Extension\PluginController
     public function getList($type = '', $all = false)
     {
         $list = parent::getList($type, $all);
-        if ($this->comboActive && $type === 'action') $list[] = 'reskincombo';
+        if ($this->comboActive && $type === 'action') {
+            $list[] = 'reskincombo';
+        }
         return $list;
     }
 

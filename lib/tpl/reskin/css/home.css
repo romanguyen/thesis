@@ -112,7 +112,9 @@
   text-decoration: none;
   color: var(--bs-body-color);
   border-radius: var(--bs-border-radius);
-  transition: color 0.2s ease, background-color 0.2s ease;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .reskin-update-list .reskin-update-row--undated {
@@ -666,7 +668,6 @@
 .reskin-metric-hex-label {
   line-height: 1.4;
 }
-
 
 .reskin-updates,
 .reskin-metrics,

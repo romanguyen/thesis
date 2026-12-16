@@ -1,5 +1,8 @@
 <?php
-if (!defined('DOKU_INC')) die();
+
+if (!defined('DOKU_INC')) {
+    die();
+}
 
 // Loads the template's function files; nothing runs here.
 require_once __DIR__ . '/i18n-config.php';

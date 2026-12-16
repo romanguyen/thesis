@@ -1,5 +1,8 @@
 <?php
-if (!defined('DOKU_INC')) die();
+
+if (!defined('DOKU_INC')) {
+    die();
+}
 
 /**
  * @return array<string, array<string, string>>
@@ -56,15 +59,17 @@ function reskin_i18n_messages(): array
             'breadcrumb' => 'Drobečková navigace',
             'footer_tagline' => 'Národní gridová infrastruktura provozovaná CESNETem pro českou akademickou komunitu.',
             'analytics_consent_title' => 'Smíme měřit návštěvnost?',
-            'analytics_consent_text' => 'Zaznamenáme zobrazené stránky, odchozí odkazy a stažené soubory (jen doménu). Měření nepoužívá cookies. Volbu můžete změnit v patičce.',
+            'analytics_consent_text' =>
+                'Zaznamenáme zobrazené stránky, odchozí odkazy a stažené soubory (jen doménu). Měření nepoužívá cookies. Volbu můžete změnit v patičce.',
             'analytics_consent_allow' => 'Povolit',
             'analytics_consent_decline' => 'Odmítnout',
             'analytics_settings' => 'Nastavení měření návštěvnosti',
             'table_date' => 'Datum',
             'missing_title' => 'Stránka nenalezena',
-            'missing_text' => 'Požadovaná stránka neexistuje nebo byla přesunuta. Zkuste vyhledávání nebo pokračujte na úvodní stránku.',
+            'missing_text' =>
+                'Požadovaná stránka neexistuje nebo byla přesunuta. Zkuste vyhledávání nebo pokračujte na úvodní stránku.',
             'missing_home' => 'Přejít na úvodní stránku',
-            'table_title' => 'Název',
+            'table_title' => 'Název'
         ],
         'en' => [
             'skip_to_content' => 'Skip to content',
@@ -115,16 +120,18 @@ function reskin_i18n_messages(): array
             'breadcrumb' => 'Breadcrumb',
             'footer_tagline' => 'National Grid Infrastructure operated by CESNET for the Czech academic community.',
             'analytics_consent_title' => 'May we measure visits?',
-            'analytics_consent_text' => 'We record page views, outbound links and downloads (domain only). Measurement uses no cookies. You can change your choice in the footer.',
+            'analytics_consent_text' =>
+                'We record page views, outbound links and downloads (domain only). Measurement uses no cookies. You can change your choice in the footer.',
             'analytics_consent_allow' => 'Allow',
             'analytics_consent_decline' => 'Decline',
             'analytics_settings' => 'Analytics settings',
             'table_date' => 'Date',
             'missing_title' => 'Page not found',
-            'missing_text' => 'The requested page does not exist or has moved. Try searching, or continue to the home page.',
+            'missing_text' =>
+                'The requested page does not exist or has moved. Try searching, or continue to the home page.',
             'missing_home' => 'Go to the home page',
-            'table_title' => 'Title',
-        ],
+            'table_title' => 'Title'
+        ]
     ];
 }
 
@@ -137,7 +144,9 @@ function reskin_i18n_messages(): array
 function reskin_i18n_t(string $key, array $vars = [], ?string $lang = null): string
 {
     $lang = $lang ?: reskin_i18n_current_lang();
-    if (!isset(RESKIN_I18N_LANGS[$lang])) $lang = RESKIN_I18N_FALLBACK_LANG;
+    if (!isset(RESKIN_I18N_LANGS[$lang])) {
+        $lang = RESKIN_I18N_FALLBACK_LANG;
+    }
 
     $messages = reskin_i18n_messages();
 

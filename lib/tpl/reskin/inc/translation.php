@@ -1,5 +1,8 @@
 <?php
-if (!defined('DOKU_INC')) die();
+
+if (!defined('DOKU_INC')) {
+    die();
+}
 
 /**
  * Translation plugin (`translation`, lib/plugins/translation) bridge. The template owns language routing, the
@@ -17,18 +20,35 @@ function reskin_register_translation_guards(): void
 {
     global $EVENT_HANDLER;
     static $done = false;
-    if ($done || !$EVENT_HANDLER || plugin_isdisabled('translation')) return;
+    if ($done || !$EVENT_HANDLER || plugin_isdisabled('translation')) {
+        return;
+    }
     $done = true;
-    $EVENT_HANDLER->register_hook('TPL_METAHEADER_OUTPUT', 'BEFORE', null, 'reskin_drop_translation_alternates', null, RESKIN_TRANSLATION_HOOK_SEQUENCE);
+    $EVENT_HANDLER->register_hook(
+        'TPL_METAHEADER_OUTPUT',
+        'BEFORE',
+        null,
+        'reskin_drop_translation_alternates',
+        null,
+        RESKIN_TRANSLATION_HOOK_SEQUENCE
+    );
 }
 
 /** head.php prints the hreflang alternates from the template's availability rules; drop the plugin's copies. */
 function reskin_drop_translation_alternates($event): void
 {
-    if (!is_array($event->data['link'] ?? null)) return;
-    $event->data['link'] = array_values(array_filter($event->data['link'], static function ($link): bool {
-        return !(is_array($link) && strtolower((string) ($link['rel'] ?? '')) === 'alternate' && isset($link['hreflang']));
-    }));
+    if (!is_array($event->data['link'] ?? null)) {
+        return;
+    }
+    $event->data['link'] = array_values(
+        array_filter($event->data['link'], static function ($link): bool {
+            return !(
+                is_array($link) &&
+                strtolower((string) ($link['rel'] ?? '')) === 'alternate' &&
+                isset($link['hreflang'])
+            );
+        })
+    );
 }
 
 /**
@@ -39,10 +59,16 @@ function reskin_drop_translation_alternates($event): void
 function reskin_translation_outdated_notice(array $request): string
 {
     global $INPUT;
-    if ($request['action'] !== 'show' || !empty($request['historical'])) return '';
-    if ($INPUT->server->str('REMOTE_USER') === '' || auth_quickaclcheck($request['id']) < AUTH_EDIT) return '';
+    if ($request['action'] !== 'show' || !empty($request['historical'])) {
+        return '';
+    }
+    if ($INPUT->server->str('REMOTE_USER') === '' || auth_quickaclcheck($request['id']) < AUTH_EDIT) {
+        return '';
+    }
     $helper = plugin_load('helper', 'translation');
-    if (!$helper) return '';
+    if (!$helper) {
+        return '';
+    }
     ob_start();
     $helper->checkage();
     return (string) ob_get_clean();

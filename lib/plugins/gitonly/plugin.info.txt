@@ -1,7 +1,6 @@
 base   gitonly
 author Duong Nguyen Hoang
-email  romanguyen110@gmail.com
+email  550550@mail.muni.cz
 date   2026-12-03
 name   Git-only content
 desc   Refuses page saves and media uploads and deletions; pages and media change only through the Git content repository.
-url    https://github.com/romanguyen/thesis

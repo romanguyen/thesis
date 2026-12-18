@@ -23,10 +23,11 @@ $reskinVariant = $reskinContext['variant'];
 $reskinLayout = reskin_variant_frame($reskinVariant);
 $reskinStyle = $reskinLayout === 'metacentrum' ? 'metacentrum' : 'cesnet';
 $reskinDesign = $reskinStyle === 'metacentrum';
+// MetaCentrum uses the design-* partials, the other styles the plain ones.
+$reskinPartial = $reskinDesign ? 'design-' : '';
 if (!$reskinDesign) reskin_register_form_classes();
 $showSidebarAside = $reskinContext['show']['sidebar_aside'];
 $showTopNavigation = $reskinContext['show']['top_navigation'];
-$showSidebarMobileTrigger = $reskinContext['show']['sidebar_mobile_trigger'];
 $showSidebarOffcanvas = $reskinContext['show']['sidebar_offcanvas'];
 $isStart = $reskinContext['show']['start'];
 $showHeroSection = $reskinContext['show']['hero'];
@@ -45,10 +46,13 @@ $reskinPageIdClass = $reskinContext['page_class'];
 <html lang="<?php echo hsc($reskinCurrentLang); ?>" dir="<?php echo hsc($lang['direction']); ?>" class="no-js">
 <?php require __DIR__ . '/head.php'; ?>
 
-<body class="reskin-body<?php if ($reskinDesign) echo ' cds--white'; ?>" data-reskin-layout="<?php echo hsc($reskinLayout); ?>" data-reskin-style="<?php echo hsc($reskinStyle); ?>">
+<body
+    class="reskin-body<?php if ($reskinDesign) echo ' cds--white'; ?>"
+    data-reskin-layout="<?php echo hsc($reskinLayout); ?>"
+    data-reskin-style="<?php echo hsc($reskinStyle); ?>">
     <div
         id="dokuwiki__site"
-        class="reskin-site <?php echo tpl_classes(); ?> <?php echo hsc($reskinPageIdClass); ?> <?php echo $showSidebarAside ? 'has-sidebar' : ''; ?> <?php echo hsc('reskin-layout-' . $reskinLayout); ?> <?php echo hsc('reskin-style-' . $reskinStyle); ?>"
+        class="reskin-site <?php echo tpl_classes(); ?> <?php echo hsc($reskinPageIdClass); ?> <?php echo hsc('reskin-layout-' . $reskinLayout); ?> <?php echo hsc('reskin-style-' . $reskinStyle); ?>"
         <?php if ($isHardwarePage) : ?>data-hw-catalog-url="<?php echo hsc($reskinHardwareCatalogUrl); ?>"<?php endif; ?>
     >
         <div class="reskin-header-shell" data-header-shell>
@@ -58,11 +62,14 @@ $reskinPageIdClass = $reskinContext['page_class'];
             <?php require __DIR__ . '/topnav.php'; ?>
         <?php endif; ?>
 
-        <main id="reskin-main" class="reskin-main" tabindex="-1"><?php if ($reskinDesign) echo '<div class="mc-page-container">'; ?>
+        <main
+            id="reskin-main"
+            class="reskin-main"
+            tabindex="-1"><?php if ($reskinDesign) echo '<div class="mc-page-container">'; ?>
 
             <?php if ($showHeroSection) : ?>
                 <?php
-                $reskinHeroHtml = (string) reskin_i18n_include_page('hero', false, true);
+                $reskinHeroHtml = (string) reskin_i18n_include_page('hero');
                 $reskinHeroModel = [
                     'content_html' => $reskinHeroHtml,
                     'image_url' => tpl_basedir() . 'img/hero-infrastructure.jpg', // local copy, source in img/README.md
@@ -70,7 +77,7 @@ $reskinPageIdClass = $reskinContext['page_class'];
                     'image_alt' => reskin_i18n_t('hero_image_alt'),
                 ];
                 // Left keeps its sidebar menu on the first screen, so its hero sits beside it (below).
-                if ($reskinLayout !== 'left') reskin_render_partial($reskinDesign ? 'design-hero' : 'hero', $reskinHeroModel); ?>
+                if ($reskinLayout !== 'left') reskin_render_partial($reskinPartial . 'hero', $reskinHeroModel); ?>
             <?php endif; ?>
 
             <?php if ($showUpdatesSection || $showUpdatesInline) : ?>
@@ -83,13 +90,13 @@ $reskinPageIdClass = $reskinContext['page_class'];
             <?php endif; ?>
             <?php // Main entry points come before News and Outages, so that they are on the first screen. ?>
             <?php if ($showMetricsSection) : ?>
-                <?php reskin_render_partial($reskinDesign ? 'design-metrics' : 'metrics', $reskinHomeModels['metrics']); ?>
+                <?php reskin_render_partial($reskinPartial . 'metrics', $reskinHomeModels['metrics']); ?>
             <?php endif; ?>
             <?php if ($showUpdatesSection) : ?>
-                <?php reskin_render_partial($reskinDesign ? 'design-updates' : 'updates', $reskinUpdatesModel); ?>
+                <?php reskin_render_partial($reskinPartial . 'updates', $reskinUpdatesModel); ?>
             <?php endif; ?>
             <?php if ($showStoriesSection) : ?>
-                <?php reskin_render_partial($reskinDesign ? 'design-stories' : 'stories', $reskinHomeModels['stories'], ['track_id' => 'reskinStoryTrack']); ?>
+                <?php reskin_render_partial($reskinPartial . 'stories', $reskinHomeModels['stories'], ['track_id' => 'reskinStoryTrack']); ?>
             <?php endif; ?>
 
             <div class="<?php if (!$reskinDesign) echo 'container-xl '; ?>reskin-content">
@@ -106,18 +113,18 @@ $reskinPageIdClass = $reskinContext['page_class'];
                     <div class="<?php echo $showSidebarAside ? 'col-12 col-lg-9' : 'col-12'; ?>">
                         <?php if ($showHeroSection && $reskinLayout === 'left') reskin_render_partial('hero', $reskinHeroModel, ['inline' => true]); ?>
                         <?php if ($showMetricsInline) : ?>
-                            <?php reskin_render_partial($reskinDesign ? 'design-metrics' : 'metrics', $reskinHomeModels['metrics'], ['inline' => true]); ?>
+                            <?php reskin_render_partial($reskinPartial . 'metrics', $reskinHomeModels['metrics'], ['inline' => true]); ?>
                         <?php endif; ?>
 
                         <?php if ($showUpdatesInline) : ?>
-                            <?php reskin_render_partial($reskinDesign ? 'design-updates' : 'updates', $reskinUpdatesModel, [
+                            <?php reskin_render_partial($reskinPartial . 'updates', $reskinUpdatesModel, [
                                 'inline' => true,
                                 'stacked' => $reskinLayout === 'left',
                             ]); ?>
                         <?php endif; ?>
 
                         <?php if ($showStoriesInline) : ?>
-                            <?php reskin_render_partial($reskinDesign ? 'design-stories' : 'stories', $reskinHomeModels['stories'], [
+                            <?php reskin_render_partial($reskinPartial . 'stories', $reskinHomeModels['stories'], [
                                 'inline' => true,
                                 'track_id' => 'reskinStoryTrackInline',
                             ]); ?>
@@ -129,7 +136,10 @@ $reskinPageIdClass = $reskinContext['page_class'];
                         <?php if ($reskinFallbackNotice && $reskinDesign) : ?>
                             <?php reskin_render_partial('design-alert', ['title' => $reskinFallbackNotice['text'], 'lang' => $reskinFallbackNotice['lang']]); ?>
                         <?php elseif ($reskinFallbackNotice) : ?>
-                            <div class="alert alert-warning reskin-i18n-fallback" role="status" lang="<?php echo hsc($reskinFallbackNotice['lang']); ?>">
+                            <div
+                                class="alert alert-warning reskin-i18n-fallback"
+                                role="status"
+                                lang="<?php echo hsc($reskinFallbackNotice['lang']); ?>">
                                 <?php echo hsc($reskinFallbackNotice['text']); ?>
                             </div>
                         <?php endif; ?>
@@ -138,7 +148,7 @@ $reskinPageIdClass = $reskinContext['page_class'];
                         ob_start();
                         tpl_content($ACT !== 'show');
                         $reskinContentHtml = (string) ob_get_clean();
-                        if ($ACT === 'show' && empty($INFO['exists']) && $INPUT->server->str('REMOTE_USER') === '') {
+                        if (reskin_shows_missing_page()) {
                             $reskinContentHtml = reskin_missing_page_html(); // native text asks visitors to create the page
                         }
                         $reskinTocHtml = '';
@@ -162,7 +172,9 @@ $reskinPageIdClass = $reskinContext['page_class'];
                         ?>
                         <div class="reskin-article-layout<?php echo $reskinTocHtml !== '' ? ' has-toc' : ''; ?>">
                             <?php if ($reskinTocHtml !== '') : ?>
-                                <aside class="reskin-page-toc" aria-label="<?php echo hsc(reskin_i18n_t('page_toc')); ?>">
+                                <aside
+                                    class="reskin-page-toc"
+                                    aria-label="<?php echo hsc(reskin_i18n_t('page_toc')); ?>">
                                     <?php echo $reskinTocHtml; ?>
                                 </aside>
                             <?php endif; ?>
@@ -184,7 +196,9 @@ $reskinPageIdClass = $reskinContext['page_class'];
                                     <?php echo reskin_page_info_html($reskinCurrentLang); ?>
                                 </div>
 
-                                <nav class="reskin-pagetools" aria-label="<?php echo hsc(reskin_i18n_t('page_tools')); ?>">
+                                <nav
+                                    class="reskin-pagetools"
+                                    aria-label="<?php echo hsc(reskin_i18n_t('page_tools')); ?>">
                                     <ul class="list-inline mb-0">
                                         <?php echo reskin_page_tools_html(); ?>
                                     </ul>
@@ -204,10 +218,18 @@ $reskinPageIdClass = $reskinContext['page_class'];
     <div id="screen__mode" class="no"></div>
 
     <?php if ($showSidebarOffcanvas) : ?>
-        <div class="offcanvas offcanvas-start reskin-offcanvas<?php echo ' reskin-offcanvas--' . ($reskinLayout === 'left' ? 'top' : $reskinLayout) . '-cesnet'; ?>" tabindex="-1" id="reskinSidebar" aria-labelledby="reskinSidebarLabel">
+        <div
+            class="offcanvas offcanvas-start reskin-offcanvas reskin-offcanvas--top-cesnet"
+            tabindex="-1"
+            id="reskinSidebar"
+            aria-labelledby="reskinSidebarLabel">
             <div class="offcanvas-header">
                 <h5 class="offcanvas-title" id="reskinSidebarLabel"><?php echo hsc(reskin_i18n_t('navigation')); ?></h5>
-                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="<?php echo hsc(reskin_i18n_t('close')); ?>"></button>
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="offcanvas"
+                    aria-label="<?php echo hsc(reskin_i18n_t('close')); ?>"></button>
             </div>
             <div class="offcanvas-body">
                 <?php // Language, theme and preferences first, so the language switch is reachable without scrolling. ?>

@@ -11,7 +11,9 @@ if (!defined('DOKU_INC')) die();
             <?php endif; ?>
             <p><a href="https://pki.cesnet.cz">CESNET PKI</a> · <a href="https://www.egi.eu">EGI.eu</a></p>
             <?php if ($model['analytics_settings'] !== '') : ?>
-                <p data-analytics-consent-slot hidden><button type="button" class="reskin-consent-open" data-analytics-consent-open><?php echo hsc($model['analytics_settings']); ?></button></p>
+                <p
+                    data-analytics-consent-slot
+                    hidden><button type="button" class="reskin-consent-open" data-analytics-consent-open><?php echo hsc($model['analytics_settings']); ?></button></p>
             <?php endif; ?>
         </div>
         <div class="reskin-design-footer-fallback" aria-label="MetaCentrum, CESNET, e-INFRA CZ">

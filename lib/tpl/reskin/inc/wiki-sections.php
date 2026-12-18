@@ -1,5 +1,8 @@
 <?php
-if (!defined('DOKU_INC')) die();
+
+if (!defined('DOKU_INC')) {
+    die();
+}
 
 /**
  * Split wiki source into sections at headings, keeping byte boundaries of the source.
@@ -10,12 +13,16 @@ if (!defined('DOKU_INC')) die();
  */
 function reskin_wiki_sections(string $source, bool $skipEmptyTitles = false): array
 {
-    if (!preg_match_all('/^(={2,6})\s*(.+?)\s*\1\s*$/mu', $source, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) return [];
+    if (!preg_match_all('/^(={2,6})\s*(.+?)\s*\1\s*$/mu', $source, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
+        return [];
+    }
     $anchors = [];
     $sections = [];
     foreach ($matches as $index => $match) {
         $title = trim((string) $match[2][0]);
-        if ($skipEmptyTitles && $title === '') continue;
+        if ($skipEmptyTitles && $title === '') {
+            continue;
+        }
         $start = $match[0][1] + strlen($match[0][0]);
         $end = $matches[$index + 1][0][1] ?? strlen($source);
         $sections[] = [
@@ -23,25 +30,25 @@ function reskin_wiki_sections(string $source, bool $skipEmptyTitles = false): ar
             'level' => 7 - strlen($match[1][0]),
             'title' => $title,
             'anchor' => sectionID($title, $anchors),
-            'body' => substr($source, $start, $end - $start),
+            'body' => substr($source, $start, $end - $start)
         ];
     }
     return $sections;
 }
 
 /**
- * File/ACL boundary with request-local reuse of parsed data, never persistent content caching.
- * Recheck permissions before lookup. Source hashes prevent stale data if a page changes in-process.
+ * Sections of a page that the current user may read.
  *
  * @return array<int,array{index:int,level:int,title:string,anchor:string,body:string}>
  */
 function reskin_read_wiki_sections(string $pageId, bool $trimSource = false, bool $skipEmptyTitles = false): array
 {
-    if ((!page_exists($pageId) || auth_quickaclcheck($pageId) < AUTH_READ)) return [];
+    if (!page_exists($pageId) || auth_quickaclcheck($pageId) < AUTH_READ) {
+        return [];
+    }
     $source = (string) rawWiki($pageId);
-    if ($trimSource) $source = trim($source);
-    static $cache = [];
-    $key = $pageId . '|' . (int) $trimSource . '|' . (int) $skipEmptyTitles . '|' . sha1($source);
-    if (!isset($cache[$key])) $cache[$key] = reskin_wiki_sections($source, $skipEmptyTitles);
-    return $cache[$key];
+    if ($trimSource) {
+        $source = trim($source);
+    }
+    return reskin_wiki_sections($source, $skipEmptyTitles);
 }

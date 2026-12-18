@@ -9,7 +9,10 @@ $ghost = 'mc-btn cds--btn cds--btn--sm cds--layout--size-sm cds--btn--ghost';
     <div class="mc-card__header">
         <h2 class="mc-card__title"><a class="reskin-news-heading-link cds--link" href="<?php echo hsc($article['url']); ?>"><?php echo hsc($article['title']); ?></a></h2>
         <div class="mc-card__actions">
-            <a class="<?php echo $ghost; ?>" href="<?php echo hsc($article['url']); ?>" aria-label="<?php echo hsc($model['labels']['read'] . ': ' . $article['title']); ?>"><?php echo hsc($model['labels']['read']); ?></a>
+            <a
+                class="<?php echo $ghost; ?>"
+                href="<?php echo hsc($article['url']); ?>"
+                aria-label="<?php echo hsc($model['labels']['read'] . ': ' . $article['title']); ?>"><?php echo hsc($model['labels']['read']); ?></a>
         </div>
     </div>
     <?php if ($article['date'] !== '' || $author !== '') : ?>

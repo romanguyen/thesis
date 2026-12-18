@@ -1,4 +1,4 @@
-/* Left layout: look comes from top.css; only the sidebar placement differs. */
+/* Left layout: look comes from components.css/home.css, shared with Top; only the sidebar placement differs. */
 /* The desktop panel exists only in the left layout; tree behavior stays shared. */
 .reskin-sidebar {
   background: var(--bs-tertiary-bg);
@@ -12,8 +12,8 @@
 /* The sidebar scrolls on its own, so the page's scroll padding for the open analytics prompt (components.css) does
    not reach it: end its scroll area above the prompt instead (0px when the prompt is closed). */
 .reskin-sidebar.sticky-top {
-  top: calc(var(--sticky-header-height, 9rem) + 1rem);
-  max-height: calc(100dvh - var(--sticky-header-height, 9rem) - 2rem - var(--analytics-consent-block-size, 0px));
+  top: calc(var(--sticky-header-height) + 1rem);
+  max-height: calc(100dvh - var(--sticky-header-height) - 2rem - var(--analytics-consent-block-size, 0px));
 }
 
 .reskin-layout-left .reskin-page th {
@@ -33,7 +33,7 @@
   }
 }
 
-/* Inline home sections sit beside the sidebar, so top.css's full-width 3rem band padding would push them below it. */
+/* Inline home sections sit beside the sidebar, so home.css's full-width 3rem band padding would push them below it. */
 .reskin-layout-left .reskin-updates--inline {
   padding: 0.25rem 0 0.4rem;
 }

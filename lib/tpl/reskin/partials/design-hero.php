@@ -13,7 +13,10 @@ preg_match('~^\s*(<h1\b[^>]*>.*?</h1>)?(.*)$~su', $model['content_html'], $parts
             </header>
         </div>
         <div class="col-12 col-lg-5">
-            <img class="reskin-hero-image" src="<?php echo hsc($model['image_url']); ?>" alt="<?php echo hsc($model['image_alt']); ?>">
+            <img
+                class="reskin-hero-image"
+                src="<?php echo hsc($model['image_url']); ?>"
+                alt="<?php echo hsc($model['image_alt']); ?>">
         </div>
     </div>
 </section>

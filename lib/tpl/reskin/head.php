@@ -26,7 +26,10 @@ $reskinLangTargets = $reskinContext['language_targets'];
             <link rel="alternate" hreflang="<?php echo hsc($code); ?>" href="<?php echo hsc($target['url_abs']); ?>" />
         <?php endif; ?>
     <?php endforeach; ?>
-    <link rel="alternate" hreflang="x-default" href="<?php echo hsc(reskin_i18n_link('start', [], true, RESKIN_I18N_PRIMARY_LANG)); ?>" />
+    <link
+        rel="alternate"
+        hreflang="x-default"
+        href="<?php echo hsc(reskin_i18n_link('start', [], true, RESKIN_I18N_PRIMARY_LANG)); ?>"/>
 
     <?php foreach (reskin_stylesheet_assets($reskinContext['variant']) as $reskinAsset) : ?>
         <link rel="stylesheet" href="<?php echo hsc($reskinAsset['url']); ?>"
@@ -36,7 +39,10 @@ $reskinLangTargets = $reskinContext['language_targets'];
     <?php endforeach; ?>
     <?php if ($reskinContext['variant']['style'] === 'metacentrum') : ?>
         <?php // Paint the sidebar shell first instead of the native fallback; a failed load only unblocks rendering. ?>
-        <script type="module" blocking="render" src="<?php echo hsc(reskin_local_asset('vendor/metacentrum/mc-elements.js')['url']); ?>"></script>
+        <script
+            type="module"
+            blocking="render"
+            src="<?php echo hsc(reskin_local_asset('vendor/metacentrum/mc-elements.js')['url']); ?>"></script>
     <?php endif; ?>
     <?php if ($reskinContext['analytics']) : ?>
         <script defer src="<?php echo hsc(reskin_local_asset('js/analytics.js')['url']); ?>"></script>

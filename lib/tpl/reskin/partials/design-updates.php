@@ -3,7 +3,9 @@ if (!defined('DOKU_INC')) die();
 /** @var array{label:string,cards:array<int,array>} $model Prepared update-card models; see reskin_home_updates_model(). */
 /** @var array{inline?:bool} $options */
 ?>
-<section class="reskin-updates reskin-section<?php echo empty($options['inline']) ? '' : ' reskin-updates--inline'; ?>" aria-label="<?php echo hsc($model['label']); ?>">
+<section
+    class="reskin-updates reskin-section<?php echo empty($options['inline']) ? '' : ' reskin-updates--inline'; ?>"
+    aria-label="<?php echo hsc($model['label']); ?>">
     <div class="row g-4">
         <?php foreach ($model['cards'] as $card) : ?>
             <div class="col-12 col-xxl-6">
@@ -17,7 +19,9 @@ if (!defined('DOKU_INC')) die();
                             <div class="cds--data-table-container"><div class="cds--data-table-content">
                                 <table class="cds--data-table cds--data-table--md">
                                     <thead><tr>
-                                        <th scope="col" class="reskin-update-date"><div class="cds--table-header-label"><?php echo hsc(reskin_i18n_t('table_date')); ?></div></th>
+                                        <th
+                                            scope="col"
+                                            class="reskin-update-date"><div class="cds--table-header-label"><?php echo hsc(reskin_i18n_t('table_date')); ?></div></th>
                                         <th scope="col"><div class="cds--table-header-label"><?php echo hsc(reskin_i18n_t('table_title')); ?></div></th>
                                     </tr></thead>
                                     <tbody>

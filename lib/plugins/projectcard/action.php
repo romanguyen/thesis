@@ -20,7 +20,9 @@ class action_plugin_projectcard extends ActionPlugin
     {
         global $conf;
         $cache = $event->data;
-        if ($cache->mode !== 'xhtml') return;
+        if ($cache->mode !== 'xhtml') {
+            return;
+        }
         $cache->key .= '|lang=' . $conf['lang'];
         $cache->cache = getCacheName($cache->key, $cache->ext);
     }

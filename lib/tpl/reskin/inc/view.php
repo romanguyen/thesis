@@ -1,8 +1,11 @@
 <?php
-if (!defined('DOKU_INC')) die();
+
+if (!defined('DOKU_INC')) {
+    die();
+}
 
 /**
- * Render a project-owned partial in a scope containing only its explicit inputs.
+ * Renders a template partial; the partial sees only the variables passed to it.
  *
  * @param string $name Literal partial name, never request input
  * @param array<string,mixed> $model Shape documented in the selected partial
@@ -22,57 +25,83 @@ function reskin_render_partial(string $name, array $model, array $options = []):
  * @param array $paging Archive paging from reskin_news_paging(), otherwise []
  * @return array{content_html:string,entries:array,design:bool,labels:array<string,string>,paging:array}
  */
-function reskin_page_content_model(string $pageId, string $contentHtml, array $entries, ?array $variant = null, bool $heroTitle = false, array $paging = []): array
-{
+function reskin_page_content_model(
+    string $pageId,
+    string $contentHtml,
+    array $entries,
+    ?array $variant = null,
+    bool $heroTitle = false,
+    array $paging = []
+): array {
     global $ACT;
     $variant = $variant ?? reskin_variant_context();
     $design = $variant['style'] === 'metacentrum' && $ACT === 'show';
     if ($variant['style'] === 'metacentrum' && $ACT === 'search') {
         // EmptyState replaces the frame of the native "nothing found" message, not its text.
-        $contentHtml = preg_replace_callback('~<div class="nothing">([^<]*)</div>~u', static function (array $match): string {
-            ob_start();
-            reskin_render_partial('design-empty-state', ['title' => html_entity_decode($match[1], ENT_QUOTES | ENT_HTML5, 'UTF-8')]);
-            return (string) ob_get_clean();
-        }, $contentHtml) ?? $contentHtml;
+        $contentHtml =
+            preg_replace_callback(
+                '~<div class="nothing">([^<]*)</div>~u',
+                static function (array $match): string {
+                    ob_start();
+                    reskin_render_partial('design-empty-state', [
+                        'title' => html_entity_decode($match[1], ENT_QUOTES | ENT_HTML5, 'UTF-8')
+                    ]);
+                    return (string) ob_get_clean();
+                },
+                $contentHtml
+            ) ?? $contentHtml;
     }
     if ($design && in_array($pageId, ['cs:' . RESKIN_PAGE_OUTAGES, 'en:' . RESKIN_PAGE_OUTAGES], true)) {
         // One Card per notice: each H2 section stays a run of native siblings, as section editing expects.
         $sections = preg_split('~(?=<h2\b)~u', $contentHtml) ?: [$contentHtml];
         $contentHtml = array_shift($sections);
-        foreach ($sections as $section) $contentHtml .= '<section class="mc-card reskin-notice">' . $section . '</section>';
+        foreach ($sections as $section) {
+            $contentHtml .= '<section class="mc-card reskin-notice">' . $section . '</section>';
+        }
     }
     if ($design && $heroTitle) {
         $contentHtml = preg_replace('~<h1\b([^>]*)>(.*?)</h1>~su', '<h2$1>$2</h2>', $contentHtml, 1) ?? $contentHtml;
     } elseif ($design) {
         // Wrap the native heading in place: retain its ID, inline markup and section-edit boundaries.
-        $contentHtml = preg_replace_callback('~<h1\b[^>]*>.*?</h1>~su', static function (array $match) use ($pageId, $variant): string {
-            $title = trim(html_entity_decode(strip_tags($match[0]), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
-            return reskin_page_header_html($match[0], reskin_page_breadcrumbs($pageId, $title, $variant));
-        }, $contentHtml, 1) ?? $contentHtml;
+        $contentHtml =
+            preg_replace_callback(
+                '~<h1\b[^>]*>.*?</h1>~su',
+                static function (array $match) use ($pageId, $variant): string {
+                    $title = trim(html_entity_decode(strip_tags($match[0]), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+                    return reskin_page_header_html($match[0], reskin_page_breadcrumbs($pageId, $title, $variant));
+                },
+                $contentHtml,
+                1
+            ) ?? $contentHtml;
     }
     return [
         'content_html' => $contentHtml,
         'entries' => $entries,
         'design' => $design,
-        'labels' => $entries === [] ? [] : [
-            'eyebrow' => reskin_i18n_t('updates_news_title'),
-            'read' => reskin_i18n_t('news_article_read'),
-            'paging' => reskin_i18n_t('news_paging'),
-            'newer' => reskin_i18n_t('news_newer'),
-            'older' => reskin_i18n_t('news_older'),
-        ],
-        'paging' => ($paging['total'] ?? 1) > 1 ? $paging : [],
+        'labels' =>
+            $entries === []
+                ? []
+                : [
+                    'eyebrow' => reskin_i18n_t('updates_news_title'),
+                    'read' => reskin_i18n_t('news_article_read'),
+                    'paging' => reskin_i18n_t('news_paging'),
+                    'newer' => reskin_i18n_t('news_newer'),
+                    'older' => reskin_i18n_t('news_older')
+                ],
+        'paging' => ($paging['total'] ?? 1) > 1 ? $paging : []
     ];
 }
 
 /**
- * Native XHTML of a news card's wiki body, called by the card partials at their body slot. The archive's own TOC and
+ * Native XHTML of a news card's wiki body; reskin_news_excerpt_html() keeps its first paragraph. The archive's own TOC and
  * section-edit buttons belong to `news:start`, so the article's TOC never replaces it and its edit markers are dropped.
  */
 function reskin_news_body_html(string $source): string
 {
     global $TOC;
-    if (trim($source) === '') return '';
+    if (trim($source) === '') {
+        return '';
+    }
     $toc = $TOC;
     $info = [];
     $html = (string) p_render('xhtml', p_get_instructions($source), $info);
@@ -90,7 +119,9 @@ function reskin_page_tools_html(): string
     $anonymous = $INPUT->server->str('REMOTE_USER') === '';
     $html = '';
     foreach ((new \dokuwiki\Menu\PageMenu())->getItems() as $item) {
-        if ($anonymous && in_array($item->getType(), ['revs', 'backlink', 'source'], true)) continue;
+        if ($anonymous && in_array($item->getType(), ['revs', 'backlink', 'source'], true)) {
+            continue;
+        }
         $html .= '<li class="' . hsc($item->getType()) . '">' . $item->asHtmlLink(false) . '</li>';
     }
     return $html;
@@ -103,19 +134,37 @@ function reskin_page_tools_html(): string
 function reskin_page_info_html(string $language): string
 {
     global $INFO, $INPUT, $lang;
-    if ($INPUT->server->str('REMOTE_USER') !== '') return (string) tpl_pageinfo(true);
-    if (empty($INFO['exists']) || empty($INFO['lastmod'])) return '';
+    if ($INPUT->server->str('REMOTE_USER') !== '') {
+        return (string) tpl_pageinfo(true);
+    }
+    if (empty($INFO['exists']) || empty($INFO['lastmod'])) {
+        return '';
+    }
     $time = (int) $INFO['lastmod'];
-    return hsc(trim((string) $lang['lastmod'])) . ' <time datetime="' . hsc(date('c', $time)) . '">'
-        . hsc(reskin_i18n_format_card_date(date('Y-m-d', $time), $language)) . '</time>';
+    return hsc(trim((string) $lang['lastmod'])) .
+        ' <time datetime="' .
+        hsc(date('c', $time)) .
+        '">' .
+        hsc(reskin_i18n_format_card_date(date('Y-m-d', $time), $language)) .
+        '</time>';
 }
 
 /** Not-found text that replaces DokuWiki's "create this page" text for anonymous visitors. */
 function reskin_missing_page_html(): string
 {
-    return '<h1>' . hsc(reskin_i18n_t('missing_title')) . '</h1>' . "\n"
-        . '<p>' . hsc(reskin_i18n_t('missing_text')) . '</p>' . "\n"
-        . '<p><a href="' . hsc(reskin_i18n_link('start')) . '">' . hsc(reskin_i18n_t('missing_home')) . '</a></p>';
+    return '<h1>' .
+        hsc(reskin_i18n_t('missing_title')) .
+        '</h1>' .
+        "\n" .
+        '<p>' .
+        hsc(reskin_i18n_t('missing_text')) .
+        '</p>' .
+        "\n" .
+        '<p><a href="' .
+        hsc(reskin_i18n_link('start')) .
+        '">' .
+        hsc(reskin_i18n_t('missing_home')) .
+        '</a></p>';
 }
 
 /** Search snippets come from the rendered page text instead of the raw wiki source. Call before tpl_content(). */
@@ -142,11 +191,11 @@ function reskin_news_excerpt_html(string $source): string
     return preg_match('~<p\b[^>]*>.*?</p>~su', reskin_news_body_html($source), $match) ? $match[0] : '';
 }
 
-/** Heading HTML is trusted native output or escaped template-owned news markup. */
-function reskin_page_header_html(string $headingHtml, array $breadcrumbs, string $contentHtml = ''): string
+/** Heading HTML is the trusted native H1. */
+function reskin_page_header_html(string $headingHtml, array $breadcrumbs): string
 {
     ob_start();
-    reskin_render_partial('page-header', ['heading_html' => $headingHtml, 'breadcrumbs' => $breadcrumbs, 'content_html' => $contentHtml]);
+    reskin_render_partial('page-header', ['heading_html' => $headingHtml, 'breadcrumbs' => $breadcrumbs]);
     return (string) ob_get_clean();
 }
 
@@ -154,12 +203,15 @@ function reskin_page_header_html(string $headingHtml, array $breadcrumbs, string
  * Prepare header presentation at its native include stage, reusing context language/layout targets.
  * DokuWiki auth, labels and links are read here; header.php calls tpl_searchform() itself.
  * MetaCentrum brings its own frame, so its chooser offers styles only; the other styles also offer the layout.
- * @param array{language_targets:array,variant_links:array{layouts:array<string,string>,styles:array<string,string>},variant:array{layout:string,style:string}} $context
+ * @param array{
+ *   language_targets:array,show:array<string,bool>,
+ *   variant_links:array{layouts:array<string,string>,styles:array<string,string>},variant:array{layout:string,style:string}
+ * } $context
  * @return array{
- *   brand_url:string,logo_url:string,logo_negative_url:string,navigation_header:bool,design_layout:bool,mobile_navigation:bool,labels:array<string,string>,
+ *   brand_url:string,logo_url:string,logo_negative_url:string,design_layout:bool,mobile_navigation:bool,labels:array<string,string>,
  *   languages:list<array{code:string,label:string,url:string,class:string,title:string,current:bool}>,
- *   layouts:list<array{label:string,url:string,icon:string,title:string,current:bool}>,
- *   styles:list<array{label:string,url:string,icon:string,title:string,current:bool}>,logout:array{url:string,label:string}|null,
+ *   layouts:list<array{url:string,icon:string,title:string,current:bool}>,
+ *   styles:list<array{url:string,icon:string,title:string,current:bool}>,logout:array{url:string,label:string}|null,
  *   user:array{firstName:string,lastName:string,href:string}|null,elements_url:string
  * }
  */
@@ -169,63 +221,91 @@ function reskin_header_model(array $context): array
     $languages = [];
     foreach ($context['language_targets'] as $code => $target) {
         $classes = 'reskin-lang-btn';
-        if ($target['current']) $classes .= ' is-current';
-        if (!$target['available']) $classes .= ' is-unavailable';
+        if ($target['current']) {
+            $classes .= ' is-current';
+        }
+        if (!$target['available']) {
+            $classes .= ' is-unavailable';
+        }
         $languages[] = [
             'code' => $code,
             'label' => strtoupper($code),
             'url' => $target['url'],
             'class' => $classes,
             'title' => $target['available'] ? $target['label'] : reskin_i18n_t('translation_missing'),
-            'current' => $target['current'],
+            'current' => $target['current']
         ];
     }
     $choices = ['layouts' => [], 'styles' => []];
     $groups = [
-        'layouts' => $context['variant']['style'] === 'metacentrum' ? [] : ['left' => 'bi-layout-sidebar', 'top' => 'bi-menu-button-wide'],
-        'styles' => ['cesnet' => 'bi-palette', 'metacentrum' => 'bi-border-all', 'bootstrap5' => 'bi-bootstrap'],
+        'layouts' =>
+            $context['variant']['style'] === 'metacentrum'
+                ? []
+                : ['left' => 'bi-layout-sidebar', 'top' => 'bi-menu-button-wide'],
+        'styles' => ['cesnet' => 'bi-palette', 'metacentrum' => 'bi-border-all', 'bootstrap5' => 'bi-bootstrap']
     ];
     foreach ($groups as $group => $icons) {
         $key = $group === 'layouts' ? 'layout' : 'style';
         foreach ($icons as $value => $icon) {
             $choices[$group][] = [
-                'label' => reskin_i18n_t($key . '_' . $value),
                 'url' => $context['variant_links'][$group][$value],
                 'icon' => $icon,
                 'title' => reskin_i18n_t($key . '_' . $value . '_hint'),
-                'current' => $context['variant'][$key] === $value,
+                'current' => $context['variant'][$key] === $value
             ];
         }
     }
     $labels = [];
-    foreach (['close', 'skip_to_content', 'language_switcher', 'close_search', 'open_search', 'toggle_theme', 'layout_switcher', 'preferences', 'menu', 'appearance', 'dark_theme', 'preference_language', 'preference_layout', 'preference_style'] as $key) {
+    foreach (
+        [
+            'close',
+            'skip_to_content',
+            'language_switcher',
+            'close_search',
+            'open_search',
+            'toggle_theme',
+            'layout_switcher',
+            'preferences',
+            'menu',
+            'preference_layout',
+            'preference_style'
+        ] as $key
+    ) {
         $labels[$key] = reskin_i18n_t($key);
     }
     $logout = null;
     if ($INPUT->server->str('REMOTE_USER')) {
         $logout = [
-            'url' => wl($ID, reskin_url_variant_params($context['variant'], ['do' => 'logout', 'sectok' => getSecurityToken()]), true, '&'),
-            'label' => $lang['btn_logout'] ?? 'Logout',
+            'url' => wl(
+                $ID,
+                reskin_url_variant_params($context['variant'], ['do' => 'logout', 'sectok' => getSecurityToken()]),
+                true,
+                '&'
+            ),
+            'label' => $lang['btn_logout'] ?? 'Logout'
         ];
     }
     $user = null;
     if ($logout !== null) {
         $name = trim((string) ($INFO['userinfo']['name'] ?? $INPUT->server->str('REMOTE_USER')));
-        if ($name === '') $name = $INPUT->server->str('REMOTE_USER');
+        if ($name === '') {
+            $name = $INPUT->server->str('REMOTE_USER');
+        }
         $names = preg_split('/\s+/', $name, 2);
         $user = [
             'firstName' => $names[0],
             'lastName' => $names[1] ?? '',
-            'href' => wl($ID, reskin_url_variant_params($context['variant'], ['do' => 'profile']), true, '&'),
+            'href' => wl($ID, reskin_url_variant_params($context['variant'], ['do' => 'profile']), true, '&')
         ];
     }
     return [
         'brand_url' => reskin_i18n_link('start'),
-        'logo_url' => tpl_basedir() . 'img/' . ($context['variant']['style'] === 'metacentrum'
-            ? 'reference-metacentrum-logo.svg' : 'metacentrum_RGB.svg'),
+        'logo_url' =>
+            tpl_basedir() .
+            'img/' .
+            ($context['variant']['style'] === 'metacentrum' ? 'reference-metacentrum-logo.svg' : 'metacentrum_RGB.svg'),
         // CESNET manual 3.2: two-colour negative (white name, orange tag and squares) for black/dark grounds.
         'logo_negative_url' => tpl_basedir() . 'img/metacentrum_negative.svg',
-        'navigation_header' => true,
         'design_layout' => $context['variant']['style'] === 'metacentrum',
         'mobile_navigation' => $context['show']['sidebar_offcanvas'],
         'labels' => $labels,
@@ -234,7 +314,7 @@ function reskin_header_model(array $context): array
         'styles' => $choices['styles'],
         'logout' => $logout,
         'user' => $user,
-        'elements_url' => reskin_local_asset('vendor/metacentrum/mc-elements.js')['url'],
+        'elements_url' => reskin_local_asset('vendor/metacentrum/mc-elements.js')['url']
     ];
 }
 
@@ -251,7 +331,7 @@ function reskin_analytics_consent_model(bool $design): array
             'title' => reskin_i18n_t('analytics_consent_title'),
             'text' => reskin_i18n_t('analytics_consent_text'),
             'allow' => reskin_i18n_t('analytics_consent_allow'),
-            'decline' => reskin_i18n_t('analytics_consent_decline'),
-        ],
+            'decline' => reskin_i18n_t('analytics_consent_decline')
+        ]
     ];
 }

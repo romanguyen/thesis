@@ -1,5 +1,8 @@
 <?php
-if (!defined('DOKU_INC')) die();
+
+if (!defined('DOKU_INC')) {
+    die();
+}
 
 /**
  * Accessible name for vshare video frames ({{youtube>ID?WxH|Title}}, lib/plugins/vshare at fc10b2a, unmodified):
@@ -9,11 +12,19 @@ if (!defined('DOKU_INC')) die();
  */
 function reskin_title_video_frames(string $html): string
 {
-    if (strpos($html, 'vshare') === false) return $html;
-    return preg_replace_callback('~<iframe\b([^>]*\sclass="vshare\b[^"]*"[^>]*)><h3>(.*?)</h3></iframe>~s', static function (array $m): string {
-        if (trim($m[2]) === '' || preg_match('~\stitle=~', $m[1])) return $m[0];
-        return '<iframe' . $m[1] . ' title="' . $m[2] . '"><h3>' . $m[2] . '</h3></iframe>';
-    }, $html) ?? $html;
+    if (strpos($html, 'vshare') === false) {
+        return $html;
+    }
+    return preg_replace_callback(
+        '~<iframe\b([^>]*\sclass="vshare\b[^"]*"[^>]*)><h3>(.*?)</h3></iframe>~s',
+        static function (array $m): string {
+            if (trim($m[2]) === '' || preg_match('~\stitle=~', $m[1])) {
+                return $m[0];
+            }
+            return '<iframe' . $m[1] . ' title="' . $m[2] . '"><h3>' . $m[2] . '</h3></iframe>';
+        },
+        $html
+    ) ?? $html;
 }
 
 /**

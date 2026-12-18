@@ -36,7 +36,7 @@
 /* Bootstrap compiles the dropdown highlight as its default blue. */
 .dropdown-menu {
   --bs-dropdown-link-active-bg: var(--bs-primary);
-  --bs-dropdown-link-active-color: #000;
+  --bs-dropdown-link-active-color: var(--mc-color-on-brand);
 }
 
 /* Combo's jumbotron inlines its light grey background; follow the colour mode instead. */

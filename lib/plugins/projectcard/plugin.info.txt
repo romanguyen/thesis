@@ -1,7 +1,6 @@
 base   projectcard
 author Duong Nguyen Hoang
-email  romanguyen110@gmail.com
+email  550550@mail.muni.cz
 date   2026-12-09
 name   Project Cards
 desc   Renders structured project cards while keeping project descriptions in wiki syntax
-url    https://github.com/romanguyen/thesis

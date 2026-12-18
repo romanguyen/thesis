@@ -5,7 +5,9 @@ if (!defined('DOKU_INC')) die();
 if ($model['cards'] === []) return;
 $inline = $options['inline'] ?? false;
 ?>
-<section class="reskin-metrics<?php echo $inline ? ' reskin-metrics--inline' : ''; ?>" aria-label="<?php echo hsc($model['title']); ?>">
+<section
+    class="reskin-metrics<?php echo $inline ? ' reskin-metrics--inline' : ''; ?>"
+    aria-label="<?php echo hsc($model['title']); ?>">
     <?php if (!$inline) : ?><div class="container-xl"><?php endif; ?>
     <div class="reskin-section-head d-flex justify-content-between gap-3 reskin-section-head--metrics">
         <div>
@@ -16,7 +18,9 @@ $inline = $options['inline'] ?? false;
 
     <div class="reskin-metric-links d-grid">
         <?php foreach ($model['cards'] as $card) : ?>
-            <a class="reskin-metric-link card text-decoration-none align-items-center text-center" href="<?php echo hsc($card['url']); ?>">
+            <a
+                class="reskin-metric-link card text-decoration-none align-items-center text-center"
+                href="<?php echo hsc($card['url']); ?>">
                 <span class="reskin-metric-link-icon d-inline-flex align-items-center justify-content-center lh-1"><i class="bi <?php echo hsc($card['icon']); ?>" aria-hidden="true"></i></span>
                 <span class="reskin-metric-link-title mt-2 fw-semibold"><?php echo hsc($card['title']); ?></span>
                 <span class="reskin-metric-link-arrow mt-auto lh-1" aria-hidden="true">&#8594;</span>

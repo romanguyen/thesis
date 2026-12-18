@@ -4,7 +4,9 @@ if (!defined('DOKU_INC')) die();
 /** @var array{inline?:bool} $options Inline: inside the Left layout's content column, beside the sidebar. */
 $inline = $options['inline'] ?? false;
 ?>
-<section class="reskin-hero overflow-hidden<?php echo $inline ? ' reskin-hero--inline' : ''; ?>" aria-label="<?php echo hsc($model['label']); ?>">
+<section
+    class="reskin-hero overflow-hidden<?php echo $inline ? ' reskin-hero--inline' : ''; ?>"
+    aria-label="<?php echo hsc($model['label']); ?>">
     <div class="<?php echo $inline ? '' : 'container-xl'; ?>">
         <div class="row align-items-center g-4">
             <div class="col-12 col-lg-7">

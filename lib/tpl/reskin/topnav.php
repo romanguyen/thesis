@@ -9,7 +9,10 @@ if (reskin_variant_context()['style'] === 'metacentrum') {
     return;
 }
 ?>
-<nav class="reskin-topnav p-0 navbar navbar-expand-md d-none d-md-flex" data-topnav-overflow aria-label="<?php echo hsc($topModel['labels']['navigation']); ?>">
+<nav
+    class="reskin-topnav p-0 navbar navbar-expand-md d-none d-md-flex"
+    data-topnav-overflow
+    aria-label="<?php echo hsc($topModel['labels']['navigation']); ?>">
     <div class="container-xl">
         <button
             class="navbar-toggler reskin-topnav-toggler align-items-center fw-bold text-uppercase"
@@ -34,7 +37,10 @@ if (reskin_variant_context()['style'] === 'metacentrum') {
                     if ($isActive) $itemClasses .= ' is-active';
                     ?>
                     <?php if ($hasChildren) : ?>
-                        <li class="nav-item dropdown reskin-topnav-item<?php echo $isActive ? ' is-active' : ''; ?>" data-topnav-item data-topnav-hover>
+                        <li
+                            class="nav-item dropdown reskin-topnav-item<?php echo $isActive ? ' is-active' : ''; ?>"
+                            data-topnav-item
+                            data-topnav-hover>
                             <a
                                 class="<?php echo hsc($itemClasses); ?> dropdown-toggle"
                                 href="<?php echo hsc($item['href']); ?>"
@@ -47,7 +53,10 @@ if (reskin_variant_context()['style'] === 'metacentrum') {
                                 <?php echo hsc($item['title']); ?>
                             </a>
                             <?php // Native hover/link menus are not Bootstrap dropdown instances. ?>
-                            <ul class="reskin-topnav-dropdown" id="reskinTopnavChildren<?php echo $idx; ?>" aria-labelledby="reskinTopnavDropdown<?php echo $idx; ?>">
+                            <ul
+                                class="reskin-topnav-dropdown"
+                                id="reskinTopnavChildren<?php echo $idx; ?>"
+                                aria-labelledby="reskinTopnavDropdown<?php echo $idx; ?>">
                                 <?php foreach ($item['children'] as $child) : ?>
                                     <?php $childClasses = 'dropdown-item reskin-topnav-subitem'; ?>
                                     <?php if ($child['is_current']) $childClasses .= ' is-active'; ?>
@@ -64,7 +73,9 @@ if (reskin_variant_context()['style'] === 'metacentrum') {
                             </ul>
                         </li>
                     <?php else : ?>
-                        <li class="nav-item reskin-topnav-item<?php echo $isActive ? ' is-active' : ''; ?>" data-topnav-item>
+                        <li
+                            class="nav-item reskin-topnav-item<?php echo $isActive ? ' is-active' : ''; ?>"
+                            data-topnav-item>
                             <a
                                 class="<?php echo hsc($itemClasses); ?>"
                                 href="<?php echo hsc($item['href']); ?>"
@@ -88,7 +99,10 @@ if (reskin_variant_context()['style'] === 'metacentrum') {
                     >
                         <?php echo hsc($topModel['labels']['more']); ?>
                     </a>
-                    <ul class="dropdown-menu dropdown-menu-end reskin-topnav-dropdown reskin-topnav-more-menu" aria-labelledby="reskinTopnavMore" data-topnav-more-menu></ul>
+                    <ul
+                        class="dropdown-menu dropdown-menu-end reskin-topnav-dropdown reskin-topnav-more-menu"
+                        aria-labelledby="reskinTopnavMore"
+                        data-topnav-more-menu></ul>
                 </li>
             </ul>
         </div>

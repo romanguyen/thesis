@@ -5,7 +5,9 @@ if (!defined('DOKU_INC')) die();
 $inline = $options['inline'] ?? false;
 $stacked = $inline && ($options['stacked'] ?? false);
 ?>
-<section class="reskin-updates<?php echo $inline ? ' reskin-updates--inline' : ''; ?>" aria-label="<?php echo hsc($model['label']); ?>">
+<section
+    class="reskin-updates<?php echo $inline ? ' reskin-updates--inline' : ''; ?>"
+    aria-label="<?php echo hsc($model['label']); ?>">
     <?php if (!$inline) : ?><div class="container-xl"><?php endif; ?>
     <div class="row g-4">
         <?php foreach ($model['cards'] as $card) : ?>

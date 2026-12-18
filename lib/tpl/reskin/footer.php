@@ -3,7 +3,7 @@ if (!defined('DOKU_INC')) die();
 
 // Editors own contact/support details through the localized `footer` wiki page;
 // the template keeps the brand, quick links and copyright around that content.
-$footerContent = (string) reskin_i18n_include_page('footer', false, true);
+$footerContent = (string) reskin_i18n_include_page('footer');
 if (reskin_variant_context()['style'] === 'metacentrum') {
     reskin_render_partial('design-footer', [
         'content_html' => $footerContent,
@@ -18,10 +18,12 @@ if (reskin_variant_context()['style'] === 'metacentrum') {
 $footerLogo = tpl_basedir() . 'img/metacentrum_negative.svg';
 ?>
 <footer class="reskin-footer mt-auto">
-    <div class="container-xl py-5">
+    <div class="container-xl">
         <div class="row g-4 reskin-footer-grid">
             <div class="col-12 col-lg-3">
-                <a class="reskin-brand d-flex align-items-center text-decoration-none" href="<?php echo hsc(reskin_i18n_link('start')); ?>">
+                <a
+                    class="reskin-brand d-flex align-items-center text-decoration-none"
+                    href="<?php echo hsc(reskin_i18n_link('start')); ?>">
                     <span class="reskin-brand-mark d-inline-flex align-items-center justify-content-center">
                         <img class="reskin-brand-logo" src="<?php echo hsc($footerLogo); ?>" alt="MetaCentrum">
                     </span>
@@ -48,7 +50,12 @@ $footerLogo = tpl_basedir() . 'img/metacentrum_negative.svg';
                 <span>&copy; 1991–<?php echo date('Y'); ?> CESNET, z. s. p. o.</span>
                 <?php if ($reskinContext['analytics']) : ?>
                     <?php // Reopens the consent prompt; js/analytics.js reveals it only where the prompt can work. ?>
-                    <button type="button" class="reskin-consent-open" data-analytics-consent-slot data-analytics-consent-open hidden><?php echo hsc(reskin_i18n_t('analytics_settings')); ?></button>
+                    <button
+                        type="button"
+                        class="reskin-consent-open"
+                        data-analytics-consent-slot
+                        data-analytics-consent-open
+                        hidden><?php echo hsc(reskin_i18n_t('analytics_settings')); ?></button>
                 <?php endif; ?>
             </div>
         </div>

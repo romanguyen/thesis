@@ -6,7 +6,10 @@ if (!defined('DOKU_INC')) die();
     <ul data-topnav-list>
         <?php foreach ($model['items'] as $item) : ?>
             <li class="reskin-topnav-item<?php echo $item['is_active'] ? ' is-active' : ''; ?>" data-topnav-item>
-                <a class="reskin-topnav-link cds--link<?php echo $item['is_active'] ? ' is-active' : ''; ?>" href="<?php echo hsc($item['href']); ?>" <?php if ($item['is_current']) echo 'aria-current="page"'; ?>><?php echo hsc($item['title']); ?></a>
+                <a
+                    class="reskin-topnav-link cds--link<?php echo $item['is_active'] ? ' is-active' : ''; ?>"
+                    href="<?php echo hsc($item['href']); ?>"
+                    <?php if ($item['is_current']) echo 'aria-current="page"'; ?>><?php echo hsc($item['title']); ?></a>
                 <?php if (!empty($item['children'])) : ?>
                     <ul class="reskin-topnav-dropdown">
                         <?php foreach ($item['children'] as $child) : ?>

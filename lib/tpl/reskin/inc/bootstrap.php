@@ -1,11 +1,16 @@
 <?php
-if (!defined('DOKU_INC')) die();
 
-// Declaration-only loading: routing and rendering happen at their named call sites.
+if (!defined('DOKU_INC')) {
+    die();
+}
+
+// Loads the template's function files; nothing runs here.
 require_once __DIR__ . '/i18n-config.php';
 require_once __DIR__ . '/localized-pages.php';
 require_once __DIR__ . '/wiki-sections.php';
+require_once __DIR__ . '/dates.php';
 require_once __DIR__ . '/news.php';
+require_once __DIR__ . '/outages.php';
 require_once __DIR__ . '/links.php';
 require_once __DIR__ . '/page-context.php';
 require_once __DIR__ . '/assets.php';

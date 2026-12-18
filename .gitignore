@@ -13,37 +13,36 @@ conf/users.auth.php
 conf/acl.auth.php
 conf/mysql.conf.php
 conf/plugins.local.php
+conf/*.bak.php
+conf/local.protected.php
+conf/plugins.protected.php
 
-# DokuWiki generated runtime data
-data/cache/
-data/index/
-data/locks/
-data/log/
-data/tmp/
-data/meta/
-data/media_meta/
-data/attic/
-data/media_attic/
+# DokuWiki generated runtime data (the folders themselves are kept by _dummy files)
+/data/cache/*
+!/data/cache/_dummy
+/data/index/*
+!/data/index/_dummy
+/data/locks/*
+!/data/locks/_dummy
+/data/log/*
+!/data/log/_dummy
+/data/tmp/*
+!/data/tmp/_dummy
+/data/meta/*
+!/data/meta/_dummy
+/data/media_meta/*
+!/data/media_meta/_dummy
+/data/attic/*
+!/data/attic/_dummy
+/data/media_attic/*
+!/data/media_attic/_dummy
+/data/pages/*
+!/data/pages/_dummy
+/data/media/*
+!/data/media/_dummy
+/data/combo/
 data/deleted.files
 
 # Common plugin/runtime temp files
 lib/plugins/*/tmp/
 *.log
-
-# Log files
-*.log
-error.log
-debug.log
-
-# Harness repo
-/thesis/
-.opencode
-/docs/
-/scripts/
-/opencode.json
-/Makefile
-AGENTS.md
-/lib/tpl/reskin/tests/
-data/combo/
-repomix.config.json
-repomix-output.xml

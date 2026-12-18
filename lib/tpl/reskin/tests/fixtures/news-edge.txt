@@ -1,0 +1,14 @@
+====== Edge ======
+
+===== Repeat =====
+First **body**.
+
+==== Nested   title ====
+Nested body.
+<code>
+===== Code heading =====
+Inside code.
+</code>
+
+===== Repeat =====
+Last body.
